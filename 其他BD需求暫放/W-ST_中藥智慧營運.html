@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>KPMG | AI 賦能中藥智慧營運轉型</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#00338D;--light:#005EB8;--cyan:#009FDA;--dark:#1B1F3B;--gray:#58595B;--gold:#C4922A;--purple:#764ba2;--bg:#f4f6f9;--white:#fff;--green:#27ae60;--red:#e74c3c;--orange:#f39c12}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:#333;line-height:1.7}
+.slide{width:1200px;height:675px;margin:40px auto;background:var(--white);border-radius:4px;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden;position:relative;page-break-after:always}
+.slide-hd{background:linear-gradient(90deg,var(--blue),#004b9e);color:#fff;padding:22px 56px 18px;display:flex;justify-content:space-between;align-items:center}
+.slide-hd h2{font-size:20px;font-weight:500;letter-spacing:1px}
+.slide-hd .logo{font-size:26px;font-weight:700;letter-spacing:4px}
+.slide-bd{padding:36px 56px}
+.sn{position:absolute;bottom:14px;right:36px;color:#bbb;font-size:12px}
+.slide-footer{position:absolute;bottom:6px;left:56px;right:56px;font-size:8px;color:#999;line-height:1.4;text-align:center}
+.slide-footer .doc-class{color:#00338D;font-weight:500;margin-bottom:2px}
+h3{font-size:22px;color:var(--blue);margin-bottom:14px;padding-bottom:8px;border-bottom:3px solid var(--cyan)}
+h4{font-size:15px;color:var(--light);margin:12px 0 6px}
+.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px;transition:transform .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.card .icon{font-size:24px;margin-bottom:4px}
+.card h5{color:var(--blue);font-size:13px;margin-bottom:3px}
+.card p{font-size:11.5px;color:#666;line-height:1.5}
+.card.ai{border-left:4px solid var(--purple)}
+.card.ai h5{color:var(--purple)}
+.hl{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);border-left:4px solid var(--cyan);padding:14px 18px;border-radius:0 8px 8px 0;margin:12px 0;font-size:12.5px}
+.hl.ai{background:linear-gradient(135deg,#f8f0ff,#f0e8ff);border-left-color:var(--purple)}
+.hl.gold{background:linear-gradient(135deg,#fef9f0,#fdf3e0);border-left-color:var(--gold)}
+.tag{display:inline-block;padding:3px 10px;border-radius:14px;font-size:10px;font-weight:600;margin:2px}
+.tag.cyan{background:#e0f5fb;color:#007aab;border:1px solid rgba(0,159,218,.2)}
+.tag.purple{background:#f4ebff;color:var(--purple);border:1px solid rgba(118,75,162,.2)}
+.tag.blue{background:#e6effa;color:var(--blue);border:1px solid rgba(0,51,141,.2)}
+.tag.gold{background:#fdf5e6;color:#a3761e;border:1px solid rgba(196,146,42,.2)}
+.tag.green{background:#e8f7ee;color:var(--green);border:1px solid rgba(39,174,96,.2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:10px 0}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px;border-radius:8px;overflow:hidden}
+th{background:var(--blue);color:#fff;padding:7px 10px;text-align:left;font-weight:500}
+td{padding:7px 10px;border-bottom:1px solid #e8e8e8}
+tr:nth-child(even){background:#f8fafc}
+tr:hover td{background:#f0f7ff}
+.cover{background:linear-gradient(135deg,var(--blue) 0%,var(--dark) 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:70px 60px;height:675px}
+.cover h1{font-size:36px;font-weight:900;margin-bottom:10px;letter-spacing:2px}
+.cover .sub{font-size:18px;font-weight:300;margin-bottom:30px;opacity:.9}
+.cover .divider{width:80px;height:3px;background:var(--gold);margin:0 auto 20px}
+.cover .meta{font-size:13px;opacity:.7;line-height:2}
+.cover .logo-big{font-size:34px;font-weight:700;letter-spacing:6px;margin-bottom:36px}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0;flex-wrap:nowrap}
+.flow-box{background:#f0f7ff;border:1px solid var(--cyan);border-radius:8px;padding:8px 14px;font-size:11px;color:var(--blue);text-align:center;flex:1;font-weight:500}
+.flow-arr{color:var(--cyan);font-size:18px;font-weight:700}
+.cmp .h-kpmg{background:var(--blue);color:#fff;text-align:center}
+.cmp .h-si{background:#666;color:#fff;text-align:center}
+.cmp .h-self{background:#aaa;color:#fff;text-align:center}
+.cmp .win{color:var(--blue);font-weight:500}
+.cmp .ok{color:#888}
+ul{padding-left:16px;margin:3px 0}
+li{margin:2px 0;font-size:12px}
+.sm{font-size:11px;color:#888}
+.conf{position:absolute;top:18px;right:56px;font-size:10px;opacity:.5;letter-spacing:1px}
+@media print{.slide{box-shadow:none;margin:0}}
+/* === Slideshow Engine === */
+html,body{overflow:hidden;height:100%;background:#1a1a2e}
+.slide-page{display:none;width:100vw;height:100vh;justify-content:center;align-items:center}
+.slide-page.active{display:flex}
+.slide{box-shadow:0 8px 40px rgba(0,0,0,.5)!important;transform-origin:center center}
+.slide-nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;z-index:9999;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(10px);padding:8px 20px;border-radius:30px;border:1px solid rgba(255,255,255,.1)}
+.slide-nav button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 16px;border-radius:6px;cursor:pointer;font-size:13px;transition:all .2s}
+.slide-nav button:hover{background:rgba(255,255,255,.15);border-color:#fff}
+.slide-nav .page-info{color:rgba(255,255,255,.7);font-size:13px;min-width:80px;text-align:center}
+.slide-nav .sep{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 4px}
+.mode-btn.active{background:rgba(0,159,218,.4)!important;border-color:#009FDA!important}
+.edit-mode .slide [contenteditable]{outline:1px dashed rgba(0,159,218,.25);cursor:text}
+.edit-mode .slide [contenteditable]:hover{outline:1px dashed rgba(0,159,218,.5)}
+.edit-mode .slide [contenteditable]:focus{outline:2px solid #009FDA;background:rgba(0,159,218,.03);border-radius:2px}
+.edit-hint{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,159,218,.9);color:#fff;padding:6px 20px;
+  border-radius:20px;font-size:12px;z-index:10000;display:none;pointer-events:none}
+.edit-mode .edit-hint{display:block}
+.fmt-bar{position:fixed;top:50px;left:50%;transform:translateX(-50%);display:none;gap:4px;align-items:center;z-index:10001;
+  background:rgba(30,30,50,.92);backdrop-filter:blur(12px);padding:6px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.edit-mode .fmt-bar{display:flex}
+.fmt-bar button{background:none;border:1px solid rgba(255,255,255,.2);color:#fff;width:32px;height:32px;border-radius:6px;
+  cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.fmt-bar button:hover{background:rgba(255,255,255,.15)}
+.fmt-bar select,.fmt-bar input[type=color]{height:30px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#fff;border-radius:6px;padding:0 6px;cursor:pointer;font-size:12px}
+.fmt-bar input[type=color]{width:32px;padding:2px}
+.fmt-bar .fs{width:1px;height:24px;background:rgba(255,255,255,.15);margin:0 4px}
+.fmt-bar label{color:rgba(255,255,255,.6);font-size:11px;margin-right:2px}
+.user-textbox{position:absolute;min-width:120px;min-height:36px;padding:8px 12px;border:2px dashed rgba(0,159,218,.5);
+  border-radius:6px;cursor:move;font-size:14px;color:#333;background:rgba(255,255,255,.92);z-index:100;line-height:1.5;font-family:'Noto Sans TC',sans-serif}
+.user-textbox:focus{border-color:#009FDA;border-style:solid;cursor:text}
+.user-textbox .xb{position:absolute;top:-10px;right:-10px;width:20px;height:20px;background:#e74c3c;color:#fff;
+  border:none;border-radius:50%;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.user-textbox:hover .xb{opacity:1}
+.emoji-picker{position:fixed;top:90px;left:50%;transform:translateX(-50%);background:rgba(30,30,50,.95);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;z-index:10002;display:none;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:340px}
+.emoji-picker.show{display:block}
+.emoji-picker .emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.emoji-picker .emoji-grid button{background:none;border:none;font-size:22px;cursor:pointer;padding:4px;border-radius:6px;transition:background .15s}
+.emoji-picker .emoji-grid button:hover{background:rgba(255,255,255,.15)}
+.emoji-picker .emoji-cats{display:flex;gap:4px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:8px}
+.emoji-picker .emoji-cats button{background:none;border:1px solid rgba(255,255,255,.15);color:#fff;font-size:11px;padding:3px 8px;
+  border-radius:4px;cursor:pointer;white-space:nowrap}
+.emoji-picker .emoji-cats button:hover,.emoji-picker .emoji-cats button.active{background:rgba(0,159,218,.4);border-color:#009FDA}
+@page{size:1200px 675px;margin:0}
+@media print{html,body{overflow:visible;height:auto;background:#fff;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+  .slide-page{display:block!important;width:1200px;height:675px;page-break-after:always;margin:0;padding:0}
+  .slide-page:last-child{page-break-after:avoid}
+  .slide{transform:none!important;box-shadow:none!important;margin:0!important;width:1200px!important;height:675px!important;border-radius:0!important}
+  .slide-nav,.edit-hint,.fmt-bar,.emoji-picker{display:none!important}[contenteditable]{outline:none!important}
+  .user-textbox{border:none!important}.user-textbox .xb{display:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Edit hint -->
+<div class="edit-hint">✏️ 編輯模式：點擊文字修改 ｜ 工具列調格式 ｜「＋文字框」新增區塊</div>
+
+<!-- Format toolbar -->
+<div class="fmt-bar">
+  <button onclick="fmt('bold')"><b>B</b></button>
+  <button onclick="fmt('italic')"><i>I</i></button>
+  <button onclick="fmt('underline')"><u>U</u></button>
+  <span class="fs"></span>
+  <label>字級</label>
+  <select onchange="fmtSz(this.value)"><option value="">-</option><option value="1">10</option><option value="2">13</option><option value="3">16</option><option value="4">18</option><option value="5">24</option><option value="6">32</option><option value="7">48</option></select>
+  <span class="fs"></span>
+  <label>字色</label><input type="color" value="#333333" onchange="fmtC(this.value)">
+  <label>底色</label><input type="color" value="#FFFF00" onchange="fmtBg(this.value)">
+  <span class="fs"></span>
+  <button onclick="addTB()" style="width:auto;padding:0 10px;font-size:12px">＋ 文字框</button>
+  <button onclick="toggleEmoji()" style="width:auto;padding:0 10px;font-size:14px">😀</button>
+</div>
+<div class="emoji-picker"></div>
+
+
+
+<div class="slide-page active" id="slide-0">
+<div class="slide cover">
+  <div class="conf">CONFIDENTIAL</div>
+  <div class="logo-big">K P M G</div>
+  <h1>AI 賦能中藥智慧營運轉型</h1>
+  <div class="sub">營運卓越服務建議書</div>
+  <div class="divider"></div>
+  <p class="sub" style="font-size:15px;margin-bottom:24px;opacity:.85">「從散落資料到智慧大腦，從經驗定價到科學決策」<br>— 以 AI 打通數據根基，驅動成本精算、通路擴張與銷售預測</p>
+  <div class="meta">
+    KPMG 安侯建業聯合會計師事務所<br>
+    顧問服務部門 ｜ 製造業營運轉型團隊<br>
+    [客戶公司名稱]<br>
+    2026 年 05 月 ｜ V1.0
+  </div>
+  <div class="sn" style="color:rgba(255,255,255,.3)">1</div>
+</div>
+</div>
+
+
+<div class="slide-page" id="slide-1">
+<div class="slide">
+  <div class="slide-hd"><h2>目次 Contents</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>服務建議書架構</h3>
+    <table>
+      <tr><th style="width:8%">章節</th><th style="width:32%">標題</th><th>副標題</th></tr>
+      <tr><td><strong>01</strong></td><td>中藥製造的真正痛點</td><td>不是缺系統，是缺整合 — 五大營運困境</td></tr>
+      <tr><td><strong>02</strong></td><td>KPMG 方法論</td><td>「先整地、再數位、後智慧」— 三層轉型架構</td></tr>
+      <tr><td><strong>03</strong></td><td>服務方案與 AI 應用場景</td><td>五大模組 — 從資料整地到通路擴張</td></tr>
+      <tr><td><strong>04</strong></td><td>KPMG 的差異化價值</td><td>為什麼選顧問，不選 SI</td></tr>
+      <tr><td><strong>05</strong></td><td>實證案例</td><td>跨產業 AI 轉型實戰經驗</td></tr>
+      <tr><td><strong>06</strong></td><td>敏捷執行路徑 + ROI</td><td>Discovery Sprint → 每 2 週交付可見成果</td></tr>
+    </table>
+    <div style="margin-top:18px">
+      <div class="flow">
+        <div class="flow-box">痛點理解<br><span class="sm">WHY</span></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">差異價值<br><span class="sm">WHY US</span></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">解決方案<br><span class="sm">WHAT</span></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">執行路徑<br><span class="sm">HOW</span></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">案例驗證<br><span class="sm">PROOF</span></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">商務條件<br><span class="sm">DEAL</span></div>
+      </div>
+    </div>
+    <div class="hl" style="font-size:12px;margin-top:12px">
+      🏭 <strong>客戶現況：</strong>科學中藥佔營收 75%、成藥保健品 25%。成藥保健品目前以診所 / 藥粧 / 百貨通路為主，期望擴大零售版圖（電商 / 網紅 / 網購），但缺乏全盤策略規劃。
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">2</div>
+</div>
+
+</div>
+</div>
+
+
+<div class="slide-page" id="slide-2">
+<div class="slide">
+  <div class="slide-hd"><h2>01 中藥製造的真正痛點</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>五大營運困境 — 不是缺系統，是缺整合</h3>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon">📂</div>
+        <h5>資料在散落</h5>
+        <p>歷史資料散落各處 — 圖檔、照片、紙本、Excel 格式凌亂，無法被系統化利用。<br><strong style="color:var(--purple);font-size:10px">[Example] 數十年經驗與配方知識未數位化，無法餵入 AI</strong></p>
+      </div>
+      <div class="card">
+        <div class="icon">📉</div>
+        <h5>預測在猜測</h5>
+        <p>銷售預測困難，因為歷史資料未經梳理或轉換，缺乏可信的數據基礎。<br><strong style="color:var(--purple);font-size:10px">[Example] 預測誤差導致庫存積壓或缺貨</strong></p>
+      </div>
+      <div class="card">
+        <div class="icon">💰</div>
+        <h5>成本在黑箱</h5>
+        <p>成本估算不精確 — 藥材採購受產季、產量影響，缺料時替代供應商價格與交期皆不確定。<br><strong style="color:var(--purple);font-size:10px">[Example] 報價與實際成本落差影響利潤</strong></p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="card">
+        <div class="icon">🏪</div>
+        <h5>通路在瓶頸</h5>
+        <p>成藥保健品（25%）侷限於診所/藥粧/百貨，嘗試販賣機成效有限。電商/網紅/網購有意願但缺乏落地規劃。<br><strong style="color:var(--purple);font-size:10px">[Example] 零售通路擴張缺少全盤風險利弊評估</strong></p>
+      </div>
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h5>策略在空想</h5>
+        <p>知道要轉型、要擴大，但缺乏一個「全盤考量風險利弊後，確保策略準確性」的實際規劃與落地執行力。<br><strong style="color:var(--purple);font-size:10px">[Example] 經驗豐富但缺乏方法論支撐</strong></p>
+      </div>
+    </div>
+    <div class="hl" style="margin-top:10px;font-size:12px">
+      💡 <strong>關鍵洞察：</strong>資料散落 → 預測失準 → 成本黑箱 → 通路停滯 → 策略空轉。核心根因 = <strong>「歷史數據未被結構化整理」</strong>。必須從資料整地開始，才能讓 AI 真正發揮效力。
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">3</div>
+</div>
+
+
+</div>
+</div>
+
+
+<div class="slide-page" id="slide-3">
+<div class="slide">
+  <div class="slide-hd"><h2>02 KPMG 方法論</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「先整地、再數位、後智慧」— 中藥營運轉型三層架構</h3>
+    <div class="grid3">
+      <div class="card" style="border-top:4px solid var(--cyan);background:#f0f7ff">
+        <h5 style="font-size:15px">Layer 1 — 整地 Data Foundation</h5>
+        <p style="font-size:10px;color:var(--blue);font-weight:600;margin-bottom:4px">🏗️ 地基</p>
+        <ul>
+          <li>歷史資料蒐集（圖檔/照片/紙本/Excel）</li>
+          <li>資料清洗、正規化、結構化</li>
+          <li>藥材採購歷史 + 成本數據整理</li>
+          <li>銷售歷史數據梳理與轉換</li>
+          <li>通路銷售數據盤點</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--light);background:#f0f4ff">
+        <h5 style="font-size:15px">Layer 2 — 數位 Digital Backbone</h5>
+        <p style="font-size:10px;color:var(--light);font-weight:600;margin-bottom:4px">🏛️ 骨架</p>
+        <ul>
+          <li>採購成本模型建立（含產季/產量因子）</li>
+          <li>BI 戰情室（三層看板 + 推播）</li>
+          <li>通路擴張策略藍圖（風險/利弊分析）</li>
+          <li>電商/網紅通路 SOP 與 KPI 設計</li>
+          <li>銷售預測基線模型</li>
+        </ul>
+      </div>
+      <div class="card ai" style="border-top:4px solid var(--purple);background:#f8f0ff">
+        <h5 style="font-size:15px;color:var(--purple)">Layer 3 — 智慧 AI Brain</h5>
+        <p style="font-size:10px;color:var(--purple);font-weight:600;margin-bottom:4px">🧠 大腦</p>
+        <ul>
+          <li>AI 知識大腦（歷史經驗 + RAG 搜尋）</li>
+          <li>AI 銷售預測（多因子動態模型）</li>
+          <li>AI 採購預警（產季/缺料/替代供應商）</li>
+          <li>AI 成本模擬（報價精準化）</li>
+          <li>OpsBot 對話式 AI 助理</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hl gold" style="margin-top:10px;font-size:12px">
+      📌 <strong>KPMG 堅持：</strong>跳過 L1 直接做 AI = 空中樓閣。「歷史資料未經梳理或轉換」正是銷售預測困難的根因。我們先做苦工把資料整好，AI 才有料可學。
+    </div>
+    <div class="hl ai" style="font-size:12px">
+      🤖 <strong>AI 不是自建模型</strong> — 善用 GPT/Claude/Gemini，結合中藥產業 Know-How，透過 Prompt + RAG + Agent 打造「懂你公司的 AI 大腦」。
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">4</div>
+</div>
+
+</div>
+</div>
+
+
+<div class="slide-page" id="slide-4">
+<div class="slide">
+  <div class="slide-hd"><h2>03 M1：歷史資料整地 + AI 知識大腦</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「散落的經驗與資料，變成可查詢、可學習的 AI 大腦」</h3>
+    <div class="grid2">
+      <div>
+        <h4>Before → After</h4>
+        <table>
+          <tr><th style="width:25%">面向</th><th style="width:37%">Before</th><th style="width:38%">After</th></tr>
+          <tr><td>資料儲存</td><td>圖檔/照片/紙本/Excel 散落各處</td><td class="win">統一知識庫 + 結構化資料庫</td></tr>
+          <tr><td>經驗傳承</td><td>老師傅腦中，人走知識走</td><td class="win">AI 知識大腦，自然語言查詢</td></tr>
+          <tr><td>搜尋方式</td><td>問人、翻檔案夾</td><td class="win">RAG 快速搜尋，5 秒找到</td></tr>
+          <tr><td>銷售數據</td><td>未經梳理，無法分析</td><td class="win">結構化歷史數據，可餵入預測模型</td></tr>
+        </table>
+        <div class="hl" style="font-size:11px;margin-top:8px">
+          📊 <strong>實績參考：</strong>某精密製造客戶（Client C）— 各部門零散 SOP、檢查規格、開發文件整合為產品完整履歷，支撐 AI 快速搜尋
+        </div>
+      </div>
+      <div>
+        <h4>🤖 AI 知識大腦架構</h4>
+        <div class="card ai" style="margin-bottom:8px">
+          <h5>Step 1：資料蒐集</h5>
+          <p>圖檔 · 照片 · 紙本 · Excel · PDF — 全格式蒐集</p>
+        </div>
+        <div class="card ai" style="margin-bottom:8px">
+          <h5>Step 2：AI 解析</h5>
+          <p>LLM Vision 辨識圖片/紙本 → 結構化擷取 → 正規化存入知識庫</p>
+        </div>
+        <div class="card ai" style="margin-bottom:8px">
+          <h5>Step 3：向量化索引</h5>
+          <p>Embedding + Vector DB → 支援自然語言語意搜尋</p>
+        </div>
+        <div class="card ai">
+          <h5>Step 4：RAG 查詢介面</h5>
+          <p>「某藥材去年產季的採購價格趨勢？」→ AI 即時回覆 + 引用來源</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">5</div>
+</div>
+
+</div>
+</div>
+
+
+<div class="slide-page" id="slide-5">
+<div class="slide">
+  <div class="slide-hd"><h2>03 M2：採購成本分析 + 動態報價模型</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「藥材受產季影響，成本估算不能再憑感覺」</h3>
+    <div class="grid2">
+      <div>
+        <h4>藥材採購成本影響因子</h4>
+        <div class="card" style="background:#fef9f0;border-left:4px solid var(--gold);margin-bottom:8px">
+          <h5 style="color:var(--gold)">🌿 產季因子</h5>
+          <p>藥材採購價格隨產季波動，旺季價低、淡季價高，需建立季節性成本模型</p>
+        </div>
+        <div class="card" style="background:#fff3f0;border-left:4px solid var(--red);margin-bottom:8px">
+          <h5 style="color:var(--red)">⚠️ 缺料風險</h5>
+          <p>產量不足時需找替代供應商，價格與交期皆有變數，影響報價準確性</p>
+        </div>
+        <div class="card" style="background:#f0f7ff;border-left:4px solid var(--cyan)">
+          <h5 style="color:var(--cyan)">📊 成本歸屬</h5>
+          <p>科學中藥(75%) vs 成藥保健品(25%) 製費分攤需精確化，確保產品線利潤可見</p>
+        </div>
+      </div>
+      <div>
+        <h4>🤖 AI 成本分析引擎</h4>
+        <div class="card ai" style="margin-bottom:8px">
+          <h5>AI 產季預測</h5>
+          <p>整合歷史採購價 + 產地氣候 + 產量數據，預測未來 3-6 月藥材價格走勢 [Example]</p>
+        </div>
+        <div class="card ai" style="margin-bottom:8px">
+          <h5>AI 缺料預警</h5>
+          <p>結合 BOM + 庫存 + 供應商 Lead Time，提前 14-30 天預警缺料風險並推薦替代供應商 [Example]</p>
+        </div>
+        <div class="card ai" style="margin-bottom:8px">
+          <h5>AI 報價模擬</h5>
+          <p>輸入訂單規格 → AI 自動帶入最新採購成本 + 製費分攤 → 產出建議報價 + 毛利模擬 [Example]</p>
+        </div>
+        <div class="hl gold" style="font-size:11px">
+          📊 <strong>實績參考：</strong>某貿易製造集團（Client F）— 物料預警系統 + 動態庫存水位 + 成本歸屬自動化，消滅非預期缺料停線
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">6</div>
+</div>
+
+
+</div>
+</div>
+
+
+<div class="slide-page" id="slide-6">
+<div class="slide">
+  <div class="slide-hd"><h2>03 M3：成藥保健品通路轉型策略</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「從販賣機到電商網紅 — 全盤評估風險利弊再行動」</h3>
+    <h4>現況通路 vs 擴張機會</h4>
+    <table>
+      <tr><th>通路</th><th>現況</th><th>佔比</th><th>痛點 / 機會</th><th>建議</th></tr>
+      <tr><td>🏥 診所 / 醫療</td><td>✅ 主要通路</td><td>核心</td><td>穩定但成長有限</td><td>維持 + 深耕</td></tr>
+      <tr><td>💊 藥粧 / 百貨</td><td>✅ 現有</td><td>次要</td><td>競爭激烈，需品牌差異化</td><td>精選據點 + 陳列優化</td></tr>
+      <tr><td>🤖 販賣機</td><td>⚠️ 已嘗試</td><td>低</td><td>成效有限，投報率待檢視</td><td>評估停損或轉型</td></tr>
+      <tr><td style="color:var(--purple);font-weight:600">🛒 電商平台</td><td>🔲 待開發</td><td>—</td><td>高成長潛力，需投入行銷</td><td><strong>優先佈局</strong></td></tr>
+      <tr><td style="color:var(--purple);font-weight:600">📱 網紅 / KOL</td><td>🔲 待開發</td><td>—</td><td>快速觸及年輕客群</td><td><strong>策略合作</strong></td></tr>
+      <tr><td style="color:var(--purple);font-weight:600">🌐 品牌官網</td><td>🔲 待開發</td><td>—</td><td>自有流量 + 會員經營</td><td><strong>中期建設</strong></td></tr>
+    </table>
+    <div class="grid2" style="margin-top:8px">
+      <div class="hl" style="font-size:11px">
+        📋 <strong>KPMG 交付：</strong>通路擴張策略藍圖（含風險矩陣 + 利弊分析 + 優先排序 + 財務模擬 + 落地 Action Plan），確保「全盤考量後再行動」
+      </div>
+      <div class="hl ai" style="font-size:11px">
+        🤖 <strong>AI 增強：</strong>AI 競品通路分析（爬蟲 + NLP 追蹤同業電商佈局）[Example] ＋ AI 行銷文案生成（LLM 產出適合中藥保健品的電商/社群素材）[Example]
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">7</div>
+</div>
+
+</div>
+</div>
+
+
+<div class="slide-page" id="slide-7">
+<div class="slide">
+  <div class="slide-hd"><h2>03 M4：AI 銷售預測 + 需求感知</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「歷史資料整理好，AI 預測才有用」</h3>
+    <div class="grid2">
+      <div>
+        <h4>預測失準的根因</h4>
+        <div class="flow" style="font-size:10px;margin-bottom:10px">
+          <div class="flow-box" style="background:#fff3f0;border-color:var(--red);color:var(--red)">歷史資料<br>散落未整理</div>
+          <div class="flow-arr">→</div>
+          <div class="flow-box" style="background:#fff3f0;border-color:var(--red);color:var(--red)">數據無法<br>餵入模型</div>
+          <div class="flow-arr">→</div>
+          <div class="flow-box" style="background:#fff3f0;border-color:var(--red);color:var(--red)">預測靠<br>經驗猜測</div>
+          <div class="flow-arr">→</div>
+          <div class="flow-box" style="background:#fff3f0;border-color:var(--red);color:var(--red)">庫存積壓<br>或缺貨</div>
+        </div>
+        <h4>解法：M1 整地 → M4 預測</h4>
+        <div class="flow" style="font-size:10px">
+          <div class="flow-box" style="background:#e8f7ee;border-color:var(--green);color:var(--green)">M1 資料<br>結構化</div>
+          <div class="flow-arr" style="color:var(--green)">→</div>
+          <div class="flow-box" style="background:#f8f0ff;border-color:var(--purple);color:var(--purple)">AI 多因子<br>預測模型</div>
+          <div class="flow-arr" style="color:var(--purple)">→</div>
+          <div class="flow-box" style="background:#f8f0ff;border-color:var(--purple);color:var(--purple)">月/季<br>精準預測</div>
+          <div class="flow-arr" style="color:var(--purple)">→</div>
+          <div class="flow-box" style="background:#e8f7ee;border-color:var(--green);color:var(--green)">庫存優化<br>採購精準</div>
+        </div>
+      </div>
+      <div>
+        <h4>🤖 AI 預測引擎</h4>
+        <div class="card ai" style="margin-bottom:6px;padding:10px">
+          <h5>多因子預測模型</h5>
+          <p>歷史銷售 + 季節 + 通路 + 產品生命週期 + 行銷活動 → AI 預測 [Example]</p>
+        </div>
+        <div class="card ai" style="margin-bottom:6px;padding:10px">
+          <h5>科學中藥 vs 成藥保健品</h5>
+          <p>兩條產品線分別建模 — 科學中藥（75%）以處方需求驅動；成藥保健品（25%）以零售通路+季節驅動 [Example]</p>
+        </div>
+        <div class="card ai" style="margin-bottom:6px;padding:10px">
+          <h5>需求感知（Demand Sensing）</h5>
+          <p>整合電商訂單 + 通路 POS + 季節趨勢，即時修正短期預測 [Example]</p>
+        </div>
+        <div class="card ai" style="padding:10px">
+          <h5>預測 → 採購 → 生產連動</h5>
+          <p>預測結果自動轉為採購建議 + 生產排程輸入，形成閉環 [Example]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">8</div>
+</div>
+
+</div>
+</div>
+
+
+<div class="slide-page" id="slide-8">
+<div class="slide">
+  <div class="slide-hd"><h2>03 M5：戰情室 + OpsBot 對話式 AI</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「即時掌握全局，AI 主動來找你」</h3>
+    <div class="grid2">
+      <div>
+        <h4>三層戰情室</h4>
+        <div class="card" style="border-top:4px solid var(--gold);margin-bottom:6px;padding:12px">
+          <h5 style="color:var(--gold)">L1 經營層</h5>
+          <p>營收 · 毛利 · 庫存價值 · 通路達成率 · 藥材成本趨勢<br><span class="sm">更新：週</span></p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--light);margin-bottom:6px;padding:12px">
+          <h5>L2 管理層</h5>
+          <p>產品線損益 · 採購進度 · 缺料風險 · 通路庫存<br><span class="sm">更新：日</span></p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--cyan);padding:12px">
+          <h5 style="color:var(--cyan)">L3 現場層</h5>
+          <p>訂單狀態 · 生產進度 · 物料庫存<br><span class="sm">更新：即時</span></p>
+        </div>
+        <div class="hl" style="font-size:11px;margin-top:6px">
+          📊 <strong>實績參考：</strong>某建材客戶（Client A）— 5 秒掌握全廠狀態 + 異常即時推播
+        </div>
+      </div>
+      <div>
+        <h4>🤖 OpsBot 對話式助理</h4>
+        <table>
+          <tr><th>情境</th><th>OpsBot 回覆 [Example]</th></tr>
+          <tr><td>📦 「XX 藥材目前庫存？」</td><td>「現有 200kg，在途 100kg，安全水位 150kg，預估 12 天後觸底。」</td></tr>
+          <tr><td>💰 「下季原料成本預估？」</td><td>「預估 ↑8%，主因 XX 藥材進入淡季。建議提前備料。」</td></tr>
+          <tr><td>📊 「成藥 Q3 銷售預測？」</td><td>「預測 NT$12M，較去年同期 ↑15%。主要成長來自電商。」</td></tr>
+          <tr><td>⚠️ <em>系統觸發</em></td><td>「⚠ XX 藥材供應商通知延遲 2 週，建議啟動替代供應商。」</td></tr>
+        </table>
+        <div class="hl ai" style="font-size:11px;margin-top:6px">
+          💡 <strong>差異：</strong>傳統 = 打電話查 → 等回覆（2hr）<br>OpsBot = Line/Teams 即問即答（5秒）[Example]
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">9</div>
+</div>
+
+
+</div>
+</div>
+
+
+<div class="slide-page" id="slide-9">
+<div class="slide">
+  <div class="slide-hd"><h2>03 附錄：生醫製藥業 — 銷售與通路五大關注面向</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>順天大腦應涵蓋的營運數據面向</h3>
+    <div class="grid5" style="text-align:center;font-size:11px">
+      <div class="card" style="border-top:3px solid var(--cyan);padding:10px">
+        <div class="icon">📊</div>
+        <h5>銷售與業績</h5>
+        <ul style="text-align:left;font-size:10px;padding-left:12px">
+          <li>產品銷售趨勢</li>
+          <li>季節性變化 · 成長率</li>
+          <li>業務人員 · 區域 · 通路績效</li>
+          <li>客戶購買行為 · 回購率</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:3px solid var(--light);padding:10px">
+        <div class="icon">📦</div>
+        <h5>庫存與物流</h5>
+        <ul style="text-align:left;font-size:10px;padding-left:12px">
+          <li>庫存週轉率</li>
+          <li>供應鏈效率追蹤</li>
+          <li>預測性補貨</li>
+          <li>經銷商→診所物流</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:3px solid var(--gold);padding:10px">
+        <div class="icon">👥</div>
+        <h5>客戶與通路</h5>
+        <ul style="text-align:left;font-size:10px;padding-left:12px">
+          <li>通路績效（醫院/診所/藥局）</li>
+          <li>客戶分群與潛力</li>
+          <li>CRM 整合</li>
+          <li>高價值客戶辨識</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:3px solid var(--green);padding:10px">
+        <div class="icon">📋</div>
+        <h5>合規與報表</h5>
+        <ul style="text-align:left;font-size:10px;padding-left:12px">
+          <li>總部合規報表自動化</li>
+          <li>內部管理報表</li>
+          <li>品質追蹤與回報</li>
+          <li>產品異常 · 退貨追蹤</li>
+        </ul>
+      </div>
+      <div class="card ai" style="border-top:3px solid var(--purple);padding:10px">
+        <div class="icon">🧠</div>
+        <h5>決策與預測</h5>
+        <ul style="text-align:left;font-size:10px;padding-left:12px">
+          <li>市場需求預測</li>
+          <li>價格策略分析</li>
+          <li>新產品上市模擬</li>
+          <li>競品分析 · 促銷效果</li>
+        </ul>
+      </div>
+    </div>
+    <h4>專案執行 11 步流程</h4>
+    <div style="display:flex;gap:4px;margin-top:4px;font-size:9px;text-align:center">
+      <div style="background:var(--blue);color:#fff;padding:6px 4px;border-radius:4px;flex:1">1<br>資料盤點</div>
+      <div style="background:var(--blue);color:#fff;padding:6px 4px;border-radius:4px;flex:1">2<br>異常判讀</div>
+      <div style="background:var(--blue);color:#fff;padding:6px 4px;border-radius:4px;flex:1">3<br>資料驗證</div>
+      <div style="background:var(--light);color:#fff;padding:6px 4px;border-radius:4px;flex:1">4<br>看板架設</div>
+      <div style="background:var(--light);color:#fff;padding:6px 4px;border-radius:4px;flex:1">5<br>資訊共享</div>
+      <div style="background:var(--light);color:#fff;padding:6px 4px;border-radius:4px;flex:1">6<br>數據示警</div>
+      <div style="background:var(--light);color:#fff;padding:6px 4px;border-radius:4px;flex:1">7<br>管理規劃</div>
+      <div style="background:var(--cyan);color:#fff;padding:6px 4px;border-radius:4px;flex:1">8<br>平台建立</div>
+      <div style="background:var(--cyan);color:#fff;padding:6px 4px;border-radius:4px;flex:1">9<br>人才培養</div>
+      <div style="background:var(--purple);color:#fff;padding:6px 4px;border-radius:4px;flex:1">10<br>科技工具</div>
+      <div style="background:var(--purple);color:#fff;padding:6px 4px;border-radius:4px;flex:1">11<br>品質累積</div>
+    </div>
+    <div class="hl" style="font-size:11px;margin-top:8px">
+      💡 <strong>此頁為順天大腦應涵蓋之數據面向全覽</strong>，對應 M1~M5 各模組。Discovery Sprint 時將依客戶現有數據成熟度，決定各面向的優先順序與實施深度。
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">10</div>
+</div>
+
+</div>
+</div>
+
+
+<div class="slide-page" id="slide-10">
+<div class="slide">
+  <div class="slide-hd"><h2>05 AI 客戶實績 — 我們已交付的 AI 專案</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>三個真實專案，證明 AI 不是空話</h3>
+    <div class="grid3" style="font-size:11px">
+      <div class="card" style="border-top:4px solid var(--purple);padding:12px">
+        <div style="margin-bottom:6px">
+          <span class="tag purple">AI</span><span class="tag cyan">建材製造</span><span class="tag green">已上線</span>
+        </div>
+        <h5 style="font-size:14px">Client G — AI 驅動汽車零件指揮中心</h5>
+        <table style="font-size:10px;margin-top:6px">
+          <tr><th>面向</th><th>交付成果</th></tr>
+          <tr><td>AI 市場感知</td><td>爬蟲 + NLP 追蹤競品價格與趨勢</td></tr>
+          <tr><td>AI 排程</td><td>多約束排程引擎 + 自動建議</td></tr>
+          <tr><td>OpsBot</td><td>Line/Teams 對話式 AI，即時查產線狀態</td></tr>
+          <tr><td>戰情室</td><td>三層 BI + 異常推播 + 行動看板</td></tr>
+        </table>
+        <div class="hl ai" style="font-size:10px;padding:8px 10px;margin-top:6px">
+          🤖 含 LLM Agent + RAG Pipeline + 排程最佳化演算法
+        </div>
+      </div>
+      <div class="card" style="border-top:4px solid var(--gold);padding:12px">
+        <div style="margin-bottom:6px">
+          <span class="tag gold">7y+</span><span class="tag cyan">精密製造</span><span class="tag green">已上線</span>
+        </div>
+        <h5 style="font-size:14px">Client C — PDM + AI 知識搜尋</h5>
+        <table style="font-size:10px;margin-top:6px">
+          <tr><th>面向</th><th>交付成果</th></tr>
+          <tr><td>資料整地</td><td>散落 SOP / 圖檔 / 檢查規格 → 結構化</td></tr>
+          <tr><td>知識大腦</td><td>RAG 向量搜尋，自然語言查產品規格</td></tr>
+          <tr><td>產品履歷</td><td>PDM 系統建置，完整產品開發歷程</td></tr>
+          <tr><td>經銷商平台</td><td>B2B 經銷商訂單與庫存平台</td></tr>
+        </table>
+        <div class="hl gold" style="font-size:10px;padding:8px 10px;margin-top:6px">
+          🏆 從工廠改善 → 供應鏈 → BPR → PDM → AI，陪伴 7 年+
+        </div>
+      </div>
+      <div class="card" style="border-top:4px solid var(--cyan);padding:12px">
+        <div style="margin-bottom:6px">
+          <span class="tag blue">消費品</span><span class="tag cyan">物聯網</span><span class="tag purple">規劃中</span>
+        </div>
+        <h5 style="font-size:14px">Client H — AI 漿料品質預測（即將啟動）</h5>
+        <table style="font-size:10px;margin-top:6px">
+          <tr><th>面向</th><th>規劃內容</th></tr>
+          <tr><td>IoT 數據</td><td>產線感測器即時數據整合</td></tr>
+          <tr><td>AI 品質預測</td><td>ML 模型預測漿料品質參數</td></tr>
+          <tr><td>配方優化</td><td>AI 建議最佳配比 + 原料替代</td></tr>
+          <tr><td>數據治理</td><td>歷史生產數據結構化 + 知識庫</td></tr>
+        </table>
+        <div class="hl" style="font-size:10px;padding:8px 10px;margin-top:6px">
+          📋 預計 2026 Q3 啟動，KPMG 從資料治理到 AI 建模全程規劃
+        </div>
+      </div>
+    </div>
+    <div class="hl ai" style="font-size:12px;margin-top:6px">
+      🧠 <strong>共通模式：</strong>每個案都從「資料整地」開始 → 建立結構化數據 → 才導入 AI。<strong>跳過整地做 AI = 空中樓閣</strong>，這正是 KPMG 與純技術廠商的差異。
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">11</div>
+</div>
+
+</div>
+</div>
+
+
+<div class="slide-page" id="slide-11">
+<div class="slide">
+  <div class="slide-hd"><h2>04 KPMG 的差異化價值</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「為什麼選 KPMG？」— 三種選擇比較</h3>
+    <table class="cmp">
+      <tr><th style="width:14%">維度</th><th class="h-kpmg" style="width:34%">KPMG 顧問</th><th class="h-si" style="width:26%">純技術 / SI 廠商</th><th class="h-self" style="width:26%">客戶自建</th></tr>
+      <tr><td>切入角度</td><td class="win">從「營運策略」出發，數據 + 管理 + 系統 三位一體</td><td class="ok">從「系統功能」出發</td><td class="ok">從「現有資源」出發</td></tr>
+      <tr><td>資料整地</td><td class="win">✅ 方法論 + 實作（非結構化→結構化）</td><td>⚠️ 只做系統串接</td><td>⚠️ 人力不足</td></tr>
+      <tr><td>通路策略</td><td class="win">✅ 風險評估 + 利弊分析 + Action Plan</td><td>❌ 不碰策略規劃</td><td>⚠️ 缺外部視角</td></tr>
+      <tr><td>AI 能力</td><td class="win">✅ LLM 大腦 + 預測 + OpsBot</td><td>✅ 技術強但缺產業邏輯</td><td>⚠️ 人才不足</td></tr>
+      <tr><td>長期陪伴</td><td class="win">✅ 最長合作 7 年+，20+ 製造業專案</td><td>⚠️ 做完就走</td><td>✅ 自有但成長慢</td></tr>
+    </table>
+    <h4>相關實績案例</h4>
+    <div class="grid3" style="font-size:11px">
+      <div class="card" style="border-top:3px solid var(--cyan);padding:10px">
+        <div><span class="tag cyan">精密製造</span><span class="tag purple">知識大腦</span><span class="tag gold">7y+</span></div>
+        <h5 style="margin-top:4px">Client C — PDM 知識整合</h5>
+        <p>散落 SOP / 檢查規格 / 開發文件 → 整合為產品完整履歷 + AI 搜尋</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--light);padding:10px">
+        <div><span class="tag blue">貿易製造</span><span class="tag cyan">採購預警</span><span class="tag gold">4y</span></div>
+        <h5 style="margin-top:4px">Client F — 物料預警系統</h5>
+        <p>動態庫存水位 + 成本歸屬自動化 + 供應商 Lead Time 管理</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--purple);padding:10px">
+        <div><span class="tag purple">工業品牌</span><span class="tag cyan">定價</span><span class="tag blue">全球</span></div>
+        <h5 style="margin-top:4px">Client B — 全球定價架構</h5>
+        <p>多層級通路定價 + GP 基準 + 報價審批流程設計</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">12</div>
+</div>
+
+</div>
+
+<div class="slide-page" id="slide-12">
+<div class="slide">
+  <div class="slide-hd"><h2>06 敏捷執行路徑 + ROI</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>每 2 週交付可見成果 <span class="tag purple" style="font-size:9px;vertical-align:middle">以下數字皆為 Example</span></h3>
+    <table style="font-size:11px">
+      <tr><th style="width:12%">Sprint</th><th style="width:28%">聚焦主題</th><th style="width:35%">目標交付物</th><th>模組</th></tr>
+      <tr><td><strong>Discovery</strong></td><td>現況盤點 + 資料探勘</td><td>資料地圖 / 痛點優先排序 / 快贏清單</td><td>—</td></tr>
+      <tr><td><strong>S1</strong></td><td>歷史資料整地</td><td>結構化知識庫 v1 + 資料品質報告</td><td>M1</td></tr>
+      <tr><td><strong>S2</strong></td><td>AI 知識大腦 MVP</td><td>RAG 查詢介面 + 關鍵文件向量化</td><td>M1</td></tr>
+      <tr><td><strong>S3</strong></td><td>採購成本模型</td><td>產季成本模型 + 缺料預警 v1</td><td>M2</td></tr>
+      <tr><td><strong>S4</strong></td><td>通路策略藍圖</td><td>風險矩陣 + 電商 Action Plan</td><td>M3</td></tr>
+      <tr><td><strong>S5</strong></td><td>銷售預測 MVP</td><td>歷史數據建模 + 預測 v1</td><td>M4</td></tr>
+      <tr><td><strong>S6</strong></td><td>戰情室 + OpsBot</td><td>L2 看板 + OpsBot MVP</td><td>M5</td></tr>
+      <tr><td><strong>S7</strong></td><td>收斂移轉</td><td>知識轉移 + 維運手冊</td><td>—</td></tr>
+    </table>
+    <h4>ROI 價值模型</h4>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px;text-align:center">
+      <div style="background:#f0f7ff;padding:10px 4px;border-radius:6px;border-top:3px solid var(--cyan)">
+        <div style="font-size:20px;font-weight:700;color:var(--blue)">↑ 25%</div>
+        <div style="font-size:9px;color:#666;margin-top:3px">銷售預測<br>準確度<br><span style='color:var(--purple);font-weight:600'>Example</span></div>
+      </div>
+      <div style="background:#f0f7ff;padding:10px 4px;border-radius:6px;border-top:3px solid var(--light)">
+        <div style="font-size:20px;font-weight:700;color:var(--blue)">↓ 15%</div>
+        <div style="font-size:9px;color:#666;margin-top:3px">庫存積壓<br>成本<br><span style='color:var(--purple);font-weight:600'>Example</span></div>
+      </div>
+      <div style="background:#f8f0ff;padding:10px 4px;border-radius:6px;border-top:3px solid var(--purple)">
+        <div style="font-size:20px;font-weight:700;color:var(--purple)">5 秒</div>
+        <div style="font-size:9px;color:#666;margin-top:3px">知識查詢<br>(AI 大腦)<br><span style='color:var(--purple);font-weight:600'>Example</span></div>
+      </div>
+      <div style="background:#e8f7ee;padding:10px 4px;border-radius:6px;border-top:3px solid var(--green)">
+        <div style="font-size:20px;font-weight:700;color:var(--green)">14 天</div>
+        <div style="font-size:9px;color:#666;margin-top:3px">缺料預警<br>提前偵測<br><span style='color:var(--purple);font-weight:600'>Example</span></div>
+      </div>
+      <div style="background:#fdf5e6;padding:10px 4px;border-radius:6px;border-top:3px solid var(--gold)">
+        <div style="font-size:20px;font-weight:700;color:#a3761e">↑ 2-5%</div>
+        <div style="font-size:9px;color:#666;margin-top:3px">報價毛利<br>精準化<br><span style='color:var(--purple);font-weight:600'>Example</span></div>
+      </div>
+    </div>
+    <div class="hl" style="font-size:11px;margin-top:8px">
+      💡 <strong>敏捷精神：</strong>Discovery 後可依實際需求調整。客戶始終掌控方向與預算。<br>⚠️ <strong>以上所有數字皆為示意範例（Example），實際數值由 Discovery Sprint 依客戶現況精算。</strong>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">13</div>
+</div>
+
+</div>
+
+<div class="slide-page" id="slide-13">
+<div class="slide cover" style="background:linear-gradient(135deg,#00338D,#1B1F3B);justify-content:flex-end;padding-bottom:80px">
+  <div class="logo-big" style="margin-bottom:60px">K P M G</div>
+  <p style="font-size:12px;opacity:.6;max-width:800px;text-align:center;line-height:1.8">
+    The information contained herein is of a general nature and is not intended to address the circumstances of any particular individual or entity.
+    Although we endeavor to provide accurate and timely information, there can be no guarantee that such information is accurate as of the date it is received
+    or that it will continue to be accurate in the future. No one should act on such information without appropriate professional advice after a thorough
+    examination of the particular situation.
+  </p>
+  <p style="font-size:11px;opacity:.5;margin-top:20px">
+    本文所提及之一部分或全部服務，依相關獨立性規範，可能無法對KPMG之審計客戶及其關係企業提供服務。
+  </p>
+  <p style="font-size:10px;opacity:.4;margin-top:16px">
+    © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization of independent member firms
+    affiliated with KPMG International Limited, a private English company limited by guarantee.
+  </p>
+  <div class="sn" style="color:rgba(255,255,255,.3)">14</div>
+</div>
+
+</div>
+
+<!-- Navigation bar -->
+<div class="slide-nav">
+  <button onclick="go(-1)">◀</button>
+  <span class="page-info" id="pi">1 / 14</span>
+  <button onclick="go(1)">▶</button>
+  <span class="sep"></span>
+  <button class="mode-btn" id="eb" onclick="toggleEdit()">✏️ 編輯</button>
+  <button onclick="save()" id="sb" style="display:none">💾 儲存</button>
+  <span class="sep"></span>
+  <button onclick="window.print()">🖨 PDF</button>
+</div>
+
+<script>
+let cur=0,editing=false;const total=14;
+const ED='h1,h2,h3,h4,h5,p,.sub,.meta,.hl,.card,td,th,li,.sn,.slide-footer,.user-textbox,.flow-box';
+function show(){document.querySelectorAll('.slide-page').forEach((p,i)=>p.classList.toggle('active',i===cur));
+  const pg=document.querySelector('.slide-page.active'),sl=pg?pg.querySelector('.slide'):null;
+  if(sl){const vw=window.innerWidth,vh=window.innerHeight-60;sl.style.transform='scale('+Math.min(vw/1200,vh/675,1.5)+')';}
+  document.getElementById('pi').textContent=(cur+1)+' / '+total;}
+function go(d){if(editing&&document.activeElement.isContentEditable)return;cur=Math.max(0,Math.min(total-1,cur+d));show();}
+function toggleEdit(){editing=!editing;document.body.classList.toggle('edit-mode',editing);
+  document.getElementById('eb').classList.toggle('active',editing);
+  document.getElementById('sb').style.display=editing?'inline-block':'none';
+  document.querySelectorAll('.slide').forEach(s=>{s.querySelectorAll(ED).forEach(el=>{el.contentEditable=editing?'true':'false';if(!editing)el.blur();});});}
+function fmt(c){document.execCommand(c,false,null);}
+function fmtSz(v){if(v)document.execCommand('fontSize',false,v);}
+function fmtC(v){document.execCommand('foreColor',false,v);}
+function fmtBg(v){document.execCommand('hiliteColor',false,v);}
+function addTB(){const sl=document.querySelector('.slide-page.active .slide');if(!sl)return;
+  const b=document.createElement('div');b.className='user-textbox';b.contentEditable='true';b.innerHTML='點擊輸入文字';b.style.left='100px';b.style.top='200px';
+  const x=document.createElement('button');x.className='xb';x.innerHTML='\u2715';x.onclick=function(e){e.stopPropagation();b.remove();};b.appendChild(x);
+  let dr=false,ox,oy;b.addEventListener('mousedown',function(e){if(e.target===x||e.detail>=2)return;dr=true;
+    const r=b.getBoundingClientRect(),sr=sl.getBoundingClientRect(),sc=sr.width/1200;ox=e.clientX-r.left;oy=e.clientY-r.top;
+    function mm(ev){if(!dr)return;b.style.left=Math.max(0,(ev.clientX-sr.left-ox)/sc)+'px';b.style.top=Math.max(0,(ev.clientY-sr.top-oy)/sc)+'px';}
+    function mu(){dr=false;document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu);}
+    document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);});
+  sl.style.position='relative';sl.appendChild(b);b.focus();document.execCommand('selectAll',false,null);}
+function save(){document.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+  document.querySelectorAll('.xb').forEach(b=>b.style.display='none');document.body.classList.remove('edit-mode');
+  const h='<!DOCTYPE html>'+document.documentElement.outerHTML;
+  document.body.classList.add('edit-mode');document.querySelectorAll('.xb').forEach(b=>b.style.display='');
+  document.querySelectorAll('.slide').forEach(s=>{s.querySelectorAll(ED).forEach(el=>el.contentEditable='true');});
+  const bl=new Blob([h],{type:'text/html;charset=utf-8'});
+  if(window.showSaveFilePicker){(async()=>{try{const fh=await window.showSaveFilePicker({suggestedName:'KPMG_順天大腦提案.html',types:[{accept:{'text/html':['.html']}}]});
+    const w=await fh.createWritable();await w.write(bl);await w.close();alert('OK: '+fh.name);}catch(e){}})();
+  }else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='KPMG_順天大腦提案.html';a.click();}}
+const EMOJIS={'商業':['\ud83d\udcbc','\ud83d\udcc8','\ud83d\udcc9','\ud83d\udcb0','\ud83c\udfaf','\ud83d\udee0','\u2699','\ud83d\udd27','\ud83d\udcca','\ud83d\udcc1','\u2705','\u274c','\u26a0','\ud83d\udca1','\ud83d\udd0d','\ud83d\udcdd','\ud83c\udfc6','\ud83e\udd1d','\ud83d\udcac','\ud83c\udf10','\ud83d\ude80','\u2b50','\ud83d\udccc','\ud83d\udcce'],
+  'AI/\u6280\u8853':['\ud83e\udd16','\ud83e\udde0','\ud83d\udcbb','\ud83d\udcf1','\u2601','\ud83d\udd17','\ud83d\udee1','\ud83d\udd10','\ud83d\udcf6','\ud83d\udcbe','\ud83d\udda5','\u26a1','\ud83c\udf1f','\ud83e\uddec','\ud83d\udcf7','\ud83c\udfac','\ud83d\udce1','\ud83d\udce7','\ud83d\udd14','\ud83e\udd13','\ud83d\udda8'],
+  '\u5de5\u5ee0':['\ud83c\udfed','\ud83d\udee0','\u2699','\ud83d\udd29','\ud83d\udce6','\ud83d\ude9a','\ud83c\udf0d','\u267b','\ud83d\udd0b','\ud83d\udca8','\ud83c\udf21','\ud83d\udcc5','\ud83d\udc77','\ud83e\uddea','\ud83e\uddee','\u23f1','\ud83d\udcf9','\ud83d\udce5','\ud83d\udce4','\ud83d\udd04','\u2b06','\u2b07','\u27a1','\u2714'],
+  '\u8868\u60c5':['\ud83d\ude00','\ud83d\ude03','\ud83d\ude0e','\ud83e\udd14','\ud83d\ude31','\ud83d\ude4f','\ud83d\udcaa','\ud83d\udc4d','\ud83d\udc4e','\ud83d\udc4c','\u270c','\u261d','\ud83d\udc49','\ud83d\udc48','\u2764','\ud83d\udd25','\ud83c\udf89','\ud83c\udf88','\ud83c\udfc5','\ud83c\udfc6','\ud83d\udc8e','\ud83d\udd11','\ud83d\udcf0','\ud83d\udcda']};
+function toggleEmoji(){const p=document.querySelector('.emoji-picker');
+  if(p&&p.innerHTML){p.classList.toggle('show');return;}
+  const d=p||document.createElement('div');d.className='emoji-picker show';
+  const cats=document.createElement('div');cats.className='emoji-cats';
+  const grid=document.createElement('div');grid.className='emoji-grid';
+  function showCat(k){grid.innerHTML='';EMOJIS[k].forEach(e=>{const b=document.createElement('button');b.textContent=e;
+    b.onclick=()=>{document.execCommand('insertText',false,e);d.classList.remove('show');};grid.appendChild(b);});
+    cats.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.textContent===k));}
+  Object.keys(EMOJIS).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>showCat(k);cats.appendChild(b);});
+  d.appendChild(cats);d.appendChild(grid);if(!p)document.body.appendChild(d);showCat(Object.keys(EMOJIS)[0]);
+  document.addEventListener('click',function cl(e){if(!d.contains(e.target)&&!e.target.closest('.fmt-bar')){d.classList.remove('show');document.removeEventListener('click',cl);}});}
+document.addEventListener('keydown',e=>{
+  if(editing&&document.activeElement.isContentEditable){if(e.key==='s'&&e.ctrlKey){e.preventDefault();save();}return;}
+  if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);
+  if(e.key==='Home'){cur=0;show();}if(e.key==='End'){cur=total-1;show();}
+  if(e.key==='p'&&e.ctrlKey){e.preventDefault();window.print();}
+  if(e.key==='e'&&!e.ctrlKey&&!e.altKey)toggleEdit();
+  if(e.key==='s'&&e.ctrlKey){e.preventDefault();save();}});
+window.addEventListener('resize',show);show();
+</script>
+
+</body>
+</html>

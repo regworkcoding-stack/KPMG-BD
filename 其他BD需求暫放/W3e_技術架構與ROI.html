@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>KPMG | AI 技術架構與 ROI</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#00338D;--light:#005EB8;--cyan:#009FDA;--dark:#1B1F3B;--gray:#58595B;--gold:#C4922A;--purple:#764ba2;--bg:#f4f6f9;--white:#fff;--green:#27ae60;--red:#e74c3c}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:#333;line-height:1.7}
+.slide{width:1200px;min-height:675px;margin:40px auto;background:var(--white);border-radius:4px;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden;position:relative;page-break-after:always}
+.slide-hd{background:var(--blue);color:#fff;padding:22px 56px 18px;display:flex;justify-content:space-between;align-items:center}
+.slide-hd h2{font-size:19px;font-weight:500;letter-spacing:1px}
+.slide-hd .logo{font-size:26px;font-weight:700;letter-spacing:4px}
+.slide-bd{padding:20px 56px 14px}
+.sn{position:absolute;bottom:14px;right:36px;color:#bbb;font-size:12px}
+h3{font-size:22px;color:var(--blue);margin-bottom:12px;padding-bottom:6px;border-bottom:3px solid var(--cyan)}
+h4{font-size:15px;color:var(--light);margin:10px 0 6px}
+.hl{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);border-left:4px solid var(--cyan);padding:12px 18px;border-radius:0 8px 8px 0;margin:10px 0;font-size:12.5px}
+.hl.ai{background:linear-gradient(135deg,#f8f0ff,#f0e8ff);border-left-color:var(--purple)}
+.hl.gold{background:linear-gradient(135deg,#fef9f0,#fdf3e0);border-left-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px;border-radius:6px;overflow:hidden}
+th{background:var(--blue);color:#fff;padding:7px 10px;text-align:left;font-weight:500}
+td{padding:7px 10px;border-bottom:1px solid #e8e8e8}
+tr:nth-child(even) td{background:#f8fafc}
+.sm{font-size:11px;color:#888}
+.arch-layer{display:flex;align-items:stretch;border-radius:8px;margin:6px 0;overflow:hidden}
+.arch-l{color:#fff;padding:10px 14px;font-size:12px;font-weight:700;text-align:center;min-width:70px;display:flex;flex-direction:column;justify-content:center}
+.arch-r{flex:1;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.arch-tag{background:rgba(255,255,255,.7);padding:4px 10px;border-radius:12px;font-size:11px;font-weight:500;color:#333}
+.roi-box{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);border-radius:12px;padding:20px;text-align:center}
+.roi-box .big{font-size:36px;font-weight:900;color:var(--blue)}
+.roi-box .sub{font-size:13px;color:#888;margin-top:4px}
+@media print{.slide{box-shadow:none;margin:0}}
+</style>
+</head>
+<body>
+
+<!-- AI 技術架構總覽 -->
+<div class="slide">
+  <div class="slide-hd"><h2>04 AI 技術架構總覽</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>四層架構 — 從基礎到應用</h3>
+    <div class="arch-layer" style="background:#f8f0ff">
+      <div class="arch-l" style="background:var(--purple)">L4<br>應用層</div>
+      <div class="arch-r"><span class="arch-tag">三層戰情室</span><span class="arch-tag">Line/Teams 推播</span><span class="arch-tag">OpsBot 對話</span><span class="arch-tag">PDM 搜尋</span><span class="arch-tag">物料預警面板</span></div>
+    </div>
+    <div class="arch-layer" style="background:#f0e8ff">
+      <div class="arch-l" style="background:var(--dark)">L3<br>AI 層</div>
+      <div class="arch-r"><span class="arch-tag">LLM (GPT/Claude/Gemini)</span><span class="arch-tag">RAG 架構</span><span class="arch-tag">Agent Workflow</span><span class="arch-tag">AI OCR</span><span class="arch-tag">異常偵測</span></div>
+    </div>
+    <div class="arch-layer" style="background:#e8f4fd">
+      <div class="arch-l" style="background:var(--blue)">L2<br>數據層</div>
+      <div class="arch-r"><span class="arch-tag">數據整地引擎</span><span class="arch-tag">ETL Pipeline</span><span class="arch-tag">Vector DB</span><span class="arch-tag">API Gateway</span><span class="arch-tag">Data Quality</span></div>
+    </div>
+    <div class="arch-layer" style="background:#f0f7ff">
+      <div class="arch-l" style="background:var(--cyan)">L1<br>基礎層</div>
+      <div class="arch-r"><span class="arch-tag">標準化流程(SOP)</span><span class="arch-tag">KPI 體系</span><span class="arch-tag">ERP / MES</span><span class="arch-tag">PDM 文件庫</span><span class="arch-tag">IoT 感測器</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- AI 技術棧 -->
+<div class="slide">
+  <div class="slide-hd"><h2>04 AI 技術棧</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>技術棧 — 全端 AI 能力</h3>
+    <div class="grid2">
+      <table>
+        <tr><th>領域</th><th>技術</th></tr>
+        <tr><td>LLM</td><td>OpenAI GPT-4o · Claude 3.5 · Gemini 2.5</td></tr>
+        <tr><td>RAG</td><td>LangChain · LlamaIndex · Pinecone / Chroma</td></tr>
+        <tr><td>Agent</td><td>Function Calling · Tool Use · Workflow</td></tr>
+        <tr><td>OCR</td><td>GPT-4 Vision · Claude Vision · Custom Pipeline</td></tr>
+      </table>
+      <table>
+        <tr><th>領域</th><th>技術</th></tr>
+        <tr><td>BI</td><td>Power BI · Custom Dashboard · Grafana</td></tr>
+        <tr><td>推播</td><td>Line Messaging API · Teams Webhook · Email</td></tr>
+        <tr><td>部署</td><td>Docker · Cloud/On-premise 彈性</td></tr>
+        <tr><td>安全</td><td>地端部署 · VPN · 數據不出廠</td></tr>
+      </table>
+    </div>
+    <div class="hl" style="margin-top:12px"><strong>🛡️ 資安承諾：</strong>所有 AI 模型支援地端部署，核心數據不離開客戶環境。LLM API 僅傳遞擷取後的結構化摘要，原始數據不上雲。</div>
+    <div class="hl gold"><strong>🔄 技術中立：</strong>KPMG 不綁定單一 LLM 廠商。GPT/Claude/Gemini 依場景選用最佳模型，避免 vendor lock-in。</div>
+  </div>
+</div>
+
+<!-- ROI 投資回報預估 -->
+<div class="slide">
+  <div class="slide-hd"><h2>04 ROI 投資回報預估</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>量化效益 — 給財務決策者看的數字</h3>
+    <table>
+      <tr><th>效益類別</th><th>指標</th><th style="color:#ff6b6b">Before</th><th style="color:#4ecdc4">After</th><th>年化效益</th></tr>
+      <tr><td>人力效率</td><td>數據蒐集工時</td><td style="color:var(--red)">2hr/天×人</td><td style="color:var(--green)">0（AI 自動）</td><td>NT$___萬/年</td></tr>
+      <tr><td>品質改善</td><td>異常反應時間</td><td style="color:var(--red)">4+ 小時</td><td style="color:var(--green)">< 5 分鐘</td><td>損失減少___%</td></tr>
+      <tr><td>庫存優化</td><td>週轉天數</td><td style="color:var(--red)">___天</td><td style="color:var(--green)">降低___%</td><td>資金釋放 NT$___萬</td></tr>
+      <tr><td>缺料預防</td><td>缺料停線次數</td><td style="color:var(--red)">___次/年</td><td style="color:var(--green)">趨近 0</td><td>NT$___萬</td></tr>
+      <tr><td>知識效率</td><td>資料搜尋時間</td><td style="color:var(--red)">2-4 小時</td><td style="color:var(--green)">< 5 分鐘（AI）</td><td>人均___hr/月</td></tr>
+      <tr><td>溝通效率</td><td>交期確認時間</td><td style="color:var(--red)">2hr（電話）</td><td style="color:var(--green)">即時（OpsBot）</td><td>節省 30%</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ROI 投資回報（續） -->
+<div class="slide">
+  <div class="slide-hd"><h2>04 ROI 投資回報（續）</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>投資回收期與預期報酬</h3>
+    <div class="grid2" style="margin-top:12px">
+      <div class="roi-box">
+        <div class="big">8-14 個月</div>
+        <div class="sub">典型投資回收期</div>
+      </div>
+      <div class="roi-box" style="background:linear-gradient(135deg,#f8f0ff,#f0e8ff)">
+        <div class="big" style="color:var(--purple)">150-300%</div>
+        <div class="sub">2 年期 ROI</div>
+      </div>
+    </div>
+    <div class="hl gold"><strong>⚠️ 以上為跨產業典型範圍，實際數值由 Discovery Sprint 精算。</strong> KPMG 用真實數據證明價值 — 不畫大餅，用數字說話。</div>
+    <h4 style="margin-top:14px">實績基準對照</h4>
+    <div style="display:flex;gap:12px">
+      <div style="flex:1;text-align:center;padding:12px;background:#f0f7ff;border-radius:8px;border-top:3px solid var(--cyan)"><div style="font-size:18px;font-weight:700;color:var(--blue)">99.1%</div><div style="font-size:11px;color:#888">Client A AI OCR 正確率</div></div>
+      <div style="flex:1;text-align:center;padding:12px;background:#f0fff4;border-radius:8px;border-top:3px solid var(--green)"><div style="font-size:18px;font-weight:700;color:var(--green)">0 次</div><div style="font-size:11px;color:#888">Client C 缺料停線（導入後）</div></div>
+      <div style="flex:1;text-align:center;padding:12px;background:#f8f0ff;border-radius:8px;border-top:3px solid var(--purple)"><div style="font-size:18px;font-weight:700;color:var(--purple)">64%</div><div style="font-size:11px;color:#888">Client C 大水庫統一管控比例</div></div>
+      <div style="flex:1;text-align:center;padding:12px;background:#fff9e6;border-radius:8px;border-top:3px solid var(--gold)"><div style="font-size:18px;font-weight:700;color:var(--gold)">5 秒</div><div style="font-size:11px;color:#888">Client A 全廠狀態掌握</div></div>
+    </div>
+    <div class="hl ai" style="margin-top:12px"><strong>🚀 下一步：</strong>啟動 Discovery Sprint（2 週），KPMG 團隊將用貴公司的實際數據計算精確 ROI，並產出具體的模組選擇建議與優先排序。</div>
+  </div>
+</div>
+
+</body>
+</html>

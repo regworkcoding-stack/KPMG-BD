@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>KPMG 提案組裝器 | Proposal Builder</title>
+<meta name="description" content="拖拉組合提案模塊，快速產出客製化提案">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--k-blue:#00338D;--k-light:#005EB8;--k-cyan:#009FDA;--k-dark:#1B1F3B;--k-gold:#C4922A;--k-purple:#764ba2;--k-bg:#0f1117;--k-sidebar:#161822;--k-card:#1e2030;--k-border:#2a2d3e;--k-text:#e0e0e0;--k-muted:#888}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter','Noto Sans TC',sans-serif;background:var(--k-bg);color:var(--k-text);overflow:hidden;height:100vh}
+#app{display:flex;height:100vh}
+
+/* === SIDEBAR === */
+#sidebar{width:340px;background:var(--k-sidebar);border-right:1px solid var(--k-border);display:flex;flex-direction:column;flex-shrink:0}
+.sidebar-hd{padding:20px 20px 16px;border-bottom:1px solid var(--k-border);background:linear-gradient(135deg,var(--k-blue),var(--k-dark))}
+.sidebar-hd .logo{font-size:22px;font-weight:700;letter-spacing:4px;color:#fff}
+.sidebar-hd .sub{font-size:12px;color:rgba(255,255,255,.7);margin-top:4px}
+.sidebar-hd .sub2{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px}
+#search{width:100%;padding:8px 12px;background:var(--k-card);border:1px solid var(--k-border);border-radius:6px;color:var(--k-text);font-size:13px;margin-top:10px;outline:none;transition:border-color .2s}
+#search:focus{border-color:var(--k-cyan)}
+#search::placeholder{color:var(--k-muted)}
+#module-list{flex:1;overflow-y:auto;padding:8px}
+#module-list::-webkit-scrollbar{width:5px}
+#module-list::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+
+.cat-group{margin-bottom:6px}
+.cat-header{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;border-radius:6px;font-size:13px;font-weight:600;color:var(--k-text);transition:background .2s;user-select:none}
+.cat-header:hover{background:rgba(255,255,255,.05)}
+.cat-header .arrow{transition:transform .2s;font-size:10px}
+.cat-header.open .arrow{transform:rotate(90deg)}
+.cat-header .badge{margin-left:auto;background:var(--k-blue);color:#fff;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:500}
+.cat-slides{display:none;padding:0 4px 4px}
+.cat-header.open+.cat-slides{display:block}
+
+.mod-card{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:3px 0;background:var(--k-card);border:1px solid var(--k-border);border-radius:8px;cursor:grab;transition:all .2s;user-select:none}
+.mod-card:hover{border-color:var(--k-cyan);background:#252840;transform:translateX(3px)}
+.mod-card:active{cursor:grabbing}
+.mod-card .mc-icon{font-size:20px;flex-shrink:0}
+.mod-card .mc-info{flex:1;min-width:0}
+.mod-card .mc-title{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mod-card .mc-src{font-size:10px;color:var(--k-muted);margin-top:1px}
+.mod-card .mc-add{width:24px;height:24px;border-radius:50%;background:transparent;border:1px solid var(--k-border);color:var(--k-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .2s;flex-shrink:0}
+.mod-card .mc-add:hover{background:var(--k-cyan);color:#fff;border-color:var(--k-cyan)}
+.mod-card .mc-chk{width:18px;height:18px;accent-color:var(--k-cyan);cursor:pointer;flex-shrink:0}
+.mod-card.in-canvas{opacity:.5;border-style:dashed}
+.batch-bar{display:none;padding:8px 12px;background:var(--k-card);border:1px solid var(--k-cyan);border-radius:8px;margin:4px 8px;gap:6px;align-items:center}
+.batch-bar.show{display:flex}
+.batch-bar .bb-count{font-size:12px;color:var(--k-cyan);font-weight:600;flex:1}
+.batch-bar .bb-btn{padding:5px 14px;border-radius:6px;border:none;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s}
+.batch-bar .bb-add{background:var(--k-cyan);color:#fff}.batch-bar .bb-add:hover{opacity:.85}
+.batch-bar .bb-clr{background:transparent;border:1px solid var(--k-border);color:var(--k-muted)}.batch-bar .bb-clr:hover{color:#fff}
+.cat-header .cat-selall{margin-left:auto;font-size:10px;color:var(--k-cyan);cursor:pointer;padding:2px 8px;border:1px solid var(--k-cyan);border-radius:10px;opacity:0;transition:opacity .2s}
+.cat-header:hover .cat-selall{opacity:1}
+.cat-header .cat-selall:hover{background:var(--k-cyan);color:#fff}
+
+/* === MAIN === */
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+#toolbar{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--k-border);background:var(--k-sidebar);flex-shrink:0}
+#toolbar .info{font-size:13px;color:var(--k-muted)}
+#toolbar .info span{color:var(--k-cyan);font-weight:700;font-size:16px}
+.tb-spacer{flex:1}
+.tb-btn{padding:8px 18px;border-radius:6px;border:1px solid var(--k-border);background:var(--k-card);color:var(--k-text);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+.tb-btn:hover{border-color:var(--k-cyan);color:var(--k-cyan)}
+.tb-btn.primary{background:linear-gradient(135deg,var(--k-blue),var(--k-cyan));border:none;color:#fff}
+.tb-btn.primary:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,159,218,.3)}
+.tb-btn.danger:hover{border-color:#e74c3c;color:#e74c3c}
+
+#canvas-wrap{flex:1;overflow-y:auto;padding:24px}
+#canvas-wrap::-webkit-scrollbar{width:6px}
+#canvas-wrap::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+#canvas{max-width:900px;margin:0 auto;min-height:calc(100vh - 100px)}
+
+.canvas-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:60vh;color:var(--k-muted);text-align:center}
+.canvas-empty .big{font-size:48px;margin-bottom:16px;opacity:.3}
+.canvas-empty h3{font-size:18px;font-weight:500;margin-bottom:8px;color:var(--k-text)}
+.canvas-empty p{font-size:13px;line-height:1.8}
+
+.cv-item{position:relative;margin-bottom:16px;border-radius:10px;border:2px solid var(--k-border);background:var(--k-card);overflow:hidden;transition:all .3s;cursor:grab}
+.cv-item:hover{border-color:var(--k-cyan)}
+.cv-item.dragging{opacity:.4;border-style:dashed}
+.cv-item.drag-over{border-color:var(--k-gold);box-shadow:0 0 0 3px rgba(196,146,42,.2)}
+.cv-item .cv-bar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(0,0,0,.3);font-size:12px}
+.cv-item .cv-num{background:var(--k-blue);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.cv-item .cv-title{font-weight:600;flex:1}
+.cv-item .cv-acts{display:flex;gap:4px}
+.cv-item .cv-btn{width:26px;height:26px;border-radius:4px;border:1px solid var(--k-border);background:transparent;color:var(--k-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s}
+.cv-item .cv-btn:hover{color:#fff;border-color:var(--k-cyan);background:rgba(0,159,218,.15)}
+.cv-item .cv-btn.del:hover{border-color:#e74c3c;color:#e74c3c;background:rgba(231,76,60,.1)}
+.cv-preview{width:100%;position:relative;overflow:hidden}
+.cv-preview iframe{display:block;width:1200px;height:675px;border:none;transform-origin:top left;pointer-events:none}
+
+.drop-indicator{height:4px;background:var(--k-cyan);border-radius:2px;margin:4px 0;transition:opacity .2s;box-shadow:0 0 8px rgba(0,159,218,.5)}
+
+/* Loading */
+#loading{position:fixed;inset:0;background:var(--k-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s}
+#loading.hide{opacity:0;pointer-events:none}
+#loading .spinner{width:40px;height:40px;border:3px solid var(--k-border);border-top-color:var(--k-cyan);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loading p{margin-top:16px;color:var(--k-muted);font-size:13px}
+#loading .logo-ld{font-size:28px;font-weight:700;letter-spacing:4px;color:var(--k-cyan);margin-bottom:24px}
+
+/* Folder picker */
+.folder-picker{padding:12px;text-align:center}
+.pick-btn{width:100%;padding:10px 16px;border-radius:8px;border:2px dashed var(--k-cyan);background:rgba(0,159,218,.08);color:var(--k-cyan);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.pick-btn:hover{background:rgba(0,159,218,.15);border-style:solid;transform:translateY(-1px)}
+.pick-btn .ico{font-size:18px}
+.pick-hint{font-size:10px;color:var(--k-muted);margin-top:6px;line-height:1.5}
+/* Help modal */
+.help-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:9998;display:none;justify-content:center;align-items:center}
+.help-overlay.show{display:flex}
+.help-modal{background:var(--k-sidebar);border:1px solid var(--k-border);border-radius:16px;width:860px;max-height:85vh;overflow-y:auto;padding:0;box-shadow:0 24px 80px rgba(0,0,0,.5);position:relative}
+.help-modal::-webkit-scrollbar{width:5px}.help-modal::-webkit-scrollbar-thumb{background:#444;border-radius:3px}
+.help-modal .hm-hd{padding:24px 32px 16px;border-bottom:1px solid var(--k-border);background:linear-gradient(135deg,var(--k-blue),var(--k-dark));border-radius:16px 16px 0 0;position:sticky;top:0;z-index:1}
+.help-modal .hm-hd h2{color:#fff;font-size:22px;font-weight:700;letter-spacing:1px}
+.help-modal .hm-hd p{color:rgba(255,255,255,.6);font-size:12px;margin-top:4px}
+.help-modal .hm-close{position:absolute;top:20px;right:24px;background:rgba(255,255,255,.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.help-modal .hm-close:hover{background:rgba(255,255,255,.3)}
+.help-modal .hm-bd{padding:24px 32px 32px}
+.help-modal .hm-sec{margin-bottom:24px}
+.help-modal .hm-sec h3{font-size:16px;color:var(--k-cyan);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.help-modal .hm-sec h3 .ico{font-size:20px}
+.help-modal .hm-step{display:flex;gap:12px;margin-bottom:8px;padding:10px 14px;background:var(--k-card);border:1px solid var(--k-border);border-radius:8px;align-items:flex-start}
+.help-modal .hm-step .num{background:var(--k-cyan);color:#fff;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.help-modal .hm-step .txt{font-size:13px;line-height:1.7;color:var(--k-text)}
+.help-modal .hm-step .txt strong{color:var(--k-cyan)}
+.help-modal .hm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.help-modal .hm-card{padding:12px 14px;background:var(--k-card);border:1px solid var(--k-border);border-radius:8px;font-size:12px;line-height:1.7}
+.help-modal .hm-card .hc-title{font-weight:600;color:var(--k-cyan);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.help-modal .hm-card kbd{background:rgba(0,159,218,.15);color:var(--k-cyan);padding:1px 6px;border-radius:4px;font-size:11px;font-family:monospace;border:1px solid rgba(0,159,218,.2)}
+.help-modal .hm-note{background:rgba(196,146,42,.08);border:1px solid rgba(196,146,42,.2);border-radius:8px;padding:12px 16px;font-size:12px;color:var(--k-gold);line-height:1.7;margin-top:12px}
+.file-drop-zone{margin:8px 12px;padding:16px;border:2px dashed var(--k-border);border-radius:8px;text-align:center;color:var(--k-muted);font-size:12px;transition:all .2s}
+.file-drop-zone.drag-active{border-color:var(--k-gold);background:rgba(196,146,42,.08);color:var(--k-gold)}
+.file-drop-zone .ico{font-size:24px;margin-bottom:6px}
+.mode-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:600;margin-left:6px}
+.mode-badge.online{background:rgba(39,174,96,.2);color:#27ae60}
+.mode-badge.offline{background:rgba(196,146,42,.2);color:var(--k-gold)}
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="logo-ld">KPMG</div>
+  <div class="spinner"></div>
+  <p>載入提案模塊中...</p>
+</div>
+
+<div id="app">
+  <aside id="sidebar">
+    <div class="sidebar-hd">
+      <div class="logo">KPMG <span id="mode-badge"></span></div>
+      <div class="sub">提案組裝器 Proposal Builder</div>
+      <div class="sub2">從左側拖拉模塊到右側畫布</div>
+      <input type="text" id="search" placeholder="🔍 搜尋模塊...">
+    </div>
+    <div id="folder-picker" style="display:none">
+      <div class="folder-picker">
+        <button class="pick-btn" onclick="document.getElementById('folder-input').click()">
+          <span class="ico">📂</span> 選擇模板資料夾
+        </button>
+        <div class="pick-hint">選擇「網頁素材」資料夾<br>（包含 W0～W7 等 HTML 模板檔案）</div>
+      </div>
+      <div class="file-drop-zone" id="file-drop">
+        <div class="ico">📎</div>
+        或將 HTML 檔案拖放到這裡
+      </div>
+    </div>
+    <input type="file" id="folder-input" webkitdirectory multiple accept=".html" style="display:none">
+    <input type="file" id="file-input" multiple accept=".html" style="display:none">
+    <div id="module-list"></div>
+  </aside>
+  <div id="main">
+    <header id="toolbar">
+      <div class="info">已選 <span id="count">0</span> 頁</div>
+      <div class="tb-spacer"></div>
+      <button class="tb-btn danger" onclick="clearCanvas()">🗑 清空</button>
+      <button class="tb-btn" onclick="previewAll()">👁 預覽</button>
+      <button class="tb-btn" onclick="showHelp()">❓ 使用說明</button>
+      <button class="tb-btn" id="refreshBtn" onclick="clearCacheAndReload()" style="display:none">🔄 重新載入模板</button>
+      <button class="tb-btn primary" onclick="exportHTML()">📥 匯出簡報</button>
+    </header>
+    <div id="canvas-wrap">
+      <div id="canvas"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Help Modal -->
+<div class="help-overlay" id="help-overlay" onclick="if(event.target===this)closeHelp()">
+  <div class="help-modal">
+    <div class="hm-hd">
+      <h2>📖 KPMG 提案組裝器 — 使用說明</h2>
+      <p>快速組合模板、匯出可編輯簡報、轉 PDF</p>
+      <button class="hm-close" onclick="closeHelp()">✕</button>
+    </div>
+    <div class="hm-bd">
+
+      <!-- Section 1: 基本流程 -->
+      <div class="hm-sec">
+        <h3><span class="ico">🚀</span> 基本操作流程</h3>
+        <div class="hm-step"><div class="num">1</div><div class="txt">開啟後系統自動掃描 <strong>網頁素材/</strong> 資料夾，載入所有 HTML 模板（W0～W7 系列）。左側會依分類顯示所有可用模塊。</div></div>
+        <div class="hm-step"><div class="num">2</div><div class="txt">從左側面板<strong>拖拉模塊</strong>到右側畫布，或點擊模塊右方的 <strong>＋</strong> 按鈕加入。同一模塊可重複加入。</div></div>
+        <div class="hm-step"><div class="num">3</div><div class="txt">畫布中的模塊可<strong>拖拉排序</strong>、點擊 <strong>↑↓</strong> 上下移動、或點 <strong>✕</strong> 移除不需要的頁面。</div></div>
+        <div class="hm-step"><div class="num">4</div><div class="txt">點擊 <strong>👁 預覽</strong> 在新分頁中檢視簡報效果；確認後點 <strong>📥 匯出簡報</strong> 下載完成的 HTML 簡報檔。</div></div>
+      </div>
+
+      <!-- Section 2: 匯出後編輯功能 -->
+      <div class="hm-sec">
+        <h3><span class="ico">✏️</span> 匯出後的編輯功能（PPT 級操作）</h3>
+        <p style="font-size:12px;color:var(--k-muted);margin-bottom:10px">匯出的 HTML 簡報自帶編輯引擎，可直接在瀏覽器中修改內容：</p>
+        <div class="hm-grid">
+          <div class="hm-card">
+            <div class="hc-title">📝 文字編輯</div>
+            按 <kbd>E</kbd> 進入編輯模式，直接點擊投影片上任何文字即可修改。支援標題、段落、卡片、表格儲存格等。
+          </div>
+          <div class="hm-card">
+            <div class="hc-title">🎨 格式工具列</div>
+            編輯模式下出現工具列：<kbd>B</kbd> 粗體、<kbd>I</kbd> 斜體、<kbd>U</kbd> 底線、字級（7級）、字色、底色螢光標記。
+          </div>
+          <div class="hm-card">
+            <div class="hc-title">📦 新增文字框</div>
+            點擊工具列的「＋文字框」按鈕，可在投影片任意位置新增可拖曳的文字區塊。hover 顯示紅色刪除鈕。
+          </div>
+          <div class="hm-card">
+            <div class="hc-title">😀 Emoji 圖示</div>
+            點擊工具列 😀 按鈕開啟選擇器，內建商業、AI/技術、工廠、表情 4 大類共 96 個常用圖示。
+          </div>
+          <div class="hm-card">
+            <div class="hc-title">📏 表格欄寬</div>
+            編輯模式下，拖曳表格儲存格右側邊界可調整欄寬，自動適配 Slide 縮放比例。
+          </div>
+          <div class="hm-card">
+            <div class="hc-title">💾 儲存修改</div>
+            按 <kbd>Ctrl+S</kbd> 或底部「💾 儲存」按鈕，將修改後的檔案另存。支援 File System Access API 直接覆蓋原檔。
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: 快捷鍵 -->
+      <div class="hm-sec">
+        <h3><span class="ico">⌨️</span> 簡報模式快捷鍵</h3>
+        <div class="hm-grid">
+          <div class="hm-card"><kbd>← →</kbd> 或 <kbd>Space</kbd>　上下一頁</div>
+          <div class="hm-card"><kbd>Home</kbd> / <kbd>End</kbd>　跳到首頁 / 末頁</div>
+          <div class="hm-card"><kbd>E</kbd>　切換編輯模式</div>
+          <div class="hm-card"><kbd>Ctrl+S</kbd>　儲存修改</div>
+          <div class="hm-card"><kbd>Ctrl+P</kbd>　列印 / 匯出 PDF</div>
+          <div class="hm-card"><kbd>F11</kbd>　全螢幕簡報</div>
+        </div>
+      </div>
+
+      <!-- Section 4: 轉 PDF -->
+      <div class="hm-sec">
+        <h3><span class="ico">🖨️</span> 轉 PDF 方式</h3>
+        <div class="hm-step"><div class="num">A</div><div class="txt"><strong>瀏覽器列印</strong>：在簡報頁按 <kbd>Ctrl+P</kbd>，選擇「另存為 PDF」。已內建 @media print 樣式，背景色自動保留。</div></div>
+        <div class="hm-step"><div class="num">B</div><div class="txt"><strong>一鍵腳本</strong>：同資料夾下的 <strong>轉PDF.bat</strong>（需安裝 Playwright），雙擊即可將最新匯出的 HTML 向量轉換為 PDF。</div></div>
+      </div>
+
+      <!-- Section 5: 模板管理 -->
+      <div class="hm-sec">
+        <h3><span class="ico">📂</span> 模板管理</h3>
+        <div class="hm-step"><div class="num">•</div><div class="txt">所有模板放在 <strong>網頁素材/</strong> 資料夾。新增 HTML 檔案後<strong>重新整理</strong>瀏覽器即自動出現在左側面板。</div></div>
+        <div class="hm-step"><div class="num">•</div><div class="txt">檔名以 <strong>W0～W7</strong> 開頭自動歸類（W0 封面、W2 因果模型、W3 服務模組、W4 差異化…）。<strong>W-</strong> 開頭歸入「客製化提案」。</div></div>
+        <div class="hm-step"><div class="num">•</div><div class="txt"><strong>離線模式</strong>（file:// 開啟）：點擊左側「選擇模板資料夾」或直接拖放 HTML 檔案到左側面板。</div></div>
+      </div>
+
+      <div class="hm-note">💡 <strong>提示</strong>：匯出的 HTML 是完全獨立的檔案，不依賴任何外部資源（除 Google Fonts），可直接 email 寄送或放在任何位置開啟使用。</div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 🔄 自動掃描模式：自動偵測資料夾內所有 .html 模板檔案
+//    - 修改現有檔案 → 重新整理即可同步
+//    - 新增 HTML 檔案 → 重新整理即自動出現
+//    - 不需要手動維護檔案清單
+// ============================================================
+
+// === HELP MODAL ===
+function showHelp() {
+  document.getElementById('help-overlay').classList.add('show');
+}
+function closeHelp() {
+  document.getElementById('help-overlay').classList.remove('show');
+}
+
+// Category auto-detection from filename
+function detectCategory(filename) {
+  if (/^W0/i.test(filename)) return { cat: 'W0 封面與目次', icon: '📋' };
+  if (/^W1/i.test(filename)) return { cat: 'W1 客戶痛點', icon: '🔥' };
+  if (/^W2/i.test(filename)) return { cat: 'W2 Cortex 因果模型', icon: '🧬' };
+  if (/^W3\.\d/i.test(filename)) return { cat: 'W3 服務模組總覽', icon: '🗺️' };
+  if (/^W3[a-z]/i.test(filename)) return { cat: 'W3 服務模組明細', icon: '🧩' };
+  if (/^W3/i.test(filename)) return { cat: 'W3 服務模組', icon: '🧩' };
+  if (/^W4/i.test(filename)) return { cat: 'W4 為什麼選 KPMG', icon: '⚡' };
+  if (/^W5/i.test(filename)) return { cat: 'W5 敏捷執行', icon: '🚀' };
+  if (/^W6/i.test(filename)) return { cat: 'W6 案例與結語', icon: '🏆' };
+  if (/^W7/i.test(filename)) return { cat: 'W7 結尾頁', icon: '🎯' };
+  if (/^W8/i.test(filename)) return { cat: 'W8 附錄', icon: '📎' };
+  if (/^W9/i.test(filename)) return { cat: 'W9 其他', icon: '📂' };
+  if (/^W-/i.test(filename)) return { cat: '客製化提案', icon: '🎯' };
+  if (/^AI/i.test(filename)) return { cat: '舊版完整模板', icon: '📄' };
+  return { cat: '其他模板', icon: '📂' };
+}
+
+// Slide title extraction helpers
+function extractSlideTitle(slideEl) {
+  const hd = slideEl.querySelector('.slide-hd h2');
+  if (hd) return hd.textContent.trim();
+  const h1 = slideEl.querySelector('h1');
+  if (h1) return h1.textContent.trim();
+  if (slideEl.classList.contains('cover')) return '封面 Cover';
+  if (slideEl.classList.contains('closing')) return '結語 Thank You';
+  return '未命名頁面';
+}
+
+function getSlideIcon(title) {
+  if (/封面|cover/i.test(title)) return '🎨';
+  if (/目次|content/i.test(title)) return '📋';
+  if (/痛點/.test(title)) return '🔥';
+  if (/因果|Cortex/.test(title)) return '🧬';
+  if (/差異|比較/.test(title)) return '⚡';
+  if (/FAQ|疑問/.test(title)) return '❓';
+  if (/DNA|團隊/.test(title)) return '👥';
+  if (/總覽|Overview/.test(title)) return '🗺️';
+  if (/M1|商機|Market/.test(title)) return '🎯';
+  if (/M2|供應鏈|SCM/.test(title)) return '📦';
+  if (/M3|品質|Quality/.test(title)) return '⚠️';
+  if (/M4|數據|Data/.test(title)) return '🤖';
+  if (/M5|知識|Knowledge|PDM/.test(title)) return '📁';
+  if (/M6|流程|Process/.test(title)) return '🔧';
+  if (/M7|戰情|Command/.test(title)) return '📊';
+  if (/M8|OpsBot|營運助手/.test(title)) return '💬';
+  if (/架構/.test(title)) return '🏛️';
+  if (/ROI/.test(title)) return '💰';
+  if (/敏捷|Sprint/.test(title)) return '🚀';
+  if (/案例/.test(title)) return '🏆';
+  if (/費用/.test(title)) return '💼';
+  if (/Thank|結語/.test(title)) return '🎯';
+  if (/服務方案/.test(title)) return '🧩';
+  return '📄';
+}
+
+// === STATE ===
+let allModules = []; // {id, title, icon, cat, catIcon, source, html, css}
+let canvas = []; // array of module ids
+let dragSrcId = null;
+let dragFromCanvas = false;
+let loadedFileCount = 0;
+
+// === AUTO-DISCOVER HTML FILES FROM DIRECTORY ===
+const TEMPLATE_DIR = '網頁素材/';
+
+async function discoverHtmlFiles() {
+  try {
+    // Fetch directory listing from 網頁素材/ subdirectory
+    const resp = await fetch(TEMPLATE_DIR + '?t=' + Date.now(), { headers: { 'Accept': 'text/html' }, cache: 'no-store' });
+    const html = await resp.text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    
+    // Parse all <a> links that end with .html
+    const links = doc.querySelectorAll('a[href]');
+    const files = [];
+    links.forEach(a => {
+      const href = decodeURIComponent(a.getAttribute('href')).replace(/^[.\/\\]+/g, '');
+      if (href.endsWith('.html') && !href.includes('ProposalBuilder')) {
+        // Extract just the filename
+        const fname = href.split('/').pop().split('\\').pop();
+        if (fname) files.push(TEMPLATE_DIR + fname);
+      }
+    });
+    
+    // Sort: W0 → W2 → W3.1 → W3a → W3b → ... → W7 → AI → others
+    files.sort((a, b) => {
+      const na = a.split('/').pop();
+      const nb = b.split('/').pop();
+      // Match W followed by digit, then optional sub-id: dot+digit(s) OR letter
+      // e.g. W0, W2, W3.1, W3a, W3b, W4, W5, W6, W7
+      const wa = na.match(/^W(\d)(?:\.(\d+)|([a-z]))?/i);
+      const wb = nb.match(/^W(\d)(?:\.(\d+)|([a-z]))?/i);
+      if (wa && wb) {
+        // Compare main digit first
+        if (wa[1] !== wb[1]) return wa[1].localeCompare(wb[1]);
+        // Same digit: dot-notation (W3.1) sorts before letter (W3a)
+        const dotA = wa[2] || ''; const dotB = wb[2] || '';
+        const subA = wa[3] || ''; const subB = wb[3] || '';
+        // No sub-id sorts first
+        if (!dotA && !subA && (dotB || subB)) return -1;
+        if ((dotA || subA) && !dotB && !subB) return 1;
+        // Dot-notation sorts before letter
+        if (dotA && subB) return -1;
+        if (subA && dotB) return 1;
+        // Both dot-notation: compare numerically
+        if (dotA && dotB) return parseInt(dotA) - parseInt(dotB);
+        // Both letter: compare alphabetically
+        if (subA && subB) return subA.localeCompare(subB);
+        return 0;
+      }
+      if (wa) return -1;
+      if (wb) return 1;
+      return na.localeCompare(nb);
+    });
+    
+    return files;
+  } catch(e) {
+    console.warn('Auto-discover failed, using fallback list:', e);
+    // Fallback: hardcoded list pointing to 網頁素材/ subdirectory
+    return [
+      '網頁素材/W0_封面與目次.html',
+      '網頁素材/W2_Cortex_因果模型.html',
+      '網頁素材/W3.1_服務模組總覽.html',
+      '網頁素材/W3a_進攻_M1.html',
+      '網頁素材/W3b_防守_M2M3.html',
+      '網頁素材/W3c_效率_M4M5M6.html',
+      '網頁素材/W3d_貫穿_M7M8.html',
+      '網頁素材/W4_為什麼選KPMG.html',
+      '網頁素材/W5_敏捷執行路徑.html',
+      '網頁素材/W6_案例與商務結語.html',
+      '網頁素材/W7_結尾頁.html',
+    ];
+  }
+}
+
+// === LOAD A SINGLE TEMPLATE FILE ===
+async function loadSingleTemplate(filename, moduleIdStart) {
+  const parser = new DOMParser();
+  // Extract just the filename for category detection (strip path prefix)
+  const baseName = filename.split('/').pop().split('\\').pop();
+  const catInfo = detectCategory(baseName);
+  let moduleId = moduleIdStart;
+  const newModules = [];
+
+  try {
+    const resp = await fetch(filename + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!resp.ok) return { modules: [], nextId: moduleId };
+    const text = await resp.text();
+    const doc = parser.parseFromString(text, 'text/html');
+
+    // Check if this looks like a slide-based template (has .slide divs)
+    const slides = doc.querySelectorAll('.slide');
+    if (slides.length === 0) return { modules: [], nextId: moduleId };
+
+    const styleEl = doc.querySelector('style');
+    const css = styleEl ? styleEl.textContent : '';
+
+    slides.forEach(slide => {
+      const title = extractSlideTitle(slide);
+      newModules.push({
+        id: 'mod-' + (moduleId++),
+        title,
+        icon: getSlideIcon(title),
+        cat: catInfo.cat,
+        catIcon: catInfo.icon,
+        source: baseName,
+        html: slide.outerHTML,
+        css
+      });
+    });
+  } catch(e) {
+    console.warn('Failed to load', filename, e);
+  }
+
+  return { modules: newModules, nextId: moduleId };
+}
+
+// === LOAD ALL TEMPLATES ===
+async function loadTemplates() {
+  const files = await discoverHtmlFiles();
+  let moduleId = 0;
+
+  for (const file of files) {
+    const result = await loadSingleTemplate(file, moduleId);
+    allModules.push(...result.modules);
+    moduleId = result.nextId;
+  }
+
+  loadedFileCount = files.length;
+  // Update loading status
+  const sub2 = document.querySelector('.sidebar-hd .sub2');
+  if (sub2) sub2.textContent = `已載入 ${loadedFileCount} 個檔案 · ${allModules.length} 個模塊（重新整理同步更新）`;
+}
+
+// === RENDER SIDEBAR ===
+let checkedIds = new Set();
+
+function renderSidebar(filter = '') {
+  const list = document.getElementById('module-list');
+  const cats = {};
+
+  allModules.forEach(m => {
+    if (filter && !m.title.toLowerCase().includes(filter) && !m.cat.toLowerCase().includes(filter)) return;
+    if (!cats[m.cat]) cats[m.cat] = { icon: m.catIcon, slides: [] };
+    cats[m.cat].slides.push(m);
+  });
+
+  let html = `<div class="batch-bar ${checkedIds.size?'show':''}" id="batch-bar">
+    <span class="bb-count">已選 ${checkedIds.size} 個模塊</span>
+    <button class="bb-btn bb-add" onclick="batchAdd()">全部加入</button>
+    <button class="bb-btn bb-clr" onclick="batchClear()">取消</button>
+  </div>`;
+  for (const [catName, catData] of Object.entries(cats)) {
+    const count = catData.slides.length;
+    const catIds = catData.slides.map(s=>s.id).join("','");
+    html += `<div class="cat-group">
+      <div class="cat-header open" onclick="this.classList.toggle('open')">
+        <span class="arrow">▶</span>
+        <span>${catData.icon} ${catName}</span>
+        <span class="cat-selall" onclick="event.stopPropagation();selectCat(['${catIds}'])">全選</span>
+        <span class="badge">${count}</span>
+      </div>
+      <div class="cat-slides">`;
+
+    catData.slides.forEach(m => {
+      const inCanvas = canvas.includes(m.id);
+      const checked = checkedIds.has(m.id) ? 'checked' : '';
+      html += `<div class="mod-card ${inCanvas?'in-canvas':''}" draggable="true"
+        data-id="${m.id}"
+        ondragstart="onModDragStart(event,'${m.id}')"
+        ondragend="onDragEnd(event)">
+        <input type="checkbox" class="mc-chk" ${checked} onclick="event.stopPropagation();toggleCheck('${m.id}',this.checked)">
+        <span class="mc-icon">${m.icon}</span>
+        <div class="mc-info">
+          <div class="mc-title">${m.title}</div>
+          <div class="mc-src">${m.source}</div>
+        </div>
+        <button class="mc-add" onclick="event.stopPropagation();addToCanvas('${m.id}')" title="加入畫布">+</button>
+      </div>`;
+    });
+    html += '</div></div>';
+  }
+  list.innerHTML = html;
+}
+
+function toggleCheck(id, checked) {
+  if (checked) checkedIds.add(id); else checkedIds.delete(id);
+  renderSidebar(document.getElementById('search').value.toLowerCase());
+}
+
+function selectCat(ids) {
+  ids.forEach(id => checkedIds.add(id));
+  renderSidebar(document.getElementById('search').value.toLowerCase());
+}
+
+function batchAdd() {
+  // Add in order they appear in allModules
+  allModules.forEach(m => { if (checkedIds.has(m.id)) canvas.push(m.id); });
+  checkedIds.clear();
+  renderCanvas();
+}
+
+function batchClear() {
+  checkedIds.clear();
+  renderSidebar(document.getElementById('search').value.toLowerCase());
+}
+function renderCanvas() {
+  const el = document.getElementById('canvas');
+  document.getElementById('count').textContent = canvas.length;
+
+  if (canvas.length === 0) {
+    el.innerHTML = `<div class="canvas-empty">
+      <div class="big">📐</div>
+      <h3>拖拉模塊到這裡開始組裝</h3>
+      <p>從左側面板選擇需要的頁面<br>拖入此區域，或點擊 + 按鈕加入<br>可拖拉排序、移除不需要的頁面</p>
+    </div>`;
+    setupCanvasDrop(el);
+    return;
+  }
+
+  const scale = el.offsetWidth / 1200;
+  let html = '';
+  canvas.forEach((id, idx) => {
+    const m = allModules.find(x => x.id === id);
+    if (!m) return;
+    html += `<div class="cv-item" draggable="true" data-id="${id}" data-idx="${idx}"
+      ondragstart="onCvDragStart(event,'${id}',${idx})"
+      ondragover="onCvDragOver(event,${idx})"
+      ondrop="onCvDrop(event,${idx})"
+      ondragend="onDragEnd(event)">
+      <div class="cv-bar">
+        <div class="cv-num">${idx+1}</div>
+        <span class="cv-title">${m.icon} ${m.title}</span>
+        <div class="cv-acts">
+          <button class="cv-btn" onclick="moveItem(${idx},-1)" title="上移">↑</button>
+          <button class="cv-btn" onclick="moveItem(${idx},1)" title="下移">↓</button>
+          <button class="cv-btn del" onclick="removeItem(${idx})" title="移除">✕</button>
+        </div>
+      </div>
+      <div class="cv-preview">
+        <iframe srcdoc="${escapeSrcdoc(m)}" style="transform:scale(${scale})"></iframe>
+      </div>
+    </div>`;
+  });
+  el.innerHTML = html;
+
+  el.querySelectorAll('.cv-item iframe').forEach(iframe => {
+    iframe.onload = () => {
+      try {
+        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+        const slide = iframeDoc.querySelector('.slide');
+        if (slide) {
+          const actualH = Math.max(slide.scrollHeight, 675);
+          iframe.style.height = actualH + 'px';
+          const container = iframe.closest('.cv-preview');
+          container.style.height = (actualH * scale) + 'px';
+        }
+      } catch(e) {}
+    };
+  });
+
+  setupCanvasDrop(el);
+  renderSidebar(document.getElementById('search').value.toLowerCase());
+}
+
+function escapeSrcdoc(m) {
+  const overrideCSS = `.slide{overflow:visible!important;min-height:0!important;height:auto!important;margin:0!important;width:1200px}`;
+  const doc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet"><style>body{margin:0;background:#fff}${m.css}${overrideCSS}</style></head><body>${m.html}</body></html>`;
+  return doc.replace(/\"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// === DRAG & DROP ===
+function onModDragStart(e, id) {
+  dragSrcId = id;
+  dragFromCanvas = false;
+  e.dataTransfer.effectAllowed = 'copy';
+  e.target.style.opacity = '0.4';
+}
+
+function onCvDragStart(e, id, idx) {
+  dragSrcId = id;
+  dragFromCanvas = true;
+  e.dataTransfer.effectAllowed = 'move';
+  e.target.classList.add('dragging');
+}
+
+function onCvDragOver(e, idx) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = dragFromCanvas ? 'move' : 'copy';
+  document.querySelectorAll('.cv-item').forEach(el => el.classList.remove('drag-over'));
+  e.currentTarget.classList.add('drag-over');
+}
+
+function onCvDrop(e, targetIdx) {
+  e.preventDefault();
+  document.querySelectorAll('.cv-item').forEach(el => el.classList.remove('drag-over'));
+  if (dragFromCanvas) {
+    const srcIdx = canvas.indexOf(dragSrcId);
+    if (srcIdx !== -1 && srcIdx !== targetIdx) {
+      canvas.splice(srcIdx, 1);
+      canvas.splice(targetIdx, 0, dragSrcId);
+    }
+  } else {
+    canvas.splice(targetIdx + 1, 0, dragSrcId);
+  }
+  renderCanvas();
+}
+
+function onDragEnd(e) {
+  e.target.style.opacity = '';
+  e.target.classList.remove('dragging');
+  document.querySelectorAll('.cv-item').forEach(el => el.classList.remove('drag-over'));
+  dragSrcId = null;
+  dragFromCanvas = false;
+}
+
+function setupCanvasDrop(el) {
+  el.ondragover = (e) => { e.preventDefault(); e.dataTransfer.dropEffect = dragFromCanvas ? 'move' : 'copy'; };
+  el.ondrop = (e) => {
+    e.preventDefault();
+    if (!dragSrcId) return;
+    if (dragFromCanvas) return;
+    canvas.push(dragSrcId);
+    renderCanvas();
+  };
+}
+
+// === ACTIONS ===
+function addToCanvas(id) {
+  canvas.push(id);
+  renderCanvas();
+}
+
+function removeItem(idx) {
+  canvas.splice(idx, 1);
+  renderCanvas();
+}
+
+function moveItem(idx, dir) {
+  const newIdx = idx + dir;
+  if (newIdx < 0 || newIdx >= canvas.length) return;
+  [canvas[idx], canvas[newIdx]] = [canvas[newIdx], canvas[idx]];
+  renderCanvas();
+}
+
+function clearCanvas() {
+  if (canvas.length && !confirm('確定清空所有已選模塊？')) return;
+  canvas = [];
+  renderCanvas();
+}
+
+// === PREVIEW ===
+function previewAll() {
+  if (canvas.length === 0) { alert('請先加入模塊'); return; }
+  const htmlContent = buildExportHTML();
+  const blob = new Blob([htmlContent], {type:'text/html'});
+  window.open(URL.createObjectURL(blob), '_blank');
+}
+
+// === EXPORT ===
+async function exportHTML() {
+  if (canvas.length === 0) { alert('請先加入模塊'); return; }
+  const htmlContent = buildExportHTML();
+  const blob = new Blob([htmlContent], {type:'text/html;charset=utf-8'});
+  const now = new Date();
+  const dateStr = now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+  const fileName = `KPMG_提案_${dateStr}.html`;
+
+  // Try File System Access API (save to same folder)
+  if (window.showSaveFilePicker) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: fileName,
+        types: [{ description: 'HTML', accept: { 'text/html': ['.html'] } }],
+        startIn: 'downloads'
+      });
+      const writable = await handle.createWritable();
+      await writable.write(blob);
+      await writable.close();
+      alert('✅ 已儲存：' + handle.name);
+      return;
+    } catch(e) { if (e.name === 'AbortError') return; }
+  }
+  // Fallback
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fileName;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function buildExportHTML() {
+  const cssSet = new Set();
+  const selectedModules = canvas.map(id => allModules.find(m => m.id === id)).filter(Boolean);
+  selectedModules.forEach(m => {
+    // Strip duplicate base CSS patterns that conflict with export CSS
+    let css = m.css;
+    // Remove @media print blocks (export has its own authoritative print CSS)
+    css = css.replace(/@media\s+print\s*\{[^{}]*(?:\{[^}]*\}[^{}]*)*\}/g, '');
+    // Remove duplicate KPMG Icon System blocks
+    css = css.replace(/\/\*\s*KPMG Icon System\s*\*\/[\s\S]*?\.kn\{[^}]*\}/g, '');
+    // Remove exact duplicate base resets only (*, :root, body)
+    css = css.replace(/\*\{margin:0;padding:0;box-sizing:border-box\}/g, '');
+    css = css.replace(/:root\{[^}]*\}/g, '');
+    css = css.replace(/body\{font-family:[^}]*\}/g, '');
+    // Clean up multiple blank lines
+    css = css.replace(/\n{3,}/g, '\n\n').trim();
+    if (css) cssSet.add(css);
+  });
+  // Prepend one copy of KPMG Icon System + base CSS
+  const baseCss = `*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#00338D;--light:#005EB8;--cyan:#009FDA;--dark:#1B1F3B;--gray:#58595B;--gold:#C4922A;--purple:#764ba2;--bg:#f4f6f9;--white:#fff;--green:#27ae60;--red:#e74c3c}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:#333;line-height:1.7}
+.slide{width:1200px;height:675px;margin:40px auto;background:var(--white);border-radius:4px;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden;position:relative;page-break-after:always}
+.slide-hd{background:var(--blue);color:#fff;padding:22px 56px 18px;display:flex;justify-content:space-between;align-items:center}
+.slide-hd h2{font-size:19px;font-weight:500;letter-spacing:1px}
+.slide-hd .logo{font-size:26px;font-weight:700;letter-spacing:4px}
+.slide-bd{padding:20px 56px 14px}
+.sn{position:absolute;bottom:14px;right:36px;color:#bbb;font-size:12px}
+.slide-footer{position:absolute;bottom:6px;left:56px;right:100px;font-size:7px;color:#999;line-height:1.4}
+.slide-footer .doc-class{color:var(--blue);font-weight:500}
+.ki{display:inline-block;vertical-align:middle;width:1em;height:1em;flex-shrink:0}
+.icon .ki{width:28px;height:28px}
+.ic .ki{width:24px;height:24px}
+.stair-step .ki{width:24px;height:24px}
+.flow-step .ki{width:1em;height:1em}
+.kn{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--blue,#00338D);color:#fff;font-size:0.75em;font-weight:700;line-height:1}`;
+  const mergedCSS = baseCss + '\n' + Array.from(cssSet).join('\n');
+  // Count actual slides (some modules have multiple .slide divs)
+  let totalSlides = 0;
+  selectedModules.forEach(m => {
+    const slideMatches = m.html.match(/<div class="slide[\s"]/g);
+    totalSlides += slideMatches ? slideMatches.length : 1;
+  });
+
+  const yr = new Date().getFullYear();
+  const ftHtml = '<div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | \u00a9 ' + yr + ' KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>';
+
+  let slideOffset = 0;
+  const slidesHTML = selectedModules.map((m, i) => {
+    let html = m.html;
+    // 1. Remove ALL existing slide-footer divs
+    html = html.replace(/<div class="slide-footer">[\s\S]*?<\/div>/g, '');
+    // 2. Remove ALL existing sn divs
+    html = html.replace(/<div class="sn">[^<]*<\/div>/g, '');
+    // 3. Inject footer + sn before the very last </div> of the slide
+    const skipFooter = html.includes('closing') || html.includes('cover');
+    slideOffset++;
+    const snHtml = '<div class="sn">' + slideOffset + ' / __TOTAL__</div>';
+    if (skipFooter) {
+      html = html.replace(/<\/div>\s*$/, snHtml + '</div>');
+    } else {
+      html = html.replace(/<\/div>\s*$/, ftHtml + snHtml + '</div>');
+    }
+    return `<div class="slide-page" id="slide-${i}">${html}</div>`;
+  }).join('\n').replace(/__TOTAL__/g, totalSlides);
+
+  const exportCSS = `
+${mergedCSS}
+.slide-footer{position:absolute;bottom:8px;left:56px;right:100px;font-size:7px;color:#999;line-height:1.4;z-index:10}
+.slide-footer .doc-class{color:var(--blue,#00338D);font-weight:500}
+html,body{margin:0;padding:0;overflow:hidden;height:100%;background:#1a1a2e;font-family:'Noto Sans TC',sans-serif}
+.slide-page{display:none;width:100vw;height:100vh;justify-content:center;align-items:center}
+.slide-page.active{display:flex}
+.slide{margin:0!important;box-shadow:0 8px 40px rgba(0,0,0,.5)!important;transform-origin:center center;height:675px!important;overflow:hidden!important}
+.edit-mode .slide{overflow:visible!important}
+.slide.cover{background:linear-gradient(135deg,var(--k-blue,#00338D) 0%,var(--k-dark,#1B1F3B) 100%)!important;color:#fff}
+.slide-nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;z-index:9999;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(10px);padding:8px 20px;border-radius:30px;border:1px solid rgba(255,255,255,.1)}
+.slide-nav button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 16px;border-radius:6px;cursor:pointer;font-size:13px;transition:all .2s}
+.slide-nav button:hover{background:rgba(255,255,255,.15);border-color:#fff}
+.slide-nav .page-info{color:rgba(255,255,255,.7);font-size:13px;min-width:80px;text-align:center}
+.slide-nav .sep{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 4px}
+.mode-btn.active{background:rgba(0,159,218,.4)!important;border-color:#009FDA!important}
+.edit-mode .slide [contenteditable]{outline:1px dashed rgba(0,159,218,.25);cursor:text}
+.edit-mode .slide [contenteditable]:hover{outline:1px dashed rgba(0,159,218,.5)}
+.edit-mode .slide [contenteditable]:focus{outline:2px solid #009FDA;background:rgba(0,159,218,.03);border-radius:2px}
+.edit-hint{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,159,218,.9);color:#fff;padding:6px 20px;
+  border-radius:20px;font-size:12px;z-index:10000;display:none;pointer-events:none}
+.edit-mode .edit-hint{display:block}
+.fmt-bar{position:fixed;top:50px;left:50%;transform:translateX(-50%);display:none;gap:4px;align-items:center;z-index:10001;
+  background:rgba(30,30,50,.92);backdrop-filter:blur(12px);padding:6px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.edit-mode .fmt-bar{display:flex}
+.fmt-bar button{background:none;border:1px solid rgba(255,255,255,.2);color:#fff;width:32px;height:32px;border-radius:6px;
+  cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.fmt-bar button:hover{background:rgba(255,255,255,.15)}
+.fmt-bar select,.fmt-bar input[type=color]{height:30px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#fff;border-radius:6px;padding:0 6px;cursor:pointer;font-size:12px}
+.fmt-bar input[type=color]{width:32px;padding:2px}
+.fmt-bar .fs{width:1px;height:24px;background:rgba(255,255,255,.15);margin:0 4px}
+.fmt-bar label{color:rgba(255,255,255,.6);font-size:11px;margin-right:2px}
+.user-textbox{position:absolute;min-width:120px;min-height:36px;padding:8px 12px;border:2px dashed rgba(0,159,218,.5);
+  border-radius:6px;cursor:move;font-size:14px;color:#333;background:rgba(255,255,255,.92);z-index:100;line-height:1.5;font-family:'Noto Sans TC',sans-serif}
+.user-textbox:focus{border-color:#009FDA;border-style:solid;cursor:text}
+.user-textbox .xb{position:absolute;top:-10px;right:-10px;width:20px;height:20px;background:#e74c3c;color:#fff;
+  border:none;border-radius:50%;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.user-textbox:hover .xb{opacity:1}
+.user-img{position:absolute;cursor:move;z-index:100;border:2px dashed rgba(0,159,218,.5);border-radius:4px;padding:0;line-height:0}
+.user-img img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.user-img .xb{position:absolute;top:-10px;right:-10px;width:20px;height:20px;background:#e74c3c;color:#fff;
+  border:none;border-radius:50%;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.user-img:hover .xb{opacity:1}
+.el-selected{outline:2px solid #009FDA!important;outline-offset:2px}
+.resize-handle{position:absolute;width:10px;height:10px;background:#009FDA;border:1px solid #fff;border-radius:50%;z-index:200;pointer-events:auto}
+.resize-handle.nw{top:-5px;left:-5px;cursor:nw-resize}.resize-handle.ne{top:-5px;right:-5px;cursor:ne-resize}
+.resize-handle.sw{bottom:-5px;left:-5px;cursor:sw-resize}.resize-handle.se{bottom:-5px;right:-5px;cursor:se-resize}
+.resize-handle.n{top:-5px;left:50%;transform:translateX(-50%);cursor:n-resize}
+.resize-handle.s{bottom:-5px;left:50%;transform:translateX(-50%);cursor:s-resize}
+.resize-handle.w{top:50%;left:-5px;transform:translateY(-50%);cursor:w-resize}
+.resize-handle.e{top:50%;right:-5px;transform:translateY(-50%);cursor:e-resize}
+.ctx-menu{position:fixed;background:rgba(30,30,50,.95);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);
+  border-radius:8px;padding:4px;z-index:10003;box-shadow:0 8px 24px rgba(0,0,0,.5);min-width:140px}
+.ctx-item{padding:6px 14px;color:#fff;font-size:12px;border-radius:4px;cursor:pointer;transition:background .15s}
+.ctx-item:hover{background:rgba(0,159,218,.3)}
+.edit-mode table{border-collapse:collapse}
+.edit-mode th,.edit-mode td{position:relative}
+.edit-mode th .col-resize,.edit-mode td .col-resize{position:absolute;right:-3px;top:0;width:6px;height:100%;cursor:col-resize;z-index:50}
+.edit-mode th .col-resize:hover,.edit-mode td .col-resize:hover{background:rgba(0,159,218,.3)}
+.emoji-picker{position:fixed;top:90px;left:50%;transform:translateX(-50%);background:rgba(30,30,50,.95);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;z-index:10002;display:none;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:340px}
+.emoji-picker.show{display:block}
+.emoji-picker .emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.emoji-picker .emoji-grid button{background:none;border:none;font-size:22px;cursor:pointer;padding:4px;border-radius:6px;transition:background .15s}
+.emoji-picker .emoji-grid button:hover{background:rgba(255,255,255,.15)}
+.emoji-picker .emoji-cats{display:flex;gap:4px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:8px}
+.emoji-picker .emoji-cats button{background:none;border:1px solid rgba(255,255,255,.15);color:#fff;font-size:11px;padding:3px 8px;
+  border-radius:4px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.emoji-picker .emoji-cats button:hover,.emoji-picker .emoji-cats button.active{background:rgba(0,159,218,.4);border-color:#009FDA}
+
+.guide-line{position:absolute;z-index:9990;pointer-events:none}
+.guide-line-h{left:0;right:0;height:1px;border-top:1px dashed #e74c3c}
+.guide-line-v{top:0;bottom:0;width:1px;border-left:1px dashed #e74c3c}
+.guide-line.snap{border-color:#009FDA}
+.thumb-panel{position:fixed;left:0;top:0;bottom:60px;width:180px;background:rgba(15,17,23,.95);backdrop-filter:blur(10px);
+  border-right:1px solid rgba(255,255,255,.1);z-index:9998;overflow-y:auto;display:none;padding:8px}
+.edit-mode .thumb-panel.show{display:block}
+.thumb-panel::-webkit-scrollbar{width:4px}.thumb-panel::-webkit-scrollbar-thumb{background:#444;border-radius:2px}
+.thumb-item{position:relative;margin-bottom:6px;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;transition:all .2s;background:#222}
+.thumb-item:hover{border-color:rgba(0,159,218,.5)}
+.thumb-item.active{border-color:#009FDA;box-shadow:0 0 8px rgba(0,159,218,.3)}
+.thumb-item canvas{display:block;width:100%;border-radius:4px}
+.thumb-item .tn{position:absolute;bottom:2px;right:4px;font-size:9px;color:rgba(255,255,255,.6);background:rgba(0,0,0,.5);padding:0 4px;border-radius:3px}
+.user-shape{position:absolute;cursor:move;z-index:100}
+.user-shape svg{display:block;width:100%;height:100%}
+.user-shape .xb{position:absolute;top:-10px;right:-10px;width:20px;height:20px;background:#e74c3c;color:#fff;
+  border:none;border-radius:50%;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.user-shape:hover .xb{opacity:1}
+.shape-picker{position:fixed;top:90px;left:50%;transform:translateX(-50%);background:rgba(30,30,50,.95);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;z-index:10002;display:none;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.shape-picker.show{display:block}
+.shape-picker .sp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.shape-picker .sp-btn{width:56px;height:40px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:6px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.shape-picker .sp-btn:hover{background:rgba(0,159,218,.2);border-color:#009FDA}
+.shape-picker .sp-btn svg{width:36px;height:24px}
+.shape-picker .sp-colors{display:flex;gap:4px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1);align-items:center}
+.shape-picker .sp-colors label{color:rgba(255,255,255,.6);font-size:10px;margin-right:2px}
+@page{size:1200px 675px;margin:0}
+@media print{html,body{margin:0;padding:0;overflow:visible!important;height:auto!important;background:#fff;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+  .slide-page{display:block!important;width:1200px!important;height:675px!important;page-break-after:always!important;break-after:page!important;page-break-inside:avoid!important;break-inside:avoid!important;margin:0!important;padding:0!important;overflow:visible!important;position:relative!important}
+  .slide-page:last-child{page-break-after:avoid!important;break-after:avoid!important}
+  .slide{transform:none!important;box-shadow:none!important;margin:0!important;width:1200px!important;height:675px!important;border-radius:0!important;overflow:hidden!important;position:relative!important}
+  .slide-nav,.edit-hint,.fmt-bar,.emoji-picker,.ctx-menu,.thumb-panel,.shape-picker,.guide-line{display:none!important}[contenteditable]{outline:none!important}
+  .user-textbox{border:none!important}.user-textbox .xb,.user-img .xb,.user-shape .xb,.resize-handle{display:none!important}
+  .user-img{border:none!important}.user-shape{border:none!important}.el-selected{outline:none!important}}`;
+
+  const exportJS = `
+let cur=0,editing=false,total=${totalSlides};
+const ED='h1,h2,h3,h4,h5,p,.sub,.meta,.slogan,.hl,.pain,.card,.case-card,.desc,.chat-q,.chat-a,td,th,li,.contact,.sn,.flow-step,.arch-layer,.stair-step,.roi-box,.num-val,.num-label,.user-textbox,.slide-footer,.disclaimer,.independence,.copyright,.tagline';
+function getTotal(){return document.querySelectorAll('.slide-page').length;}
+function show(){total=getTotal();document.querySelectorAll('.slide-page').forEach((p,i)=>p.classList.toggle('active',i===cur));
+  const pg=document.querySelector('.slide-page.active'),sl=pg?pg.querySelector('.slide'):null;
+  if(sl){const vw=window.innerWidth,vh=window.innerHeight-60;sl.style.transform='scale('+Math.min(vw/1200,vh/675,1.5)+')';}
+  document.getElementById('pi').textContent=(cur+1)+' / '+total;}
+function go(d){if(editing&&document.activeElement.isContentEditable)return;cur=Math.max(0,Math.min(total-1,cur+d));show();}
+function toggleEdit(){editing=!editing;document.body.classList.toggle('edit-mode',editing);
+  document.getElementById('eb').classList.toggle('active',editing);
+  document.getElementById('sb').style.display=editing?'inline-block':'none';
+  document.querySelectorAll('.slide-mgmt').forEach(b=>b.style.display=editing?'inline-block':'none');
+  document.querySelectorAll('.slide-page').forEach(sp=>{sp.querySelectorAll(ED).forEach(el=>{el.contentEditable=editing?'true':'false';if(!editing)el.blur();});});
+  document.querySelectorAll('.slide').forEach(s=>{if(editing){s.style.overflow='visible';}else{s.style.overflow='';}});}
+function fmt(c){document.execCommand(c,false,null);}
+function fmtSz(v){if(v)document.execCommand('fontSize',false,v);}
+function fmtC(v){document.execCommand('foreColor',false,v);}
+function fmtBg(v){document.execCommand('hiliteColor',false,v);}
+// --- Undo/Redo ---
+const _acts=[],_redo=[];let _maxActs=50;
+function _pushAct(a){_acts.push(a);if(_acts.length>_maxActs)_acts.shift();_redo.length=0;}
+function undo(){
+  if(document.activeElement&&document.activeElement.isContentEditable){document.execCommand('undo',false,null);return;}
+  if(_acts.length===0)return;const a=_acts.pop();_redo.push(a);
+  if(a.type==='addEl'&&a.el&&a.el.parentNode){a.el.remove();}
+  if(a.type==='removeEl'&&a.el&&a.parent){a.parent.insertBefore(a.el,a.nextSib||null);}
+  if(a.type==='moveEl'&&a.el){a.el.style.left=a.oldLeft;a.el.style.top=a.oldTop;}
+}
+function redo(){
+  if(document.activeElement&&document.activeElement.isContentEditable){document.execCommand('redo',false,null);return;}
+  if(_redo.length===0)return;const a=_redo.pop();_acts.push(a);
+  if(a.type==='addEl'&&a.el&&a.parent){a.parent.insertBefore(a.el,a.nextSib||null);}
+  if(a.type==='removeEl'&&a.el&&a.el.parentNode){a.el.remove();}
+  if(a.type==='moveEl'&&a.el){a.el.style.left=a.newLeft;a.el.style.top=a.newTop;}
+}
+function addTB(){const sl=document.querySelector('.slide-page.active .slide');if(!sl)return;
+  const b=document.createElement('div');b.className='user-textbox';b.contentEditable='true';b.innerHTML='\u9ede\u64ca\u8f38\u5165\u6587\u5b57';b.style.left='100px';b.style.top='200px';
+  const x=document.createElement('button');x.className='xb';x.innerHTML='\u2715';x.contentEditable='false';
+  x.addEventListener('mousedown',function(e){e.stopPropagation();e.preventDefault();});
+  x.onclick=function(e){e.stopPropagation();
+    _pushAct({type:'removeEl',el:b,parent:b.parentNode,nextSib:b.nextSibling});b.remove();};
+  b.appendChild(x);
+  let dr=false,ox,oy,oldL,oldT;
+  b.addEventListener('mousedown',function(e){if(e.target===x||e.target.closest('.xb')||e.detail>=2)return;
+    e.preventDefault();dr=true;b.contentEditable='false';oldL=b.style.left;oldT=b.style.top;
+    const r=b.getBoundingClientRect(),sr=sl.getBoundingClientRect(),sc=sr.width/1200;ox=e.clientX-r.left;oy=e.clientY-r.top;
+    function mm(ev){if(!dr)return;ev.preventDefault();b.style.left=Math.max(0,(ev.clientX-sr.left-ox)/sc)+'px';b.style.top=Math.max(0,(ev.clientY-sr.top-oy)/sc)+'px';}
+    function mu(){dr=false;b.contentEditable='true';
+      if(oldL!==b.style.left||oldT!==b.style.top){_pushAct({type:'moveEl',el:b,oldLeft:oldL,oldTop:oldT,newLeft:b.style.left,newTop:b.style.top});}
+      document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu);}
+    document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);});
+  sl.style.position='relative';sl.appendChild(b);
+  _pushAct({type:'addEl',el:b,parent:sl,nextSib:null});
+  b.focus();document.execCommand('selectAll',false,null);}
+function save(){document.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+  document.querySelectorAll('.xb').forEach(b=>b.style.display='none');document.body.classList.remove('edit-mode');
+  const h='<'+'!DOCTYPE html>'+document.documentElement.outerHTML;
+  document.body.classList.add('edit-mode');document.querySelectorAll('.xb').forEach(b=>b.style.display='');
+  document.querySelectorAll('.slide').forEach(s=>{s.querySelectorAll(ED).forEach(el=>el.contentEditable='true');});
+  const bl=new Blob([h],{type:'text/html;charset=utf-8'});
+  if(window.showSaveFilePicker){(async()=>{try{const fh=await window.showSaveFilePicker({suggestedName:'KPMG_提案.html',
+    types:[{accept:{'text/html':['.html']}}]});const w=await fh.createWritable();await w.write(bl);await w.close();
+    alert('OK: '+fh.name);}catch(e){}})();}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='KPMG_提案_edited.html';a.click();}}
+function pdf(){window.print();}
+document.addEventListener('keydown',e=>{
+  if(editing&&e.key==='z'&&e.ctrlKey&&!e.shiftKey){e.preventDefault();undo();return;}
+  if(editing&&e.key==='z'&&e.ctrlKey&&e.shiftKey){e.preventDefault();redo();return;}
+  if(editing&&e.key==='y'&&e.ctrlKey){e.preventDefault();redo();return;}
+  // T4: element delete/copy shortcuts
+  if(editing&&_selEl&&!document.activeElement.isContentEditable){
+    if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();_pushAct({type:'removeEl',el:_selEl,parent:_selEl.parentNode,nextSib:_selEl.nextSibling});deselectEl();_selEl.remove();_selEl=null;return;}
+    if(e.key==='d'&&e.ctrlKey){e.preventDefault();dupEl();return;}
+    if(e.key==='c'&&e.ctrlKey){e.preventDefault();_clipEl={html:_selEl.outerHTML,left:_selEl.style.left,top:_selEl.style.top};return;}
+  }
+  if(editing&&e.key==='v'&&e.ctrlKey&&_clipEl&&!document.activeElement.isContentEditable){e.preventDefault();pasteEl();return;}
+  if(editing&&document.activeElement.isContentEditable){if(e.key==='s'&&e.ctrlKey){e.preventDefault();save();}return;}
+  if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);
+  if(e.key==='Home'){cur=0;show();}if(e.key==='End'){cur=total-1;show();}
+  if(e.key==='p'&&e.ctrlKey){e.preventDefault();pdf();}
+  if(e.key==='e'&&!e.ctrlKey&&!e.altKey)toggleEdit();
+  if(e.key==='s'&&e.ctrlKey){e.preventDefault();save();}});
+// Emoji picker
+const EMOJIS={
+  '\u5546\u696d':['\\ud83d\\udcbc','\\ud83d\\udcc8','\\ud83d\\udcc9','\\ud83d\\udcb0','\\ud83c\\udfaf','\\ud83d\\udee0','\\u2699','\\ud83d\\udd27','\\ud83d\\udcca','\\ud83d\\udcc1','\\u2705','\\u274c','\\u26a0','\\ud83d\\udca1','\\ud83d\\udd0d','\\ud83d\\udcdd','\\ud83c\\udfc6','\\ud83e\\udd1d','\\ud83d\\udcac','\\ud83c\\udf10','\\ud83d\\ude80','\\u2b50','\\ud83d\\udccc','\\ud83d\\udcce'],
+  'AI/\\u6280\\u8853':['\\ud83e\\udd16','\\ud83e\\udde0','\\ud83d\\udcbb','\\ud83d\\udcf1','\\u2601','\\ud83d\\udd17','\\ud83d\\udee1','\\ud83d\\udd12','\\ud83d\\udcf6','\\ud83d\\udcbe','\\ud83d\\udda5','\\u26a1','\\ud83c\\udf1f','\\ud83e\\uddec','\\ud83d\\udcf7','\\ud83c\\udfac','\\ud83d\\udce1','\\ud83d\\udce7','\\ud83d\\udd14','\\ud83e\\udd16','\\u2699','\\ud83d\\udcca','\\ud83e\\udd13','\\ud83d\\udda8'],
+  '\\u5de5\\u5ee0':['\\ud83c\\udfed','\\ud83d\\udee0','\\u2699','\\ud83d\\udd29','\\ud83d\\udce6','\\ud83d\\ude9a','\\ud83c\\udf0d','\\u267b','\\ud83d\\udd0b','\\ud83d\\udca8','\\ud83c\\udf21','\\ud83d\\udcc5','\\ud83d\\udc77','\\ud83e\\uddea','\\ud83e\\uddee','\\u23f1','\\ud83d\\udcb9','\\ud83d\\udce5','\\ud83d\\udce4','\\ud83d\\udd04','\\u2b06','\\u2b07','\\u27a1','\\u2714'],
+  '\\u8868\\u60c5':['\\ud83d\\ude00','\\ud83d\\ude03','\\ud83d\\ude0e','\\ud83e\\udd14','\\ud83d\\ude31','\\ud83d\\ude4f','\\ud83d\\udcaa','\\ud83d\\udc4d','\\ud83d\\udc4e','\\ud83d\\udc4c','\\u270c','\\u261d','\\ud83d\\udc49','\\ud83d\\udc48','\\u2764','\\ud83d\\udd25','\\ud83c\\udf89','\\ud83c\\udf88','\\ud83c\\udfc5','\\ud83c\\udfc6','\\ud83d\\udc8e','\\ud83d\\udd11','\\ud83d\\udcf0','\\ud83d\\udcda']
+};
+function toggleEmoji(){const p=document.querySelector('.emoji-picker');if(p){p.classList.toggle('show');return;}
+  const d=document.createElement('div');d.className='emoji-picker show';
+  const cats=document.createElement('div');cats.className='emoji-cats';
+  const grid=document.createElement('div');grid.className='emoji-grid';
+  const keys=Object.keys(EMOJIS);
+  function showCat(k){grid.innerHTML='';EMOJIS[k].forEach(e=>{const b=document.createElement('button');b.innerHTML=e;
+    b.onclick=function(){document.execCommand('insertText',false,this.textContent);d.classList.remove('show');};grid.appendChild(b);});
+    cats.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.textContent===k));}
+  keys.forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>showCat(k);cats.appendChild(b);});
+  d.appendChild(cats);d.appendChild(grid);document.body.appendChild(d);showCat(keys[0]);
+  document.addEventListener('click',function cl(e){if(!d.contains(e.target)&&!e.target.closest('.fmt-bar')){d.classList.remove('show');document.removeEventListener('click',cl);}});}
+
+// Table column resize
+function initTableResize(){document.querySelectorAll('.slide-page.active table th, .slide-page.active table td').forEach(cell=>{
+  if(cell.querySelector('.col-resize'))return;
+  const handle=document.createElement('div');handle.className='col-resize';cell.appendChild(handle);
+  let startX,startW;
+  handle.addEventListener('mousedown',function(e){e.preventDefault();e.stopPropagation();startX=e.clientX;startW=cell.offsetWidth;
+    const pg=cell.closest('.slide');const sc=pg?pg.getBoundingClientRect().width/1200:1;
+    function mm(ev){cell.style.width=Math.max(40,startW+(ev.clientX-startX)/sc)+'px';cell.style.minWidth=cell.style.width;}
+    function mu(){document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu);}
+    document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);});});}
+// Re-init on slide change
+const origShow=show;show=function(){origShow();if(editing)setTimeout(initTableResize,100);};
+window.addEventListener('resize',show);show();
+
+// --- T2: Image Insert ---
+function addImgPick(){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=function(){
+  if(!inp.files[0])return;const reader=new FileReader();reader.onload=function(ev){addImgToSlide(ev.target.result);};
+  reader.readAsDataURL(inp.files[0]);};inp.click();}
+function addImgToSlide(src){const sl=document.querySelector('.slide-page.active .slide');if(!sl)return;
+  const w=document.createElement('div');w.className='user-img';w.style.left='100px';w.style.top='100px';w.style.width='300px';w.style.height='200px';
+  const img=document.createElement('img');img.src=src;w.appendChild(img);
+  const x=document.createElement('button');x.className='xb';x.innerHTML='\u2715';x.onclick=function(e){e.stopPropagation();
+    _pushAct({type:'removeEl',el:w,parent:w.parentNode,nextSib:w.nextSibling});deselectEl();w.remove();};w.appendChild(x);
+  let dr=false,ox,oy,oldL,oldT;
+  w.addEventListener('mousedown',function(e){if(e.target===x||e.target.closest('.xb')||e.target.classList.contains('resize-handle'))return;
+    e.preventDefault();selectEl(w);dr=true;oldL=w.style.left;oldT=w.style.top;
+    const r=w.getBoundingClientRect(),sr=sl.getBoundingClientRect(),sc=sr.width/1200;ox=e.clientX-r.left;oy=e.clientY-r.top;
+    function mm(ev){if(!dr)return;ev.preventDefault();w.style.left=Math.max(0,(ev.clientX-sr.left-ox)/sc)+'px';w.style.top=Math.max(0,(ev.clientY-sr.top-oy)/sc)+'px';}
+    function mu(){dr=false;if(oldL!==w.style.left||oldT!==w.style.top){_pushAct({type:'moveEl',el:w,oldLeft:oldL,oldTop:oldT,newLeft:w.style.left,newTop:w.style.top});}
+      document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu);}
+    document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);});
+  w.addEventListener('contextmenu',function(e){e.preventDefault();selectEl(w);showCtxMenu(e.clientX,e.clientY,w);});
+  sl.style.position='relative';sl.appendChild(w);
+  _pushAct({type:'addEl',el:w,parent:sl,nextSib:null});selectEl(w);}
+
+// --- T3: Element Select & Resize ---
+let _selEl=null;
+function selectEl(el){if(_selEl===el)return;deselectEl();_selEl=el;el.classList.add('el-selected');showHandles(el);}
+function deselectEl(){if(!_selEl)return;_selEl.classList.remove('el-selected');hideHandles();_selEl=null;}
+function showHandles(el){hideHandles();const dirs=['nw','n','ne','w','e','sw','s','se'];
+  dirs.forEach(d=>{const h=document.createElement('div');h.className='resize-handle '+d;h.dataset.dir=d;
+    h.addEventListener('mousedown',function(e){e.preventDefault();e.stopPropagation();startResize(el,d,e);});el.appendChild(h);});}
+function hideHandles(){document.querySelectorAll('.resize-handle').forEach(h=>h.remove());}
+function startResize(el,dir,e){
+  const sl=el.closest('.slide');const sc=sl?sl.getBoundingClientRect().width/1200:1;
+  const startX=e.clientX,startY=e.clientY;
+  const startW=el.offsetWidth,startH=el.offsetHeight;
+  const startL=parseInt(el.style.left)||0,startT=parseInt(el.style.top)||0;
+  const oldW=el.style.width,oldH=el.style.height,oldL=el.style.left,oldT=el.style.top;
+  function mm(ev){ev.preventDefault();const dx=(ev.clientX-startX)/sc,dy=(ev.clientY-startY)/sc;
+    let nw=startW,nh=startH,nl=startL,nt=startT;
+    if(dir.includes('e'))nw=Math.max(60,startW+dx);
+    if(dir.includes('w')){nw=Math.max(60,startW-dx);nl=startL+startW-nw;}
+    if(dir.includes('s'))nh=Math.max(30,startH+dy);
+    if(dir.includes('n')){nh=Math.max(30,startH-dy);nt=startT+startH-nh;}
+    el.style.width=nw+'px';el.style.height=nh+'px';el.style.left=nl+'px';el.style.top=nt+'px';}
+  function mu(){document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu);
+    _pushAct({type:'resizeEl',el:el,oldW:oldW,oldH:oldH,oldL:oldL,oldT:oldT,newW:el.style.width,newH:el.style.height,newL:el.style.left,newT:el.style.top});}
+  document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);}
+// Click slide to deselect
+document.addEventListener('mousedown',function(e){
+  if(!editing||!_selEl)return;
+  if(e.target.closest('.user-textbox')||e.target.closest('.user-img')||e.target.closest('.resize-handle')||e.target.closest('.ctx-menu')||e.target.closest('.fmt-bar'))return;
+  deselectEl();});
+
+// --- T4: Copy / Paste / Duplicate ---
+let _clipEl=null;
+function dupEl(){if(!_selEl)return;const sl=_selEl.closest('.slide');if(!sl)return;
+  const clone=_selEl.cloneNode(true);clone.style.left=(parseInt(_selEl.style.left)||0)+20+'px';clone.style.top=(parseInt(_selEl.style.top)||0)+20+'px';
+  clone.classList.remove('el-selected');clone.querySelectorAll('.resize-handle').forEach(h=>h.remove());
+  // Re-attach event listeners based on type
+  if(clone.classList.contains('user-img')){reattachImgEvents(clone,sl);}
+  if(clone.classList.contains('user-textbox')){reattachTBEvents(clone,sl);}
+  sl.appendChild(clone);_pushAct({type:'addEl',el:clone,parent:sl,nextSib:null});selectEl(clone);}
+function pasteEl(){if(!_clipEl)return;const sl=document.querySelector('.slide-page.active .slide');if(!sl)return;
+  const temp=document.createElement('div');temp.innerHTML=_clipEl.html;const clone=temp.firstElementChild;
+  if(!clone)return;clone.style.left=(parseInt(_clipEl.left)||0)+20+'px';clone.style.top=(parseInt(_clipEl.top)||0)+20+'px';
+  clone.classList.remove('el-selected');clone.querySelectorAll('.resize-handle').forEach(h=>h.remove());
+  if(clone.classList.contains('user-img')){reattachImgEvents(clone,sl);}
+  if(clone.classList.contains('user-textbox')){reattachTBEvents(clone,sl);}
+  sl.style.position='relative';sl.appendChild(clone);_pushAct({type:'addEl',el:clone,parent:sl,nextSib:null});selectEl(clone);}
+function reattachImgEvents(w,sl){
+  const x=w.querySelector('.xb');if(x){x.onclick=function(e){e.stopPropagation();_pushAct({type:'removeEl',el:w,parent:w.parentNode,nextSib:w.nextSibling});deselectEl();w.remove();};}
+  let dr2=false,ox2,oy2,oL2,oT2;
+  w.addEventListener('mousedown',function(e){if(e.target.closest('.xb')||e.target.classList.contains('resize-handle'))return;
+    e.preventDefault();selectEl(w);dr2=true;oL2=w.style.left;oT2=w.style.top;
+    const r=w.getBoundingClientRect(),sr=sl.getBoundingClientRect(),sc=sr.width/1200;ox2=e.clientX-r.left;oy2=e.clientY-r.top;
+    function mm(ev){if(!dr2)return;ev.preventDefault();w.style.left=Math.max(0,(ev.clientX-sr.left-ox2)/sc)+'px';w.style.top=Math.max(0,(ev.clientY-sr.top-oy2)/sc)+'px';}
+    function mu(){dr2=false;if(oL2!==w.style.left||oT2!==w.style.top){_pushAct({type:'moveEl',el:w,oldLeft:oL2,oldTop:oT2,newLeft:w.style.left,newTop:w.style.top});}
+      document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu);}
+    document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);});
+  w.addEventListener('contextmenu',function(e){e.preventDefault();selectEl(w);showCtxMenu(e.clientX,e.clientY,w);});}
+function reattachTBEvents(b,sl){
+  const x=b.querySelector('.xb');if(x){x.contentEditable='false';
+  x.addEventListener('mousedown',function(e){e.stopPropagation();e.preventDefault();});
+  x.onclick=function(e){e.stopPropagation();_pushAct({type:'removeEl',el:b,parent:b.parentNode,nextSib:b.nextSibling});b.remove();};}
+  let dr3=false,ox3,oy3,oL3,oT3;
+  b.addEventListener('mousedown',function(e){if(e.target.closest('.xb')||e.detail>=2)return;
+    e.preventDefault();dr3=true;b.contentEditable='false';oL3=b.style.left;oT3=b.style.top;
+    const r=b.getBoundingClientRect(),sr=sl.getBoundingClientRect(),sc=sr.width/1200;ox3=e.clientX-r.left;oy3=e.clientY-r.top;
+    function mm(ev){if(!dr3)return;ev.preventDefault();b.style.left=Math.max(0,(ev.clientX-sr.left-ox3)/sc)+'px';b.style.top=Math.max(0,(ev.clientY-sr.top-oy3)/sc)+'px';}
+    function mu(){dr3=false;b.contentEditable='true';
+      if(oL3!==b.style.left||oT3!==b.style.top){_pushAct({type:'moveEl',el:b,oldLeft:oL3,oldTop:oT3,newLeft:b.style.left,newTop:b.style.top});}
+      document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu);}
+    document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);});}
+
+// --- T5: Z-index Context Menu ---
+function showCtxMenu(cx,cy,el){
+  let m=document.querySelector('.ctx-menu');if(m)m.remove();
+  m=document.createElement('div');m.className='ctx-menu';
+  const items=[['\u2b06 \u6700\u4e0a\u5c64','top'],['\u2195 \u4e0a\u79fb\u4e00\u5c64','up'],['\u2195 \u4e0b\u79fb\u4e00\u5c64','down'],['\u2b07 \u6700\u4e0b\u5c64','bottom']];
+  items.forEach(([label,act])=>{
+    const btn=document.createElement('div');btn.className='ctx-item';btn.textContent=label;
+    btn.onclick=function(){changeZ(el,act);m.remove();};
+    m.appendChild(btn);});
+  m.style.left=cx+'px';m.style.top=cy+'px';document.body.appendChild(m);
+  setTimeout(()=>{document.addEventListener('click',function cl(){m.remove();document.removeEventListener('click',cl);});},10);}
+function changeZ(el,act){
+  const sl=el.closest('.slide');if(!sl)return;
+  const els=sl.querySelectorAll('.user-textbox,.user-img');let zs=[];els.forEach(e=>{zs.push(parseInt(e.style.zIndex)||100);});
+  const maxZ=Math.max(...zs,100);const minZ=Math.min(...zs,100);
+  const oldZ=el.style.zIndex;
+  if(act==='top')el.style.zIndex=maxZ+1;
+  if(act==='bottom')el.style.zIndex=Math.max(1,minZ-1);
+  if(act==='up')el.style.zIndex=(parseInt(el.style.zIndex)||100)+1;
+  if(act==='down')el.style.zIndex=Math.max(1,(parseInt(el.style.zIndex)||100)-1);
+  _pushAct({type:'zEl',el:el,oldZ:oldZ,newZ:el.style.zIndex});}
+
+// Extend undo/redo for resize and z-index
+const _origUndo=undo,_origRedo=redo;
+undo=function(){
+  if(document.activeElement&&document.activeElement.isContentEditable){document.execCommand('undo',false,null);return;}
+  if(_acts.length===0)return;const a=_acts[_acts.length-1];
+  if(a.type==='resizeEl'){_acts.pop();_redo.push(a);a.el.style.width=a.oldW;a.el.style.height=a.oldH;a.el.style.left=a.oldL;a.el.style.top=a.oldT;return;}
+  if(a.type==='zEl'){_acts.pop();_redo.push(a);a.el.style.zIndex=a.oldZ;return;}
+  _origUndo();};
+redo=function(){
+  if(document.activeElement&&document.activeElement.isContentEditable){document.execCommand('redo',false,null);return;}
+  if(_redo.length===0)return;const a=_redo[_redo.length-1];
+  if(a.type==='resizeEl'){_redo.pop();_acts.push(a);a.el.style.width=a.newW;a.el.style.height=a.newH;a.el.style.left=a.newL;a.el.style.top=a.newT;return;}
+  if(a.type==='zEl'){_redo.pop();_acts.push(a);a.el.style.zIndex=a.newZ;return;}
+  _origRedo();};
+
+// --- T6: Alignment Guides ---
+function clearGuides(){document.querySelectorAll('.guide-line').forEach(g=>g.remove());}
+function showGuides(el,sl){
+  clearGuides();
+  const eL=parseInt(el.style.left)||0,eT=parseInt(el.style.top)||0;
+  const eW=el.offsetWidth,eH=el.offsetHeight;
+  const eCX=eL+eW/2,eCY=eT+eH/2;
+  const snap=5;let guides=[];
+  if(Math.abs(eCX-600)<snap){guides.push({type:'v',pos:600,cls:'snap'});el.style.left=(600-eW/2)+'px';}
+  if(Math.abs(eCY-337)<snap){guides.push({type:'h',pos:337,cls:'snap'});el.style.top=(337-eH/2)+'px';}
+  sl.querySelectorAll('.user-textbox,.user-img,.user-shape').forEach(other=>{
+    if(other===el)return;
+    const oL=parseInt(other.style.left)||0,oT=parseInt(other.style.top)||0;
+    const oW=other.offsetWidth,oH=other.offsetHeight;
+    if(Math.abs(eL-oL)<snap){guides.push({type:'v',pos:oL});el.style.left=oL+'px';}
+    if(Math.abs(eL+eW-(oL+oW))<snap){guides.push({type:'v',pos:oL+oW});el.style.left=(oL+oW-eW)+'px';}
+    if(Math.abs(eT-oT)<snap){guides.push({type:'h',pos:oT});el.style.top=oT+'px';}
+    if(Math.abs(eT+eH-(oT+oH))<snap){guides.push({type:'h',pos:oT+oH});el.style.top=(oT+oH-eH)+'px';}
+    if(Math.abs(eCX-(oL+oW/2))<snap){const cx=oL+oW/2;guides.push({type:'v',pos:cx});el.style.left=(cx-eW/2)+'px';}
+    if(Math.abs(eCY-(oT+oH/2))<snap){const cy=oT+oH/2;guides.push({type:'h',pos:cy});el.style.top=(cy-eH/2)+'px';}
+  });
+  guides.forEach(g=>{
+    const ln=document.createElement('div');ln.className='guide-line '+(g.type==='h'?'guide-line-h':'guide-line-v')+(g.cls?' '+g.cls:'');
+    if(g.type==='h')ln.style.top=g.pos+'px';else ln.style.left=g.pos+'px';
+    sl.appendChild(ln);});
+}
+
+// --- T7: Thumbnail Panel ---
+let _thumbsVisible=false;
+function toggleThumbs(){_thumbsVisible=!_thumbsVisible;
+  const p=document.getElementById('thumbPanel');p.classList.toggle('show',_thumbsVisible);
+  document.getElementById('tb').classList.toggle('active',_thumbsVisible);
+  if(_thumbsVisible)buildThumbs();}
+function buildThumbs(){
+  const p=document.getElementById('thumbPanel');p.innerHTML='';
+  document.querySelectorAll('.slide-page').forEach((sp,i)=>{
+    const item=document.createElement('div');item.className='thumb-item'+(i===cur?' active':'');
+    const cv=document.createElement('canvas');cv.width=320;cv.height=180;
+    const ctx=cv.getContext('2d');
+    const sl=sp.querySelector('.slide');
+    if(sl){
+      ctx.fillStyle=sl.classList.contains('cover')?'#00338D':'#ffffff';
+      ctx.fillRect(0,0,320,180);
+      const hd=sl.querySelector('.slide-hd');
+      if(hd){ctx.fillStyle='#00338D';ctx.fillRect(0,0,320,28);
+        ctx.fillStyle='#fff';ctx.font='bold 8px sans-serif';
+        const hdT=hd.querySelector('h2');if(hdT)ctx.fillText(hdT.textContent.substring(0,20),8,18);}
+      ctx.fillStyle=sl.classList.contains('cover')?'rgba(255,255,255,.8)':'#333';
+      ctx.font='9px sans-serif';
+      const h1=sl.querySelector('h1');if(h1)ctx.fillText(h1.textContent.substring(0,25),12,hd?48:60);
+      const h3=sl.querySelector('h3');if(h3)ctx.fillText(h3.textContent.substring(0,25),12,56);
+    }
+    item.appendChild(cv);
+    const tn=document.createElement('span');tn.className='tn';tn.textContent=(i+1);item.appendChild(tn);
+    item.onclick=function(){cur=i;show();};
+    p.appendChild(item);});
+}
+function updateThumbActive(){document.querySelectorAll('.thumb-item').forEach((t,i)=>t.classList.toggle('active',i===cur));}
+const _showForThumb=show;
+show=function(){_showForThumb();if(_thumbsVisible)updateThumbActive();};
+const _origToggleEdit=toggleEdit;
+toggleEdit=function(){_origToggleEdit();document.getElementById('tb').style.display=editing?'inline-block':'none';
+  if(!editing){_thumbsVisible=false;document.getElementById('thumbPanel').classList.remove('show');document.getElementById('tb').classList.remove('active');}};
+
+// --- T8: Shape Drawing ---
+let _shapeFill='#009FDA',_shapeStroke='#00338D';
+function toggleShapePicker(){
+  let p=document.querySelector('.shape-picker');
+  if(p){p.classList.toggle('show');return;}
+  p=document.createElement('div');p.className='shape-picker show';
+  const grid=document.createElement('div');grid.className='sp-grid';
+  const shapes=[
+    {name:'\\u77e9\\u5f62',type:'rect',svg:'<rect x="2" y="2" width="32" height="20" rx="0" fill="'+_shapeFill+'" stroke="'+_shapeStroke+'" stroke-width="1.5"/>'},
+    {name:'\\u5713\\u89d2',type:'rrect',svg:'<rect x="2" y="2" width="32" height="20" rx="5" fill="'+_shapeFill+'" stroke="'+_shapeStroke+'" stroke-width="1.5"/>'},
+    {name:'\\u5713\\u5f62',type:'circle',svg:'<ellipse cx="18" cy="12" rx="14" ry="10" fill="'+_shapeFill+'" stroke="'+_shapeStroke+'" stroke-width="1.5"/>'},
+    {name:'\\u7bad\\u982d',type:'arrow',svg:'<line x1="4" y1="12" x2="28" y2="12" stroke="'+_shapeStroke+'" stroke-width="2" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="'+_shapeStroke+'"/></marker></defs>'},
+    {name:'\\u76f4\\u7dda',type:'line',svg:'<line x1="4" y1="20" x2="32" y2="4" stroke="'+_shapeStroke+'" stroke-width="2"/>'},
+    {name:'\\u83f1\\u5f62',type:'diamond',svg:'<polygon points="18,2 34,12 18,22 2,12" fill="'+_shapeFill+'" stroke="'+_shapeStroke+'" stroke-width="1.5"/>'},
+  ];
+  shapes.forEach(s=>{
+    const btn=document.createElement('div');btn.className='sp-btn';btn.title=s.name;
+    btn.innerHTML='<svg viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg">'+s.svg+'</svg>';
+    btn.onclick=function(){addShape(s.type);p.classList.remove('show');};
+    grid.appendChild(btn);});
+  const colors=document.createElement('div');colors.className='sp-colors';
+  colors.innerHTML='<label>\\u586b\\u8272</label><input type="color" value="'+_shapeFill+'" onchange="_shapeFill=this.value"><label>\\u908a\\u6846</label><input type="color" value="'+_shapeStroke+'" onchange="_shapeStroke=this.value">';
+  p.appendChild(grid);p.appendChild(colors);document.body.appendChild(p);
+  document.addEventListener('click',function cl(e){if(!p.contains(e.target)&&!e.target.closest('.fmt-bar')){p.classList.remove('show');document.removeEventListener('click',cl);}});}
+function addShape(type){
+  const sl=document.querySelector('.slide-page.active .slide');if(!sl)return;
+  const w=document.createElement('div');w.className='user-shape';w.style.left='200px';w.style.top='200px';
+  let svgW=200,svgH=120,svgContent='';const ts=Date.now();
+  if(type==='rect')svgContent='<rect x="2" y="2" width="'+(svgW-4)+'" height="'+(svgH-4)+'" rx="0" fill="'+_shapeFill+'" stroke="'+_shapeStroke+'" stroke-width="2"/>';
+  if(type==='rrect')svgContent='<rect x="2" y="2" width="'+(svgW-4)+'" height="'+(svgH-4)+'" rx="12" fill="'+_shapeFill+'" stroke="'+_shapeStroke+'" stroke-width="2"/>';
+  if(type==='circle')svgContent='<ellipse cx="'+(svgW/2)+'" cy="'+(svgH/2)+'" rx="'+(svgW/2-2)+'" ry="'+(svgH/2-2)+'" fill="'+_shapeFill+'" stroke="'+_shapeStroke+'" stroke-width="2"/>';
+  if(type==='arrow'){svgH=40;svgContent='<defs><marker id="arh'+ts+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="'+_shapeStroke+'"/></marker></defs><line x1="10" y1="20" x2="'+(svgW-10)+'" y2="20" stroke="'+_shapeStroke+'" stroke-width="3" marker-end="url(#arh'+ts+')"/>';}
+  if(type==='line'){svgH=40;svgContent='<line x1="4" y1="36" x2="'+(svgW-4)+'" y2="4" stroke="'+_shapeStroke+'" stroke-width="3"/>';}
+  if(type==='diamond')svgContent='<polygon points="'+(svgW/2)+',2 '+(svgW-2)+','+(svgH/2)+' '+(svgW/2)+','+(svgH-2)+' 2,'+(svgH/2)+'" fill="'+_shapeFill+'" stroke="'+_shapeStroke+'" stroke-width="2"/>';
+  w.style.width=svgW+'px';w.style.height=svgH+'px';
+  w.innerHTML='<svg viewBox="0 0 '+svgW+' '+svgH+'" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">'+svgContent+'</svg>';
+  const x=document.createElement('button');x.className='xb';x.innerHTML='\\u2715';x.onclick=function(e){e.stopPropagation();
+    _pushAct({type:'removeEl',el:w,parent:w.parentNode,nextSib:w.nextSibling});deselectEl();w.remove();};w.appendChild(x);
+  let dr=false,ox,oy,oL,oT;
+  w.addEventListener('mousedown',function(e){if(e.target.closest('.xb')||e.target.classList.contains('resize-handle'))return;
+    e.preventDefault();selectEl(w);dr=true;oL=w.style.left;oT=w.style.top;
+    const r=w.getBoundingClientRect(),sr=sl.getBoundingClientRect(),sc=sr.width/1200;ox=e.clientX-r.left;oy=e.clientY-r.top;
+    function mm(ev){if(!dr)return;ev.preventDefault();w.style.left=Math.max(0,(ev.clientX-sr.left-ox)/sc)+'px';w.style.top=Math.max(0,(ev.clientY-sr.top-oy)/sc)+'px';showGuides(w,sl);}
+    function mu(){dr=false;clearGuides();if(oL!==w.style.left||oT!==w.style.top){_pushAct({type:'moveEl',el:w,oldLeft:oL,oldTop:oT,newLeft:w.style.left,newTop:w.style.top});}
+      document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu);}
+    document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);});
+  w.addEventListener('contextmenu',function(e){e.preventDefault();selectEl(w);showCtxMenu(e.clientX,e.clientY,w);});
+  sl.style.position='relative';sl.appendChild(w);
+  _pushAct({type:'addEl',el:w,parent:sl,nextSib:null});selectEl(w);}
+// --- T9: Slide Management ---
+function renumberSlides(){
+  total=getTotal();
+  const yr=new Date().getFullYear();
+  const ft='<div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | \u00a9 '+yr+' KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>';
+  document.querySelectorAll('.slide-page').forEach((sp,i)=>{
+    sp.id='slide-'+i;
+    const sn=sp.querySelector('.sn');
+    if(sn)sn.textContent=(i+1)+' / '+total;
+  });
+  document.getElementById('pi').textContent=(cur+1)+' / '+total;
+}
+function addSlide(){
+  if(!editing)return;
+  const curPage=document.querySelectorAll('.slide-page')[cur];
+  if(!curPage)return;
+  const newPage=document.createElement('div');
+  newPage.className='slide-page';
+  const yr=new Date().getFullYear();
+  newPage.innerHTML='<div class="slide"><div class="slide-hd"><h2>\u65b0\u9801\u9762</h2><div class="logo">KPMG</div></div><div class="slide-bd" style="padding:36px 56px;"><h3>\u65b0\u9801\u9762\u6a19\u984c</h3><p>\u9ede\u64ca\u7de8\u8f2f\u5167\u5bb9...</p></div><div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | \u00a9 '+yr+' KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div><div class="sn"></div></div>';
+  curPage.after(newPage);
+  cur=cur+1;
+  // Enable contentEditable on new slide elements
+  newPage.querySelectorAll(ED).forEach(el=>el.contentEditable='true');
+  newPage.querySelector('.slide').style.overflow='visible';
+  renumberSlides();
+  show();
+  if(_thumbsVisible)buildThumbs();
+}
+function delSlide(){
+  if(!editing)return;
+  total=getTotal();
+  if(total<=1){alert('\u81f3\u5c11\u4fdd\u7559\u4e00\u9801');return;}
+  if(!confirm('\u78ba\u5b9a\u522a\u9664\u7b2c '+(cur+1)+' \u9801\uff1f'))return;
+  const pages=document.querySelectorAll('.slide-page');
+  pages[cur].remove();
+  if(cur>=getTotal())cur=getTotal()-1;
+  renumberSlides();
+  show();
+  if(_thumbsVisible)buildThumbs();
+}
+function dupSlide(){
+  if(!editing)return;
+  const curPage=document.querySelectorAll('.slide-page')[cur];
+  if(!curPage)return;
+  const clone=curPage.cloneNode(true);
+  curPage.after(clone);
+  cur=cur+1;
+  clone.querySelectorAll(ED).forEach(el=>el.contentEditable='true');
+  clone.querySelector('.slide').style.overflow='visible';
+  renumberSlides();
+  show();
+  if(_thumbsVisible)buildThumbs();
+}`;
+
+
+  return `<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="UTF-8">
+<title>KPMG | 服務建議書</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>${exportCSS}</style></head>
+<body>
+<div class="edit-hint">\u270f\ufe0f 編輯模式：點擊文字修改 \uff5c 工具列調格式 \uff5c「\uff0b文字框」新增區塊</div>
+<div class="fmt-bar">
+  <button onclick="undo()" title="\u64a4\u92b7 Ctrl+Z">\u21a9</button>
+  <button onclick="redo()" title="\u91cd\u505a Ctrl+Shift+Z">\u21aa</button>
+  <span class="fs"></span>
+  <button onclick="fmt('bold')" title="\u7c97\u9ad4"><b>B</b></button>
+  <button onclick="fmt('italic')" title="\u659c\u9ad4"><i>I</i></button>
+  <button onclick="fmt('underline')" title="\u5e95\u7dda"><u>U</u></button>
+  <span class="fs"></span>
+  <label>\u5b57\u7d1a</label><select onchange="fmtSz(this.value)"><option value="">-</option><option value="1">10</option><option value="2">13</option><option value="3">16</option><option value="4">18</option><option value="5">24</option><option value="6">32</option><option value="7">48</option></select>
+  <span class="fs"></span>
+  <label>\u5b57\u8272</label><input type="color" value="#333333" onchange="fmtC(this.value)">
+  <label>\u5e95\u8272</label><input type="color" value="#FFFF00" onchange="fmtBg(this.value)">
+  <span class="fs"></span>
+  <button onclick="addTB()" title="\u65b0\u589e\u6587\u5b57\u6846" style="width:auto;padding:0 10px;font-size:12px">\uff0b \u6587\u5b57\u6846</button>
+  <button onclick="addImgPick()" title="\u63d2\u5165\u5716\u7247" style="width:auto;padding:0 10px;font-size:14px">\ud83d\uddbc</button>
+  <button onclick="toggleShapePicker()" title="\u63d2\u5165\u5f62\u72c0" style="width:auto;padding:0 10px;font-size:12px">\u25ad \u5f62\u72c0</button>
+  <button onclick="toggleEmoji()" title="\u63d2\u5165\u5716\u793a" style="width:auto;padding:0 10px;font-size:14px">\ud83d\ude00</button>
+</div>
+<div class="thumb-panel" id="thumbPanel"></div>
+${slidesHTML}
+<div class="slide-nav">
+  <button onclick="go(-1)">\u25c0</button><span class="page-info" id="pi">1 / ${totalSlides}</span><button onclick="go(1)">\u25b6</button>
+  <span class="sep"></span>
+  <button class="mode-btn" id="eb" onclick="toggleEdit()">\u270f\ufe0f 編輯</button>
+  <button onclick="save()" id="sb" style="display:none">\ud83d\udcbe 儲存</button>
+  <button class="mode-btn" id="tb" onclick="toggleThumbs()" style="display:none">\u2630 縮圖</button>
+  <span class="sep"></span>
+  <button class="slide-mgmt" onclick="addSlide()" style="display:none" title="\u5728\u7576\u524d\u9801\u5f8c\u65b0\u589e\u7a7a\u767d\u9801">\uff0b \u65b0\u589e\u9801</button>
+  <button class="slide-mgmt" onclick="dupSlide()" style="display:none" title="\u8907\u88fd\u7576\u524d\u9801\u9762">\ud83d\udccb \u8907\u88fd\u9801</button>
+  <button class="slide-mgmt" onclick="delSlide()" style="display:none" title="\u522a\u9664\u7576\u524d\u9801\u9762">\ud83d\uddd1 \u522a\u9664\u9801</button>
+  <span class="sep"></span>
+  <button onclick="pdf()">\ud83d\udda8 PDF</button>
+</div>
+<` + `script>${exportJS}<` + `/script>
+</body></html>`;
+}
+
+
+// === SEARCH ===
+document.getElementById('search').addEventListener('input', (e) => {
+  renderSidebar(e.target.value.toLowerCase());
+});
+
+// === FILE READER (offline mode) ===
+function readFileAsText(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsText(file);
+  });
+}
+
+async function loadFromFiles(fileList) {
+  const parser = new DOMParser();
+  // Clear old modules to prevent stale data
+  allModules = [];
+  loadedFileCount = 0;
+  let moduleId = 0;
+  let loadedCount = 0;
+
+  for (const file of fileList) {
+    if (!file.name.endsWith('.html') || file.name.includes('ProposalBuilder')) continue;
+    try {
+      const text = await readFileAsText(file);
+      const doc = parser.parseFromString(text, 'text/html');
+      const slides = doc.querySelectorAll('.slide');
+      if (slides.length === 0) continue;
+
+      const catInfo = detectCategory(file.name);
+      const styleEl = doc.querySelector('style');
+      const css = styleEl ? styleEl.textContent : '';
+
+      slides.forEach(slide => {
+        const title = extractSlideTitle(slide);
+        allModules.push({
+          id: 'mod-' + (moduleId++),
+          title,
+          icon: getSlideIcon(title),
+          cat: catInfo.cat,
+          catIcon: catInfo.icon,
+          source: file.name,
+          html: slide.outerHTML,
+          css
+        });
+      });
+      loadedCount++;
+    } catch(e) {
+      console.warn('Failed to read', file.name, e);
+    }
+  }
+
+  if (loadedCount > 0) {
+    loadedFileCount = loadedCount;
+    const sub2 = document.querySelector('.sidebar-hd .sub2');
+    if (sub2) sub2.textContent = `已載入 ${loadedFileCount} 個檔案 · ${allModules.length} 個模塊`;
+    saveToCache(); // Cache for future file:// opens
+    renderSidebar();
+    renderCanvas();
+  }
+  return loadedCount;
+}
+
+// === FOLDER PICKER & FILE DROP SETUP ===
+function setupOfflineMode() {
+  const pickerUI = document.getElementById('folder-picker');
+  pickerUI.style.display = 'block';
+
+  // Folder picker
+  document.getElementById('folder-input').addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files);
+    if (files.length === 0) return;
+    document.getElementById('loading').classList.remove('hide');
+    const count = await loadFromFiles(files);
+    document.getElementById('loading').classList.add('hide');
+    if (count > 0) pickerUI.style.display = 'none';
+  });
+
+  // Drag & drop files from OS
+  const dropZone = document.getElementById('file-drop');
+  ['dragenter','dragover'].forEach(evt => {
+    dropZone.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); dropZone.classList.add('drag-active'); });
+  });
+  ['dragleave','drop'].forEach(evt => {
+    dropZone.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); dropZone.classList.remove('drag-active'); });
+  });
+  dropZone.addEventListener('drop', async (e) => {
+    const files = Array.from(e.dataTransfer.files);
+    if (files.length === 0) return;
+    document.getElementById('loading').classList.remove('hide');
+    await loadFromFiles(files);
+    document.getElementById('loading').classList.add('hide');
+  });
+
+  // Also allow dropping files anywhere on the sidebar
+  const sidebar = document.getElementById('sidebar');
+  sidebar.addEventListener('dragover', (e) => { if(e.dataTransfer.types.includes('Files')){ e.preventDefault(); }});
+  sidebar.addEventListener('drop', async (e) => {
+    if (!e.dataTransfer.types.includes('Files')) return;
+    e.preventDefault();
+    const files = Array.from(e.dataTransfer.files);
+    await loadFromFiles(files);
+  });
+}
+
+// === LOCALSTORAGE CACHE ===
+const CACHE_KEY = 'kpmg_proposal_modules_v2';
+
+function saveToCache() {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(allModules));
+    localStorage.setItem(CACHE_KEY + '_ts', Date.now().toString());
+    localStorage.setItem(CACHE_KEY + '_count', loadedFileCount.toString());
+  } catch(e) { console.warn('Cache save failed:', e); }
+}
+
+function loadFromCache() {
+  try {
+    const data = localStorage.getItem(CACHE_KEY);
+    if (data) {
+      const parsed = JSON.parse(data);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        allModules = parsed;
+        loadedFileCount = parseInt(localStorage.getItem(CACHE_KEY + '_count') || '0', 10);
+        return true;
+      }
+    }
+  } catch(e) { console.warn('Cache load failed:', e); }
+  return false;
+}
+
+function clearCacheAndReload() {
+  try { localStorage.removeItem(CACHE_KEY); localStorage.removeItem(CACHE_KEY + '_ts'); localStorage.removeItem(CACHE_KEY + '_count'); } catch(e) {}
+  allModules = [];
+  loadedFileCount = 0;
+  canvas = [];
+  renderCanvas();
+  renderSidebar();
+  if (location.protocol === 'file:') {
+    setupOfflineMode();
+    updateStatusText('快取已清除 — 請重新選擇「網頁素材」資料夾');
+  } else {
+    location.reload();
+  }
+}
+
+function updateStatusText(msg) {
+  const sub2 = document.querySelector('.sidebar-hd .sub2');
+  if (sub2) sub2.textContent = msg;
+}
+
+// === INIT (DUAL MODE + CACHE) ===
+async function init() {
+  const isFileProtocol = location.protocol === 'file:';
+  const badge = document.getElementById('mode-badge');
+
+  // 1) Try cache first for instant display
+  const hasCached = loadFromCache();
+
+  if (hasCached) {
+    // Instant render from cache
+    badge.className = 'mode-badge online';
+    const ts = parseInt(localStorage.getItem(CACHE_KEY + '_ts') || '0', 10);
+    const age = ts ? Math.round((Date.now() - ts) / 60000) : 0;
+    const ageStr = age < 60 ? `${age} 分鐘前` : `${Math.round(age/60)} 小時前`;
+    badge.textContent = '● 已快取';
+    updateStatusText(`快取載入 ${loadedFileCount} 個檔案 · ${allModules.length} 個模塊（${ageStr}更新）`);
+    document.getElementById('loading').classList.add('hide');
+    renderSidebar();
+    renderCanvas();
+
+    // In file:// mode, always show refresh button so user can reload updated templates
+    if (isFileProtocol) {
+      document.getElementById('refreshBtn').style.display = '';
+      setupOfflineMode();
+    }
+
+    // If online, silently refresh in background
+    if (!isFileProtocol) {
+      try {
+        const oldModules = allModules.slice();
+        allModules = [];
+        loadedFileCount = 0;
+        await loadTemplates();
+        if (allModules.length > 0) {
+          saveToCache();
+          badge.textContent = '● 已同步';
+          updateStatusText(`已同步 ${loadedFileCount} 個檔案 · ${allModules.length} 個模塊（即時）`);
+        } else {
+          // Refresh failed, restore cache
+          allModules = oldModules;
+        }
+        renderSidebar();
+        renderCanvas();
+      } catch(e) { /* keep cached data */ }
+    }
+    return;
+  }
+
+  // 2) No cache — try loading from server
+  if (!isFileProtocol) {
+    badge.className = 'mode-badge online';
+    badge.textContent = '● 自動掃描';
+    await loadTemplates();
+    if (allModules.length > 0) {
+      saveToCache();
+      badge.textContent = '● 已載入';
+    }
+    document.getElementById('loading').classList.add('hide');
+  } else {
+    // file:// mode, no cache — try fetch anyway (works in Firefox)
+    badge.className = 'mode-badge offline';
+    badge.textContent = '● 載入中...';
+    await loadTemplates();
+    document.getElementById('loading').classList.add('hide');
+
+    if (allModules.length > 0) {
+      saveToCache();
+      badge.className = 'mode-badge online';
+      badge.textContent = '● 已載入';
+    } else {
+      // Last resort: show folder picker
+      badge.textContent = '● 離線模式';
+      setupOfflineMode();
+      updateStatusText('請選擇「網頁素材」資料夾，或先用 HTTP 伺服器開啟一次以快取模板');
+    }
+  }
+
+  renderSidebar();
+  renderCanvas();
+
+  // Handle resize for iframe scaling
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderCanvas, 200);
+  });
+}
+
+init();
+</script>
+</body>
+</html>

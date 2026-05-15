@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>KPMG | Cortex 服務模組總覽</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* KPMG Icon System */
+.ki{display:inline-block;vertical-align:middle;width:1em;height:1em;flex-shrink:0}
+.icon .ki{width:28px;height:28px}
+.ic .ki{width:24px;height:24px}
+.stair-step .ki{width:24px;height:24px}
+.flow-step .ki{width:1em;height:1em}
+.kn{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--blue,#00338D);color:#fff;font-size:0.75em;font-weight:700;line-height:1}
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#00338D;--light:#005EB8;--cyan:#009FDA;--dark:#1B1F3B;--gray:#58595B;--gold:#C4922A;--purple:#764ba2;--bg:#f4f6f9;--white:#fff;--green:#27ae60;--red:#e74c3c}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:#333;line-height:1.4}
+.slide{width:1200px;height:675px;margin:40px auto;background:var(--white);border-radius:4px;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden;position:relative;page-break-after:always}
+.slide-hd{background:var(--blue);color:#fff;padding:16px 56px 12px;display:flex;justify-content:space-between;align-items:center}
+.slide-hd h2{font-size:18px;font-weight:500;letter-spacing:1px}
+.slide-hd .logo{font-size:26px;font-weight:700;letter-spacing:4px}
+.slide-bd{padding:12px 48px 8px}
+.sn{position:absolute;bottom:14px;right:36px;color:#bbb;font-size:12px}
+.slide-footer{position:absolute;bottom:6px;left:56px;right:100px;font-size:7px;color:#999;line-height:1.4}
+.slide-footer .doc-class{color:var(--blue);font-weight:500}
+h3{font-size:17px;color:var(--blue);margin-bottom:4px;padding-bottom:4px;border-bottom:2px solid var(--cyan)}
+.sub{font-size:10px;color:#888;margin-bottom:4px}
+.sub b{color:var(--blue)}
+.sm{font-size:10px;color:#888}
+
+/* Overview table */
+.ov-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
+.ov-table th{padding:5px 6px;text-align:center;font-weight:700;font-size:9px;letter-spacing:.3px}
+.ov-table td{padding:5px 6px;border-bottom:1px solid #eee;font-size:10px}
+.ov-table tr:hover td{background:#f8fafc}
+.th-grp{color:#fff;border-radius:3px}
+.th-atk{background:var(--green)}
+.th-def{background:var(--red)}
+.th-eff{background:var(--purple)}
+.th-mod{background:var(--blue);color:#fff;text-align:left}
+.mod-num{display:inline-block;width:20px;height:20px;border-radius:50%;color:#fff;font-size:9px;font-weight:700;text-align:center;line-height:20px;margin-right:4px}
+.en-sub{color:#999;font-size:9px;margin-left:2px}
+.mod-num.d{background:var(--red)}.mod-num.e{background:var(--purple)}.mod-num.a{background:var(--green)}
+.chk{color:var(--green);font-weight:700;font-size:13px}
+.chk-p{color:var(--gold);font-weight:700;font-size:11px}
+.cell-atk{background:#f1f8e9}
+.cell-def{background:#fef2f2}
+.cell-eff{background:#f8f0ff}
+.bb{padding:6px 12px;border-radius:6px;border:2px solid;margin-top:4px}
+
+@media print{.slide{box-shadow:none;margin:0}}
+</style>
+</head>
+<body>
+
+<!-- W4 Overview: Module × Path Matrix -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 KPMG Cortex — 服務模組 × 因果路徑 總覽</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>8 大模組 × 11 條因果路徑 — 完整對照</h3>
+    <p class="sub">每個模組精準對應 Cortex 因果模型的<b>進攻</b>、<b>防守</b>、<b>效率</b>路徑，確保每一分投資都有明確的財務回報</p>
+    <table class="ov-table">
+      <thead>
+        <tr>
+          <th style="text-align:left;background:var(--blue);color:#fff;width:170px">模組</th>
+          <th class="th-grp th-atk" colspan="3">進攻端 ↑ 營收</th>
+          <th class="th-grp th-def" colspan="4">防守端 ↓ 止損</th>
+          <th class="th-grp th-eff" colspan="4">效率端 <svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg> 提效</th>
+        </tr>
+        <tr style="background:#f8fafc">
+          <th style="text-align:left;font-size:9px;color:#666">　</th>
+          <th class="cell-atk" style="font-size:8px;width:58px"><span class="kn">1</span> CRM<br>規格比對</th>
+          <th class="cell-atk" style="font-size:8px;width:58px"><span class="kn">2</span> 商機<br>偵測</th>
+          <th class="cell-atk" style="font-size:8px;width:58px"><span class="kn">3</span> 地緣<br>補位</th>
+          <th class="cell-def" style="font-size:8px;width:58px"><span class="kn">4</span> EC<br>攔截</th>
+          <th class="cell-def" style="font-size:8px;width:58px"><span class="kn">5</span> 品質<br>RCA</th>
+          <th class="cell-def" style="font-size:8px;width:58px"><span class="kn">6</span> 產能<br>良率</th>
+          <th class="cell-def" style="font-size:8px;width:58px"><span class="kn">7</span> 決策<br>規避</th>
+          <th class="cell-eff" style="font-size:8px;width:58px"><span class="kn">8</span> 缺料<br>前瞻</th>
+          <th class="cell-eff" style="font-size:8px;width:58px"><span class="kn">9</span> OpsBot<br>檢索</th>
+          <th class="cell-eff" style="font-size:8px;width:58px"><span class="kn">10</span> OCR<br>歸檔</th>
+          <th class="cell-eff" style="font-size:8px;width:58px">⓫ RAG<br>知識</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 進攻 -->
+        <tr style="border-top:2px solid var(--green)">
+          <td><span class="mod-num a">M1</span><b>商機雷達</b> <span class="en-sub">Market Sensing</span></td>
+          <td class="cell-atk" style="text-align:center"><span class="chk"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td><td class="cell-atk" style="text-align:center"><span class="chk"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td><td class="cell-atk" style="text-align:center"><span class="chk"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+          <td class="cell-def"></td><td class="cell-def"></td><td class="cell-def"></td><td class="cell-def"></td>
+          <td class="cell-eff"></td><td class="cell-eff"></td><td class="cell-eff"></td><td class="cell-eff"></td>
+        </tr>
+        <!-- 防守 -->
+        <tr style="border-top:2px solid var(--red)">
+          <td><span class="mod-num d">M2</span><b>供應鏈防線</b> <span class="en-sub">SCM Shield</span></td>
+          <td class="cell-atk"></td><td class="cell-atk"></td><td class="cell-atk"></td>
+          <td class="cell-def" style="text-align:center"><span class="chk"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td><td class="cell-def"></td><td class="cell-def"></td><td class="cell-def"></td>
+          <td class="cell-eff" style="text-align:center"><span class="chk"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td><td class="cell-eff"></td><td class="cell-eff"></td><td class="cell-eff"></td>
+        </tr>
+        <tr>
+          <td><span class="mod-num d">M3</span><b>品質預警</b> <span class="en-sub">Quality Sentinel</span></td>
+          <td class="cell-atk"></td><td class="cell-atk"></td><td class="cell-atk"></td>
+          <td class="cell-def"></td><td class="cell-def" style="text-align:center"><span class="chk"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td><td class="cell-def" style="text-align:center"><span class="chk"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td><td class="cell-def"></td>
+          <td class="cell-eff"></td><td class="cell-eff"></td><td class="cell-eff"></td><td class="cell-eff"></td>
+        </tr>
+        <!-- 效率 -->
+        <tr style="border-top:2px solid var(--purple)">
+          <td><span class="mod-num e">M4</span><b>數據引擎</b> <span class="en-sub">Data Engine</span></td>
+          <td class="cell-atk"></td><td class="cell-atk"></td><td class="cell-atk"></td>
+          <td class="cell-def"></td><td class="cell-def"></td><td class="cell-def"></td><td class="cell-def"></td>
+          <td class="cell-eff"></td><td class="cell-eff"></td><td class="cell-eff" style="text-align:center"><span class="chk"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td><td class="cell-eff"></td>
+        </tr>
+        <tr>
+          <td><span class="mod-num e">M5</span><b>知識大腦</b> <span class="en-sub">Knowledge Brain</span></td>
+          <td class="cell-atk"></td><td class="cell-atk"></td><td class="cell-atk"></td>
+          <td class="cell-def"></td><td class="cell-def"></td><td class="cell-def"></td><td class="cell-def"></td>
+          <td class="cell-eff"></td><td class="cell-eff"></td><td class="cell-eff"></td><td class="cell-eff" style="text-align:center"><span class="chk"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+        </tr>
+        <tr>
+          <td><span class="mod-num e">M6</span><b>流程鎖定</b> <span class="en-sub">Process Lock</span></td>
+          <td class="cell-atk"></td><td class="cell-atk"></td><td class="cell-atk"></td>
+          <td class="cell-def"></td><td class="cell-def"></td><td class="cell-def"></td><td class="cell-def"></td>
+          <td class="cell-eff"></td><td class="cell-eff" style="text-align:center"><span class="chk"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td><td class="cell-eff"></td><td class="cell-eff"></td>
+        </tr>
+        <!-- 貫穿 -->
+        <tr style="border-top:2px solid var(--gold);background:#fffdf5">
+          <td><span class="mod-num" style="background:var(--gold)">M7</span><b>戰情中心</b> <span class="en-sub">Command Center</span></td>
+          <td class="cell-atk" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-atk" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-atk" style="text-align:center"><span class="chk-p">◐</span></td>
+          <td class="cell-def" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-def" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-def" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-def" style="text-align:center"><span class="chk"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+          <td class="cell-eff" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-eff" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-eff" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-eff" style="text-align:center"><span class="chk-p">◐</span></td>
+        </tr>
+        <tr style="background:#fffdf5">
+          <td><span class="mod-num" style="background:var(--gold)">M8</span><b>營運助手</b> <span class="en-sub">OpsBot</span></td>
+          <td class="cell-atk" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-atk" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-atk" style="text-align:center"><span class="chk-p">◐</span></td>
+          <td class="cell-def" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-def" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-def" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-def" style="text-align:center"><span class="chk-p">◐</span></td>
+          <td class="cell-eff" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-eff" style="text-align:center"><span class="chk"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td><td class="cell-eff" style="text-align:center"><span class="chk-p">◐</span></td><td class="cell-eff" style="text-align:center"><span class="chk"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="display:flex;gap:10px;margin-top:4px;font-size:10px;color:#888;align-items:center">
+      <span><span class="chk" style="font-size:12px"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> 直接對應</span>
+      <span><span class="chk-p" style="font-size:12px">◐</span> 間接支援</span>
+      <span style="background:#fffdf5;padding:1px 6px;border:1px solid #f0e6c0;border-radius:3px;font-size:9px"><svg class="ki" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> = 貫穿全端</span>
+      <span style="margin-left:auto;display:flex;gap:6px">
+        <span style="display:inline-block;width:10px;height:10px;background:#f1f8e9;border:1px solid #c8e6c9;border-radius:2px"></span> 進攻
+        <span style="display:inline-block;width:10px;height:10px;background:#fef2f2;border:1px solid #f5c6c6;border-radius:2px"></span> 防守
+        <span style="display:inline-block;width:10px;height:10px;background:#f8f0ff;border:1px solid #e0c8ff;border-radius:2px"></span> 效率
+      </span>
+    </div>
+    <div class="bb" style="border-color:var(--blue);background:#f0f7ff;margin-top:6px">
+      <div style="font-size:12px;font-weight:700;color:var(--blue)">KPMG Cortex = M1~M8 全模組 × 11 條因果路徑 × 完整財務因果連結</div>
+      <div style="font-size:10px;color:#666;margin-top:2px">M7 戰情中心 + M8 營運助手 = 所有模組的「眼睛」與「嘴巴」，貫穿進攻/防守/效率三端</div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">9</div>
+</div>
+
+</body>
+</html>

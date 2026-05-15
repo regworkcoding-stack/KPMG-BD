@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>KPMG | 效率端 M4-M6</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* KPMG Icon System */
+.ki{display:inline-block;vertical-align:middle;width:1em;height:1em;flex-shrink:0}
+.icon .ki{width:28px;height:28px}
+.ic .ki{width:24px;height:24px}
+.stair-step .ki{width:24px;height:24px}
+.flow-step .ki{width:1em;height:1em}
+.kn{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--blue,#00338D);color:#fff;font-size:0.75em;font-weight:700;line-height:1}
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#00338D;--light:#005EB8;--cyan:#009FDA;--dark:#1B1F3B;--gray:#58595B;--gold:#C4922A;--purple:#764ba2;--bg:#f4f6f9;--white:#fff;--green:#27ae60;--red:#e74c3c}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:#333;line-height:1.7}
+.slide{width:1200px;height:675px;margin:40px auto;background:var(--white);border-radius:4px;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden;position:relative;page-break-after:always}
+.slide-hd{background:var(--blue);color:#fff;padding:22px 56px 18px;display:flex;justify-content:space-between;align-items:center}
+.slide-hd h2{font-size:19px;font-weight:500;letter-spacing:1px}
+.slide-hd .logo{font-size:26px;font-weight:700;letter-spacing:4px}
+.slide-bd{padding:20px 56px 14px}
+.sn{position:absolute;bottom:14px;right:36px;color:#bbb;font-size:12px}
+.slide-footer{position:absolute;bottom:6px;left:56px;right:100px;font-size:7px;color:#999;line-height:1.4}
+.slide-footer .doc-class{color:var(--blue);font-weight:500}
+h3{font-size:22px;color:var(--blue);margin-bottom:12px;padding-bottom:6px;border-bottom:3px solid var(--cyan)}
+h4{font-size:15px;color:var(--light);margin:10px 0 6px}
+.hl{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);border-left:4px solid var(--cyan);padding:12px 18px;border-radius:0 8px 8px 0;margin:10px 0;font-size:12.5px}
+.hl.ai{background:linear-gradient(135deg,#f8f0ff,#f0e8ff);border-left-color:var(--purple)}
+.hl.gold{background:linear-gradient(135deg,#fef9f0,#fdf3e0);border-left-color:var(--gold)}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;transition:all .3s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.card h5{font-size:13px;color:var(--blue);margin-bottom:4px}
+.card p{font-size:12px;color:#666;line-height:1.5}
+.card.ai{border-left:4px solid var(--purple)}
+.card.ai h5{color:var(--purple)}
+.card .data{font-size:11px;color:var(--purple);margin-top:4px;font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px;border-radius:6px;overflow:hidden}
+th{background:var(--blue);color:#fff;padding:7px 10px;text-align:left;font-weight:500}
+td{padding:7px 10px;border-bottom:1px solid #e8e8e8}
+tr:nth-child(even) td{background:#f8fafc}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0}
+.flow-box{background:#f0f7ff;border:1px solid var(--cyan);border-radius:6px;padding:8px 10px;font-size:11px;color:var(--blue);text-align:center;flex:1;font-weight:500}
+.flow-box.ai{background:#f8f0ff;border-color:var(--purple);color:var(--purple)}
+.flow-arr{color:var(--cyan);font-size:16px;font-weight:700}
+.flow-down{text-align:center;color:var(--cyan);font-size:22px;margin:4px 0;width:100%;display:block;font-weight:700}
+.pain{background:linear-gradient(90deg,var(--dark),var(--blue));color:#fff;padding:12px 18px;border-radius:8px;font-size:13px;font-style:italic;margin:8px 0;line-height:1.5}
+.ba-table td:nth-child(2){color:var(--red);font-size:12px}
+.ba-table td:nth-child(3){color:var(--green);font-weight:600;font-size:12px}
+.sm{font-size:11px;color:#888}
+@media print{.slide{box-shadow:none;margin:0}}
+</style>
+</head>
+<body>
+
+<!-- M4：數據引擎 Data Engine -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M4：數據引擎 Data Engine</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>從手動抄表到 AI 自動採集</h3>
+    <div class="pain">「每天花 2 小時抄表，抄完的數據還有 15% 錯誤率。老師傅退休後，沒人知道儀表該看什麼。」</div>
+    <div class="grid2">
+      <div>
+        <h4>Before → After</h4>
+        <table class="ba-table">
+          <tr><th>面向</th><th>Before</th><th>After</th></tr>
+          <tr><td>數據蒐集</td><td>人工抄表 2-4 次/天</td><td>AI 自動採集，即時</td></tr>
+          <tr><td>錯誤率</td><td>5-15% 人工錯誤</td><td>< 1% AI 誤差</td></tr>
+          <tr><td>蒐集頻率</td><td>天（每日彙整）</td><td>分鐘（即時串流）</td></tr>
+          <tr><td>數據格式</td><td>紙本/Excel 混雜</td><td>結構化資料庫</td></tr>
+        </table>
+        <div class="hl ai"><strong><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> 某建材大廠（Client A）：AI 辨識正確率 99.1%</strong></div>
+      </div>
+      <div>
+        <h4>核心技術（調用 LLM）</h4>
+        <div class="card" style="margin-bottom:6px"><h5><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 文件辨識</h5><p>GPT-4 Vision / Claude Vision 辨識紙本單據</p></div>
+        <div class="card" style="margin-bottom:6px"><h5><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> 數據擷取</h5><p>LLM 結構化輸出，自動轉資料庫格式</p></div>
+        <div class="card" style="margin-bottom:6px"><h5><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 11l9-9"/><path d="M16 14l-4-4"/><path d="M4 20l7-7"/><path d="M2 22l2-2"/><path d="M7 13L3.5 9.5a2.12 2.12 0 0 1 3-3L10 10"/></svg> 數據整地</h5><p>清理 Pipeline（去噪、正規化、品質驗證）</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+</div>
+
+<!-- M5：知識大腦 Knowledge Brain -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M5：知識大腦 Knowledge Brain</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>從「四處找資料」到「產品完整履歷 + AI 搜尋」</h3>
+    <div class="pain">「SOP 在品保、檢查規格在研發、開發文件在工程、試模報告在製造… 要找一個產品的完整資料，要跑四個部門問五個人。」</div>
+    <div class="grid2">
+      <div>
+        <h4>Before → After</h4>
+        <table class="ba-table">
+          <tr><th>面向</th><th>Before</th><th>After</th></tr>
+          <tr><td>資料分布</td><td>各部門零散保管</td><td>統一產品履歷系統</td></tr>
+          <tr><td>搜尋方式</td><td>問人、翻資料夾</td><td>AI 快速搜尋（RAG）</td></tr>
+          <tr><td>知識傳承</td><td>人走知識走</td><td>數位化、可查詢</td></tr>
+          <tr><td>缺陷分析</td><td>事後人工整理</td><td>AI 自動關聯分析</td></tr>
+        </table>
+      </div>
+      <div>
+        <h4>核心功能</h4>
+        <div class="card ai" style="margin-bottom:5px"><h5><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> 跨部門資料整合</h5><p>SOP · 檢查規格 · 開發文件 · 試模報告 · 變更記錄 → 產品完整履歷</p></div>
+        <div class="card ai" style="margin-bottom:5px"><h5><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> AI 快速搜尋 (RAG)</h5><p>自然語言問問題，AI 從知識庫找答案</p></div>
+        <div class="card ai"><h5><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A6.5 6.5 0 0 0 4 11c0 1.5.5 2.9 1.4 4L12 22l6.6-7c.9-1.1 1.4-2.5 1.4-4A6.5 6.5 0 0 0 14.5 2c-1.6 0-3 .7-4 1.8a5.4 5.4 0 0 0-1 .2"/><path d="M12 6v4"/><path d="M8 10h8"/></svg> AI 研發缺陷分析</h5><p>分析歷史缺陷，找出共通根因，輔助研發</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+</div>
+
+<!-- M5：知識大腦 — 技術架構 -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M5：知識大腦 — 技術架構</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>從文件散落到 AI 知識庫的完整鏈路</h3>
+    <div class="flow"><div class="flow-box" style="flex:1">各部門文件<br><span class="sm">PDF/Word/Excel/圖片</span></div></div>
+    <div class="flow-down">↓</div>
+    <div class="flow"><div class="flow-box ai" style="flex:1">LLM 結構化擷取<br><span class="sm">關鍵欄位 + 摘要</span></div></div>
+    <div class="flow-down">↓</div>
+    <div class="flow"><div class="flow-box ai" style="flex:1">向量化 → 知識庫<br><span class="sm">Embedding + Vector DB</span></div></div>
+    <div class="flow-down">↓</div>
+    <div class="flow"><div class="flow-box ai" style="flex:1">RAG 搜尋 + AI 缺陷分析<br><span class="sm">自然語言查詢 · Cross-reference</span></div></div>
+    <div class="hl" style="margin-top:8px"><strong><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 8h2"/><path d="M9 12h2"/><path d="M13 2v6"/><path d="M9 2v2"/></svg> 某護具製造商（Client B，進行中）：</strong>各大部門零散數據整合為產品完整履歷</div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+</div>
+
+<!-- M6：流程鎖定 Process Lock -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M6：流程鎖定 Process Lock</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>流程改善做了十次，三個月後又回到原點？</h3>
+    <div class="pain">「VSM、ECRS、SOP… 每次都畫得很漂亮。但人會忘記、會偷懶、會離職。三個月後，流程又回到原點。問題不是方法論不對——是執行者是人。」</div>
+    <div class="grid2">
+      <div>
+        <h4>Before → After</h4>
+        <table class="ba-table">
+          <tr><th>面向</th><th>Before</th><th>After</th></tr>
+          <tr><td>流程執行</td><td>依賴人記住 SOP</td><td>AI Agent 自動執行</td></tr>
+          <tr><td>SOP 遵循率</td><td>60%（人會忘記）</td><td>95%+（AI 不會忘）</td></tr>
+          <tr><td>審批流程</td><td>人工 2-4 小時</td><td>Agent 自動 5 分鐘</td></tr>
+          <tr><td>跨部門等待</td><td>1-3 天（等人回覆）</td><td>即時觸發下游流程</td></tr>
+          <tr><td>流程改善持續性</td><td>3 個月回到原點</td><td>AI 鎖定，不可逆</td></tr>
+        </table>
+      </div>
+      <div>
+        <h4>三大 AI Agent 場景</h4>
+        <div class="card ai" style="margin-bottom:6px"><h5><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="9" cy="16" r="1"/><circle cx="15" cy="16" r="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><line x1="12" y1="3" x2="12" y2="1"/><line x1="12" y1="1" x2="14" y2="1"/></svg> RPA + LLM Agent</h5><p>例行審批自動完成：採購單生成、交期回覆、報價初審<br><span class="data">消滅 70% 重複性人工操作</span></p></div>
+        <div class="card ai" style="margin-bottom:6px"><h5><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> SOP 合規監控 Agent</h5><p>AI 即時比對實際操作 vs 標準流程<br><span class="data">偏差 → 即時 Line/Teams 示警 + 記錄</span></p></div>
+        <div class="card ai"><h5><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 跨部門流程串接 Agent</h5><p>打破部門孤島：訂單確認 → 自動觸發備料 → 排程 → 出貨通知<br><span class="data">端到端自動化，無需人工傳話</span></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+</div>
+
+<!-- M6：流程鎖定 — 架構與應用場景 -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M6：流程鎖定 — 架構與應用場景</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>AI Agent = 永遠不會忘記 SOP 的數位員工</h3>
+    <div class="flow">
+      <div class="flow-box">觸發事件<br><span class="sm">訂單/EC/異常/定時</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box ai">LLM 意圖理解<br><span class="sm">判斷應執行哪條 SOP</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box ai">Agent 執行<br><span class="sm">API 調用 / 審批 / 通知</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box">結果回報<br><span class="sm">Line/Teams / 戰情室</span></div>
+    </div>
+    <h4 style="margin-top:10px">典型應用場景</h4>
+    <table>
+      <tr><th>場景</th><th>Before（人工）</th><th>After（AI Agent）</th><th>效益</th></tr>
+      <tr><td>採購單生成</td><td>採購員手動開單 30min</td><td>缺料預警觸發 → 自動生成採購單</td><td>人力 -80%</td></tr>
+      <tr><td>交期回覆</td><td>業務→生管→查系統 2hr</td><td>OpsBot 即時查詢 + Agent 排程模擬</td><td>2hr → 5min</td></tr>
+      <tr><td>EC 變更通知</td><td>人工逐一通知 4 部門</td><td>Agent 自動通知 + 影響評估 + 追蹤</td><td>零遺漏</td></tr>
+      <tr><td>品質異常處理</td><td>填表→簽核→指派 1天</td><td>AI RCA → 自動指派 → 追蹤結案</td><td>1天 → 1hr</td></tr>
+      <tr><td>月結報表</td><td>人工彙整 3 天</td><td>Agent 自動抓數、生成、發送</td><td>3天 → 30min</td></tr>
+    </table>
+    <div class="hl ai" style="margin-top:6px"><strong><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg> 關鍵差異：</strong>傳統 BPR 畫完流程圖就結束了。KPMG 的做法是：<strong>畫完流程圖 → 用 AI Agent 鎖住它</strong>。人會忘記 SOP，AI 不會。</div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+</div>
+
+</body>
+</html>

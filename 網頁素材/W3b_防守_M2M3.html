@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>KPMG | 防守端 M2-M3</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* KPMG Icon System */
+.ki{display:inline-block;vertical-align:middle;width:1em;height:1em;flex-shrink:0}
+.icon .ki{width:28px;height:28px}
+.ic .ki{width:24px;height:24px}
+.stair-step .ki{width:24px;height:24px}
+.flow-step .ki{width:1em;height:1em}
+.kn{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--blue,#00338D);color:#fff;font-size:0.75em;font-weight:700;line-height:1}
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#00338D;--light:#005EB8;--cyan:#009FDA;--dark:#1B1F3B;--gray:#58595B;--gold:#C4922A;--purple:#764ba2;--bg:#f4f6f9;--white:#fff;--green:#27ae60;--red:#e74c3c}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:#333;line-height:1.7}
+.slide{width:1200px;height:675px;margin:40px auto;background:var(--white);border-radius:4px;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden;position:relative;page-break-after:always}
+.slide-hd{background:var(--blue);color:#fff;padding:22px 56px 18px;display:flex;justify-content:space-between;align-items:center}
+.slide-hd h2{font-size:19px;font-weight:500;letter-spacing:1px}
+.slide-hd .logo{font-size:26px;font-weight:700;letter-spacing:4px}
+.slide-bd{padding:20px 56px 14px}
+.sn{position:absolute;bottom:14px;right:36px;color:#bbb;font-size:12px}
+.slide-footer{position:absolute;bottom:6px;left:56px;right:100px;font-size:7px;color:#999;line-height:1.4}
+.slide-footer .doc-class{color:var(--blue);font-weight:500}
+h3{font-size:22px;color:var(--blue);margin-bottom:12px;padding-bottom:6px;border-bottom:3px solid var(--cyan)}
+h4{font-size:15px;color:var(--light);margin:10px 0 6px}
+.hl{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);border-left:4px solid var(--cyan);padding:12px 18px;border-radius:0 8px 8px 0;margin:10px 0;font-size:12.5px}
+.hl.ai{background:linear-gradient(135deg,#f8f0ff,#f0e8ff);border-left-color:var(--purple)}
+.hl.gold{background:linear-gradient(135deg,#fef9f0,#fdf3e0);border-left-color:var(--gold)}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;transition:all .3s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.card h5{font-size:13px;color:var(--blue);margin-bottom:4px}
+.card p{font-size:12px;color:#666;line-height:1.5}
+.card .data{font-size:11px;color:var(--purple);margin-top:4px;font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px;border-radius:6px;overflow:hidden}
+th{background:var(--blue);color:#fff;padding:7px 10px;text-align:left;font-weight:500}
+td{padding:7px 10px;border-bottom:1px solid #e8e8e8}
+tr:nth-child(even) td{background:#f8fafc}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0}
+.flow-box{background:#f0f7ff;border:1px solid var(--cyan);border-radius:6px;padding:8px 10px;font-size:11px;color:var(--blue);text-align:center;flex:1;font-weight:500}
+.flow-box.ai{background:#f8f0ff;border-color:var(--purple);color:var(--purple)}
+.flow-arr{color:var(--cyan);font-size:16px;font-weight:700}
+.flow-down{text-align:center;color:var(--cyan);font-size:22px;margin:4px 0;width:100%;display:block;font-weight:700}
+.pain{background:linear-gradient(90deg,var(--dark),var(--blue));color:#fff;padding:12px 18px;border-radius:8px;font-size:13px;font-style:italic;margin:8px 0;line-height:1.5}
+.ba-table td:nth-child(2){color:var(--red);font-size:12px}
+.ba-table td:nth-child(3){color:var(--green);font-weight:600;font-size:12px}
+.sm{font-size:11px;color:#888}
+.tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:9px;font-weight:600;margin:2px}
+.tag.cyan{background:#e0f5fb;color:#007aab}.tag.blue{background:#e6effa;color:var(--blue)}
+@media print{.slide{box-shadow:none;margin:0}}
+</style>
+</head>
+<body>
+
+<!-- M2：供應鏈防線 Supply Chain Shield -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M2：供應鏈防線 Supply Chain Shield</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>從「缺料停線 vs 庫存積壓」到「精準供應」</h3>
+    <div class="pain">「缺料停線是日常，倉庫裡又堆了一堆用不到的料。排程表早上排好，下午改三次。」</div>
+    <div class="grid2">
+      <div>
+        <h4>SCM 子模組</h4>
+        <table>
+          <tr><th>模組</th><th>功能</th></tr>
+          <tr><td>MRP 物料規劃</td><td>需求計算 · 安全庫存 ·「大水庫」模式</td></tr>
+          <tr><td style="color:var(--purple);font-weight:600"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> 物料預警</td><td>BOM + Lead Time → 提前 14-30 天發出警報</td></tr>
+          <tr><td style="color:var(--purple);font-weight:600"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> 動態庫存</td><td>演算法自動推薦最佳水位，取代固定值</td></tr>
+          <tr><td style="color:var(--purple);font-weight:600"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> 庫存健康度</td><td>耗用率異常偵測 · 幽靈庫存 · 呆滯料</td></tr>
+          <tr><td style="color:var(--red);font-weight:600"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> EC/改單攔截</td><td>5 分鐘完成影響半徑分析 · BOM 連鎖衝擊 · 呆滯預防</td></tr>
+          <tr><td>MPS 主排程</td><td>凍結/變動管控 · 版次管理 · 產能模擬</td></tr>
+          <tr><td>成本歸屬</td><td>製費分攤 · 報價→利潤→損益追蹤</td></tr>
+        </table>
+      </div>
+      <div>
+        <h4>物料預警系統架構</h4>
+        <div class="flow">
+          <div class="flow-box">BOM 展開</div>
+          <div class="flow-arr">+</div>
+          <div class="flow-box">需求預測</div>
+          <div class="flow-arr">+</div>
+          <div class="flow-box">Lead Time</div>
+        </div>
+        <div class="flow-down">↓</div>
+        <div class="flow">
+          <div class="flow-box ai" style="flex:1">需求量 vs (現有庫存 + 在途物料) → 缺料風險</div>
+        </div>
+        <div class="flow-down">↓</div>
+        <div class="flow">
+          <div class="flow-box" style="flex:1;border-color:var(--red);color:var(--red)"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Line/Teams 推播「A 物料 7 天後不足，建議立即採購 500 件」</div>
+        </div>
+        <div class="hl" style="margin-top:8px"><strong><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> 某貿易製造集團（Client C）實績：</strong>物料預警+動態庫存+庫存健康度全上線 · 消滅非預期缺料停線 · 大水庫模式：64% 低單價統一管控</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+</div>
+
+<!-- M3：品質預警 Quality Sentinel -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M3：品質預警 Quality Sentinel</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>從「事後救火」到「事前預防」</h3>
+    <div class="pain">「品質異常發生後才知道，查原因要花 2-3 天。」</div>
+    <div class="grid2">
+      <div>
+        <h4>Before → After</h4>
+        <table class="ba-table">
+          <tr><th>面向</th><th>Before</th><th>After</th></tr>
+          <tr><td>異常發現</td><td>事後（投訴/品檢）</td><td>即時 AI 偵測</td></tr>
+          <tr><td>根因分析</td><td>人工 2-3 天</td><td>AI 自動 < 30 分鐘</td></tr>
+          <tr><td>預防能力</td><td>無（被動處理）</td><td>趨勢預測，提前預警</td></tr>
+        </table>
+      </div>
+      <div>
+        <h4>核心功能</h4>
+        <div class="card" style="margin-bottom:6px;border-left:4px solid var(--red)"><h5><svg class="ki" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> 紅燈即時警報</h5><p>連續品質不良 → Line/Teams 即時推播</p></div>
+        <div class="card" style="margin-bottom:6px;border-left:4px solid var(--gold)"><h5><svg class="ki" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> 黃燈趨勢預警</h5><p>製程參數偏移 → 提前預告</p></div>
+        <div class="card" style="border-left:4px solid var(--purple)"><h5><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A6.5 6.5 0 0 0 4 11c0 1.5.5 2.9 1.4 4L12 22l6.6-7c.9-1.1 1.4-2.5 1.4-4A6.5 6.5 0 0 0 14.5 2c-1.6 0-3 .7-4 1.8a5.4 5.4 0 0 0-1 .2"/><path d="M12 6v4"/><path d="M8 10h8"/></svg> AI RCA 根因分析</h5><p>LLM 分析多因子關聯，自動產出可能根因</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+</div>
+
+<!-- M3：品質預警 — 推播流程 -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M3：品質預警 — 推播流程</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>AI 預警推播 — 從偵測到結案的閉環管理</h3>
+    <div class="flow">
+      <div class="flow-box">數據源<br><span class="sm">IoT/MES/ERP</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box ai">AI 異常偵測<br><span class="sm">即時分析</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box ai">AI RCA<br><span class="sm">根因推理</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box">推播<br><span class="sm">Line/Teams</span></div>
+    </div>
+    <div class="flow" style="margin-top:8px">
+      <div class="flow-box">指派處理<br><span class="sm">Action Item</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box">追蹤結案<br><span class="sm">閉環管理</span></div>
+    </div>
+    <div class="hl ai" style="margin-top:16px"><strong><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> 某建材大廠（Client A）：</strong>研磨痕/紋路不均 AI 自動診斷</div>
+    <h4 style="margin-top:14px">導入前後 KPI 對比</h4>
+    <div style="display:flex;gap:12px">
+      <div style="flex:1;text-align:center;padding:12px;background:#fef2f2;border-radius:8px;border-top:3px solid var(--red)"><div style="font-size:18px;font-weight:700;color:var(--red)">4+ 小時</div><div style="font-size:11px;color:#888">異常反應時間（Before）</div></div>
+      <div style="flex:1;text-align:center;padding:12px;background:#f0fff4;border-radius:8px;border-top:3px solid var(--green)"><div style="font-size:18px;font-weight:700;color:var(--green)">< 5 分鐘</div><div style="font-size:11px;color:#888">異常反應時間（After）</div></div>
+      <div style="flex:1;text-align:center;padding:12px;background:#f0f7ff;border-radius:8px;border-top:3px solid var(--blue)"><div style="font-size:18px;font-weight:700;color:var(--blue)">< 30 分</div><div style="font-size:11px;color:#888">AI RCA 根因分析</div></div>
+      <div style="flex:1;text-align:center;padding:12px;background:#f8f0ff;border-radius:8px;border-top:3px solid var(--purple)"><div style="font-size:18px;font-weight:700;color:var(--purple)">24/7</div><div style="font-size:11px;color:#888">即時監控不斷線</div></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>KPMG | AI 賦能業務行銷與通路管理</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#00338D;--light:#005EB8;--cyan:#009FDA;--dark:#1B1F3B;--gray:#58595B;--gold:#C4922A;--purple:#764ba2;--bg:#f4f6f9;--white:#fff;--green:#27ae60;--red:#e74c3c;--orange:#f39c12}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:#333;line-height:1.7}
+.slide{width:1200px;height:675px;margin:40px auto;background:var(--white);border-radius:4px;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden;position:relative;page-break-after:always}
+.slide-hd{background:linear-gradient(90deg,var(--blue),#004b9e);color:#fff;padding:22px 56px 18px;display:flex;justify-content:space-between;align-items:center}
+.slide-hd h2{font-size:20px;font-weight:500;letter-spacing:1px}
+.slide-hd .logo{font-size:26px;font-weight:700;letter-spacing:4px}
+.slide-bd{padding:36px 56px}
+.sn{position:absolute;bottom:14px;right:36px;color:#bbb;font-size:12px}
+.slide-footer{position:absolute;bottom:6px;left:56px;right:100px;font-size:8px;color:#999;line-height:1.4}
+.slide-footer .doc-class{color:#00338D;font-weight:500;margin-bottom:2px}
+h3{font-size:22px;color:var(--blue);margin-bottom:14px;padding-bottom:8px;border-bottom:3px solid var(--cyan)}
+h4{font-size:15px;color:var(--light);margin:12px 0 6px}
+.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px;transition:transform .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.card .icon{font-size:24px;margin-bottom:4px}
+.card h5{color:var(--blue);font-size:13px;margin-bottom:3px}
+.card p{font-size:11.5px;color:#666;line-height:1.5}
+.card.ai{border-left:4px solid var(--purple)}
+.card.ai h5{color:var(--purple)}
+.hl{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);border-left:4px solid var(--cyan);padding:14px 18px;border-radius:0 8px 8px 0;margin:12px 0;font-size:12.5px}
+.hl.ai{background:linear-gradient(135deg,#f8f0ff,#f0e8ff);border-left-color:var(--purple)}
+.hl.gold{background:linear-gradient(135deg,#fef9f0,#fdf3e0);border-left-color:var(--gold)}
+.tag{display:inline-block;padding:3px 10px;border-radius:14px;font-size:10px;font-weight:600;margin:2px}
+.tag.cyan{background:#e0f5fb;color:#007aab;border:1px solid rgba(0,159,218,.2)}
+.tag.purple{background:#f4ebff;color:var(--purple);border:1px solid rgba(118,75,162,.2)}
+.tag.blue{background:#e6effa;color:var(--blue);border:1px solid rgba(0,51,141,.2)}
+.tag.gold{background:#fdf5e6;color:#a3761e;border:1px solid rgba(196,146,42,.2)}
+.tag.green{background:#e8f7ee;color:var(--green);border:1px solid rgba(39,174,96,.2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:10px 0}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px;border-radius:8px;overflow:hidden}
+th{background:var(--blue);color:#fff;padding:7px 10px;text-align:left;font-weight:500}
+td{padding:7px 10px;border-bottom:1px solid #e8e8e8}
+tr:nth-child(even){background:#f8fafc}
+tr:hover td{background:#f0f7ff}
+.cover{background:linear-gradient(135deg,var(--blue) 0%,var(--dark) 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:70px 60px;height:675px}
+.cover h1{font-size:38px;font-weight:900;margin-bottom:10px;letter-spacing:2px}
+.cover .sub{font-size:18px;font-weight:300;margin-bottom:30px;opacity:.9}
+.cover .divider{width:80px;height:3px;background:var(--gold);margin:0 auto 20px}
+.cover .meta{font-size:13px;opacity:.7;line-height:2}
+.cover .logo-big{font-size:34px;font-weight:700;letter-spacing:6px;margin-bottom:36px}
+.pyramid{display:flex;flex-direction:column;align-items:center;gap:0;margin:10px 0}
+.pyr-layer{text-align:center;padding:12px 20px;color:#fff;font-size:12px;border-radius:6px;position:relative}
+.pyr-layer h5{font-size:14px;margin-bottom:3px}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0;flex-wrap:nowrap}
+.flow-box{background:#f0f7ff;border:1px solid var(--cyan);border-radius:8px;padding:8px 14px;font-size:11px;color:var(--blue);text-align:center;flex:1;font-weight:500}
+.flow-arr{color:var(--cyan);font-size:18px;font-weight:700}
+.cmp .h-kpmg{background:var(--blue);color:#fff;text-align:center}
+.cmp .h-si{background:#666;color:#fff;text-align:center}
+.cmp .h-self{background:#aaa;color:#fff;text-align:center}
+.cmp .win{color:var(--blue);font-weight:500}
+.cmp .ok{color:#888}
+ul{padding-left:16px;margin:3px 0}
+li{margin:2px 0;font-size:12px}
+.sm{font-size:11px;color:#888}
+.conf{position:absolute;top:18px;right:56px;font-size:10px;opacity:.5;letter-spacing:1px}
+@media print{.slide{box-shadow:none;margin:0}}
+</style>
+</head>
+<body>
+
+<!-- S0: Cover -->
+<div class="slide cover">
+  <div class="conf">CONFIDENTIAL</div>
+  <div class="logo-big">K P M G</div>
+  <h1>AI 賦能業務行銷與通路管理</h1>
+  <div class="sub">智慧營運轉型服務建議書</div>
+  <div class="divider"></div>
+  <p class="sub" style="font-size:15px;margin-bottom:24px;opacity:.85">「從通路黑箱到透明治理，從經驗報價到智慧定價」<br>— 讓每一筆報價有依據，每一個經銷商有畫像</p>
+  <div class="meta">
+    KPMG 安侯建業聯合會計師事務所<br>
+    顧問服務部門 ｜ 業務營運轉型團隊<br>
+    [客戶公司名稱]<br>
+    2026 年 05 月 ｜ V1.0
+  </div>
+  <div class="sn" style="color:rgba(255,255,255,.3)">1</div>
+</div>
+
+<!-- S1: TOC -->
+<div class="slide">
+  <div class="slide-hd"><h2>目次 Contents</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>服務建議書架構</h3>
+    <table>
+      <tr><th style="width:8%">章節</th><th style="width:32%">標題</th><th>副標題</th></tr>
+      <tr><td><strong>01</strong></td><td>業務通路的真正痛點</td><td>不是缺經銷商，是缺管理 — 五大通路困境</td></tr>
+      <tr><td><strong>02</strong></td><td>KPMG 方法論</td><td>「先盤點、再治理、後智慧」— 通路管理三層架構</td></tr>
+      <tr><td><strong>03</strong></td><td>服務方案與 AI 應用場景</td><td>六大模組 — 從定價到績效的端到端方案</td></tr>
+      <tr><td><strong>04</strong></td><td>KPMG 的差異化價值</td><td>跨品牌通路實戰經驗</td></tr>
+      <tr><td><strong>05</strong></td><td>實證案例</td><td>跨產業多客戶通路實戰經驗</td></tr>
+      <tr><td><strong>06</strong></td><td>敏捷執行路徑</td><td>Discovery Sprint → 每 2 週交付可見成果</td></tr>
+      <tr><td><strong>07</strong></td><td>團隊、時程與費用</td><td>投入配置 × 里程碑 × ROI 預估</td></tr>
+    </table>
+    <div style="margin-top:18px">
+      <div class="flow">
+        <div class="flow-box">痛點理解<br><span class="sm">WHY</span></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">差異價值<br><span class="sm">WHY US</span></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">解決方案<br><span class="sm">WHAT</span></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">執行路徑<br><span class="sm">HOW</span></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">案例驗證<br><span class="sm">PROOF</span></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">商務條件<br><span class="sm">DEAL</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization of independent member firms affiliated with KPMG International Limited.</div>
+  <div class="sn">2</div>
+</div>
+
+<!-- S2: Pain Points -->
+<div class="slide">
+  <div class="slide-hd"><h2>01 業務通路的真正痛點</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>五大通路困境 — 不是缺經銷商，是缺管理</h3>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon">🔍</div>
+        <h5>通路在黑箱</h5>
+        <p>經銷商數量多但管理粗放，不知誰賺錢誰虧錢。<br><strong style="color:var(--purple);font-size:10px">[Example] 某代理商 103 家一般經銷佔 54% 家數，僅貢獻 18% 營收</strong></p>
+      </div>
+      <div class="card">
+        <div class="icon">💰</div>
+        <h5>報價在漂流</h5>
+        <p>Discount 憑感覺、Rebate 事後才算、專案報價無標準。<br><strong style="color:var(--purple);font-size:10px">[Example] 不同通路路徑終端價差可達 2 倍（$90 vs $210）</strong></p>
+      </div>
+      <div class="card">
+        <div class="icon">📊</div>
+        <h5>Pipeline 在沉睡</h5>
+        <p>商機靠口頭回報，追蹤靠 Excel，預測準確度低。<br><strong style="color:var(--purple);font-size:10px">[Example] B2B Pipeline 預測誤差平均 30-50%</strong></p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="card">
+        <div class="icon">👥</div>
+        <h5>經銷商在流失</h5>
+        <p>突然跳槽或倒閉才知道，無預警機制。重建成本 = 年營收 2-3 倍。<br><strong style="color:var(--purple);font-size:10px">[Example] 某代理商 33 家頭部經銷商有流失風險</strong></p>
+      </div>
+      <div class="card">
+        <div class="icon">🔄</div>
+        <h5>績效在空轉</h5>
+        <p>KPI 年底才看、經銷商等級萬年不變，績優無獎勵、績差無壓力。<br><strong style="color:var(--purple);font-size:10px">[Example] 某工業品牌通路 GP 從 3% 到 59% 差距懸殊</strong></p>
+      </div>
+    </div>
+    <div class="hl" style="margin-top:10px;font-size:12px">
+      💡 <strong>關鍵洞察：</strong>通路看不清 → 報價沒依據 → Pipeline 追不上 → 經銷商留不住 → 績效轉不動。必須從「通路可視化 + 定價標準化」兩個根基同時下手。
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">3</div>
+</div>
+
+<!-- S3: Methodology -->
+<div class="slide">
+  <div class="slide-hd"><h2>02 KPMG 方法論</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「先盤點、再治理、後智慧」— 通路管理三層架構</h3>
+    <div class="grid3">
+      <div class="card" style="border-top:4px solid var(--cyan);background:#f0f7ff">
+        <h5 style="font-size:15px">Layer 1 — 盤點 Visibility</h5>
+        <p style="font-size:10px;color:var(--blue);font-weight:600;margin-bottom:4px">🏗️ 地基</p>
+        <ul>
+          <li>經銷商分級（ABC × 營收 × 毛利）</li>
+          <li>通路架構梳理（4 類通路角色定義）</li>
+          <li>Discount / Rebate 機制盤點</li>
+          <li>Pipeline / Leads 流程診斷</li>
+          <li>競品通路情報蒐集</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--light);background:#f0f4ff">
+        <h5 style="font-size:15px">Layer 2 — 治理 Governance</h5>
+        <p style="font-size:10px;color:var(--light);font-weight:600;margin-bottom:4px">🏛️ 骨架</p>
+        <ul>
+          <li>統一定價政策（Price List + 折扣層級）</li>
+          <li>經銷商合約標準化</li>
+          <li>Pipeline 管理機制建立</li>
+          <li>績效 KPI 體系設計</li>
+          <li>報價審批 SOP（一般/專案/KA）</li>
+        </ul>
+      </div>
+      <div class="card ai" style="border-top:4px solid var(--purple);background:#f8f0ff">
+        <h5 style="font-size:15px;color:var(--purple)">Layer 3 — 智慧 AI</h5>
+        <p style="font-size:10px;color:var(--purple);font-weight:600;margin-bottom:4px">🧠 大腦</p>
+        <ul>
+          <li>AI 動態定價引擎</li>
+          <li>AI Pipeline Scoring（成交機率預測）</li>
+          <li>AI 經銷商 360° 畫像 + 流失預警</li>
+          <li>AI 折扣異常偵測</li>
+          <li>OpsBot 通路助理（Line/Teams）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hl gold" style="margin-top:12px;font-size:12px">
+      📌 <strong>KPMG 堅持：</strong>跳過 L1-L2 直接做 AI 通路管理 = 空中樓閣。我們先做「經銷商盤點 + 定價機制」的苦工，再讓 AI 發揮效力。<br>
+      <span class="sm">❌ 典型失敗：花 NT$300 萬導入 CRM，但經銷商分級沒做、定價邏輯沒建、Pipeline 流程沒定 → 系統變成高級通訊錄。</span>
+    </div>
+    <div class="hl ai" style="font-size:12px">
+      🤖 <strong>AI 不是自建模型 — 是調用 LLM 的專家。</strong>善用 GPT/Claude/Gemini，結合通路 Know-How，設計 Prompt + RAG + Agent Workflow，打造「懂你通路的 AI 助理」。
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">4</div>
+</div>
+
+<!-- S4: Differentiation -->
+<div class="slide">
+  <div class="slide-hd"><h2>04 KPMG 的差異化價值</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「為什麼選擇 KPMG？」— 通路管理的三種選擇</h3>
+    <table class="cmp">
+      <tr><th style="width:14%">維度</th><th class="h-kpmg" style="width:34%">KPMG 顧問</th><th class="h-si" style="width:26%">純技術 / CRM 廠商</th><th class="h-self" style="width:26%">客戶自建</th></tr>
+      <tr><td>切入角度</td><td class="win">從「通路策略」出發，定價 + 管理 + 系統三位一體</td><td class="ok">從「系統功能」出發</td><td class="ok">從「現有資源」出發</td></tr>
+      <tr><td>定價策略</td><td class="win">✅ 全球定價方法論（Client B 實績）</td><td>❌ 不碰定價邏輯</td><td>⚠️ 缺外部視角</td></tr>
+      <tr><td>經銷商治理</td><td class="win">✅ 分級 + 合約 + KPI + Rebate 全套</td><td>⚠️ 只做 CRM 系統</td><td>⚠️ 推不動</td></tr>
+      <tr><td>AI 能力</td><td class="win">✅ LLM 動態定價 + 預警 + OpsBot</td><td>✅ 技術強但缺商業邏輯</td><td>⚠️ 人才不足</td></tr>
+      <tr><td>通路經驗</td><td class="win">✅ 5+ 通路管理專案（跨消費/工業/汽車/醫療）</td><td>⚠️ 缺通路 Know-How</td><td>⚠️ 只了解自己</td></tr>
+      <tr><td>長期陪伴</td><td class="win">✅ Client C 7 年+、Client A 多品牌、Client F 4 年</td><td>⚠️ 做完就走</td><td>✅ 自有但成長慢</td></tr>
+    </table>
+    <div class="grid2" style="margin-top:12px">
+      <div class="hl" style="font-size:12px">
+        <strong>Q：顧問費比 CRM 廠商高？</strong><br>
+        CRM 廠商交付「系統功能」，KPMG 交付「通路治理成果」。Client B 案：不只建報價系統，還設計全球通路層級定價策略（4 類通路 × GP 標準 × 審批流程）。系統是工具，管理機制才是價值。
+      </div>
+      <div class="hl ai" style="font-size:12px">
+        <strong>Q：你們的 AI 跟 CRM 的 AI 差在哪？</strong><br>
+        CRM 的 AI = 內建統計模型，只看系統內數據。KPMG 的 AI = 調用 GPT/Claude + RAG 架構，可以讀懂合約、分析市場報告、結合產業知識做預測，而且整合到 Line/Teams 讓業務直接用。
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">5</div>
+</div>
+
+
+<!-- S5: M-CH1 通路診斷與經銷商分級 -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M-CH1：通路診斷與經銷商分級</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「200 家經銷商，哪些該重點投資、哪些該汰換？」</h3>
+    <h4>Before → After</h4>
+    <table>
+      <tr><th style="width:22%">面向</th><th style="width:39%">Before</th><th style="width:39%">After</th></tr>
+      <tr><td>經銷商管理</td><td>一視同仁、資源平均灑</td><td class="win">ABC 分級 × 差異化服務策略</td></tr>
+      <tr><td>通路可視化</td><td>Excel 名單、口頭回報</td><td class="win">通路拓撲圖 + BI 即時儀表板</td></tr>
+      <tr><td>決策依據</td><td>業務主管直覺</td><td class="win">數據驅動（營收 × GM% × 成長率 × 帳齡）</td></tr>
+    </table>
+    <h4>經銷商四象限分級矩陣</h4>
+    <div class="grid2">
+      <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;font-size:11px;text-align:center">
+        <div style="background:#e8f7ee;padding:10px;border-radius:6px;border:2px solid var(--green)"><strong style="color:var(--green)">⭐ 策略夥伴</strong><br>高營收 × 高毛利<br>→ 重點培育、年度合約</div>
+        <div style="background:#f0f7ff;padding:10px;border-radius:6px;border:2px solid var(--cyan)"><strong style="color:var(--cyan)">📈 成長型</strong><br>低營收 × 高毛利<br>→ 投資拓展、提供支援</div>
+        <div style="background:#fdf5e6;padding:10px;border-radius:6px;border:2px solid var(--gold)"><strong style="color:var(--gold)">⚙️ 效率型</strong><br>高營收 × 低毛利<br>→ 優化條件、提升利潤</div>
+        <div style="background:#fef0f0;padding:10px;border-radius:6px;border:2px solid var(--red)"><strong style="color:var(--red)">⚠️ 觀察型</strong><br>低營收 × 低毛利<br>→ 限期改善或汰換</div>
+      </div>
+      <div>
+        <div class="card ai" style="margin-bottom:8px">
+          <h5>🤖 AI 經銷商 360° 畫像</h5>
+          <p>整合交易、回款、退貨、市場覆蓋率，LLM 自動生成每季評鑑報告</p>
+        </div>
+        <div class="card ai">
+          <h5>🤖 AI 流失預警模型</h5>
+          <p>基於進貨頻率 / 金額趨勢 / 溝通頻率變化，<strong>提前 3 個月</strong>預測流失風險，推播至主管 Line</p>
+        </div>
+      </div>
+    </div>
+    <div class="hl" style="font-size:11px;margin-top:8px">
+      📊 <strong>實績：</strong>Client A — Brand X(189家) / Brand Y(222家) / Brand Z(151家) 三品牌完成 ABC 分級 ｜ Client C — 經銷商平台開發 ｜ Client D — 經銷商績效管理體系
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">6</div>
+</div>
+
+<!-- S6: M-CH2 定價架構 -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M-CH2：智慧定價與報價管理</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「同產品不同業務報價差 30%，Rebate 年底才知虧了」</h3>
+    <h4>定價層級架構</h4>
+    <div class="flow" style="margin-bottom:10px">
+      <div class="flow-box" style="background:var(--blue);color:#fff;border-color:var(--blue)">Price List<br><span style="font-size:9px;opacity:.8">PM 建立</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box">標準折扣<br><span style="font-size:9px">依通路角色帶入</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box">報價審批<br><span style="font-size:9px">一般/專案/KA 三軌</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box" style="background:var(--green);color:#fff;border-color:var(--green)">系統登錄<br><span style="font-size:9px;opacity:.8">ERP 報價模組</span></div>
+    </div>
+    <h4>Discount / Rebate 機制設計</h4>
+    <table>
+      <tr><th>機制</th><th>類型</th><th>適用情境</th><th>核算方式</th></tr>
+      <tr><td rowspan="3"><strong>前端 Discount</strong></td><td>標準折扣</td><td>依通路等級 × 產品線</td><td>系統自動帶入</td></tr>
+      <tr><td>專案折扣</td><td>大型標案報價</td><td>Case by case + 附競品分析</td></tr>
+      <tr><td>新客折扣</td><td>拓展新通路</td><td>期間限定、審批控管</td></tr>
+      <tr><td rowspan="2"><strong>後端 Rebate</strong></td><td>年度返利</td><td>達成年度採購目標</td><td>依 FCST 達成率階梯計算</td></tr>
+      <tr><td>季度激勵</td><td>季度銷售衝刺</td><td>階梯式返利比率</td></tr>
+    </table>
+    <h4>通路角色折扣基準（Client B 實績）</h4>
+    <div class="grid5" style="text-align:center;font-size:11px">
+      <div class="card" style="padding:10px"><h5>Master Dist.</h5><p>GP 3-12%<br>折扣 6%</p></div>
+      <div class="card" style="padding:10px"><h5>Specialty Dist.</h5><p>GP 18-27%<br>折扣 23%</p></div>
+      <div class="card" style="padding:10px"><h5>Reseller</h5><p>GP 20-40%<br>折扣 20%</p></div>
+      <div class="card" style="padding:10px"><h5>VAR / SI</h5><p>GP 20-59%<br>折扣 30%</p></div>
+      <div class="card" style="padding:10px"><h5>Direct Reseller</h5><p>GP 21-40%<br>折扣 30-40%</p></div>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">7</div>
+</div>
+
+<!-- S7: M-CH2b AI 智慧定價引擎 -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M-CH2：AI 智慧定價引擎（續）</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>🤖 AI 動態定價 + 折扣異常偵測</h3>
+    <div class="grid2">
+      <div>
+        <h4>AI 動態定價模型</h4>
+        <div class="card ai" style="margin-bottom:10px">
+          <h5>輸入因子</h5>
+          <p>市場需求指數 · 競品公開售價 · 庫存水位 · 季節因子 · 客戶歷史交易 · 通路等級</p>
+        </div>
+        <div class="card ai" style="margin-bottom:10px;border-left-color:var(--purple);background:#f8f0ff">
+          <h5 style="color:var(--purple)">🧠 AI 引擎（LLM + ML）</h5>
+          <p>→ 最適售價建議（含信賴區間）<br>→ 折扣深度上限建議<br>→ 毛利率影響模擬<br>→ 審批路由自動判定</p>
+        </div>
+        <div class="card ai">
+          <h5>輸出</h5>
+          <p>業務報價輔助建議 + 審批自動路由 + 異常標記 + Line/Teams 通知</p>
+        </div>
+      </div>
+      <div>
+        <h4>AI 折扣異常偵測</h4>
+        <div class="hl ai" style="font-size:12px;margin-bottom:10px">
+          <strong>運作方式：</strong><br>ML 模型學習歷史折扣模式 → 建立每個通路等級 / 產品線的折扣常態分布 → 自動標記超出 2σ 的異常報價
+        </div>
+        <div class="card" style="background:#fff3f0;border-left:4px solid var(--red);margin-bottom:10px">
+          <h5 style="color:var(--red)">🔴 即時推播範例</h5>
+          <p>「⚠ 業務 A 對客戶 X 報價折扣 42%，超出 B 級上限 30%。需主管審核。」</p>
+        </div>
+        <div class="card" style="background:#fef9f0;border-left:4px solid var(--orange)">
+          <h5 style="color:var(--orange)">🟡 趨勢預警範例</h5>
+          <p>「⚠ 北區本月平均折扣深度 28%，較上月 22% 上升 6%，建議檢視。」</p>
+        </div>
+        <div class="hl" style="font-size:11px;margin-top:10px">
+          📊 <strong>實績：</strong>Client B — 全球定價架構設計 ｜ Client A — 三品牌 Discount/Rebate 重建 ｜ Client E — 報價異常偵測分析
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">8</div>
+</div>
+
+
+<!-- S8: M-CH3 Pipeline + AI 銷售預測 -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M-CH3：Pipeline 管理與 AI 銷售預測</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「每次問業務下個月能做多少，答案都是『差不多啦』」</h3>
+    <h4>Pipeline 管理流程</h4>
+    <div class="flow" style="margin-bottom:12px">
+      <div class="flow-box" style="background:var(--blue);color:#fff;border-color:var(--blue)">Leads<br><span style="font-size:9px;opacity:.8">商機發掘</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box">需求確認<br><span style="font-size:9px">規格/競品</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box">Quotation<br><span style="font-size:9px">報價審批</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box">Sales Order<br><span style="font-size:9px">訂單確認</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box" style="background:var(--green);color:#fff;border-color:var(--green)">Review<br><span style="font-size:9px;opacity:.8">月度追蹤</span></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h4>Plan-Do-Control-Action 管理機制</h4>
+        <table>
+          <tr><th>階段</th><th>活動</th><th>負責</th><th>週期</th></tr>
+          <tr><td><strong>Plan</strong></td><td>目標設定（Area×Channel×Customer）</td><td>Sales Head</td><td>年/季</td></tr>
+          <tr><td><strong>Do</strong></td><td>Pipeline 維護、商機推進</td><td>業務</td><td>每日</td></tr>
+          <tr><td><strong>Control</strong></td><td>Pipeline Review、轉換率分析</td><td>Sales Head</td><td>月度</td></tr>
+          <tr><td><strong>Action</strong></td><td>偏差修正、資源調配</td><td>管理層</td><td>即時</td></tr>
+        </table>
+      </div>
+      <div>
+        <h4>🤖 AI 增強模組</h4>
+        <div class="card ai" style="margin-bottom:6px;padding:10px">
+          <h5>AI Pipeline Scoring</h5>
+          <p>ML 對每筆商機自動評分成交機率，業務聚焦度 ↑ 30% [Example]</p>
+        </div>
+        <div class="card ai" style="margin-bottom:6px;padding:10px">
+          <h5>AI 銷售預測</h5>
+          <p>結合歷史+季節+市場指標，月/季預測準確度 ↑ 25% [Example]</p>
+        </div>
+        <div class="card ai" style="margin-bottom:6px;padding:10px">
+          <h5>贏單因子分析</h5>
+          <p>分析成交 vs 失敗案例，找出關鍵成功因子，贏率 ↑ 10-15% [Example]</p>
+        </div>
+        <div class="card ai" style="padding:10px">
+          <h5>異常商機偵測</h5>
+          <p>自動標記停滯 >30 天或金額異常的 Pipeline，減少僵屍商機</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">9</div>
+</div>
+
+<!-- S9: M-CH4 通路戰情室 -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M-CH4：通路戰情室 + Line/Teams 推播</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「業績報表月底才出，出了問題已經來不及」</h3>
+    <div class="grid2">
+      <div>
+        <h4>三層戰情室（通路版）</h4>
+        <div class="card" style="border-top:4px solid var(--gold);margin-bottom:6px;padding:12px">
+          <h5 style="color:var(--gold)">L1 經營層（CEO / VP Sales）</h5>
+          <p>全通路營收 · 品牌營收 · GM% · 達成率<br><span class="sm">更新：週</span></p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--light);margin-bottom:6px;padding:12px">
+          <h5>L2 管理層（區域主管）</h5>
+          <p>經銷商排名 · Pipeline 轉換 · 庫存水位 · 帳齡<br><span class="sm">更新：日</span></p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--cyan);padding:12px">
+          <h5 style="color:var(--cyan)">L3 執行層（業務 / 經銷商）</h5>
+          <p>訂單狀態 · 報價進度 · 即時庫存查詢<br><span class="sm">更新：即時</span></p>
+        </div>
+      </div>
+      <div>
+        <h4>🔔 Line/Teams 主動推播</h4>
+        <div class="card" style="background:#fff3f0;border-left:4px solid var(--red);margin-bottom:6px;padding:10px">
+          <h5 style="color:var(--red)">🔴 異常警報</h5>
+          <p style="font-size:11px">「⚠ 客戶 X 連續 3 月未下單，流失風險高」<br>「⚠ 業務 A 報價折扣 42%，超出上限」</p>
+        </div>
+        <div class="card" style="background:#fef9f0;border-left:4px solid var(--orange);margin-bottom:6px;padding:10px">
+          <h5 style="color:var(--orange)">🟡 趨勢預警</h5>
+          <p style="font-size:11px">「⚠ 北區達成率 62%，落後目標 18%」</p>
+        </div>
+        <div class="card" style="background:#f0f7ff;border-left:4px solid var(--cyan);margin-bottom:6px;padding:10px">
+          <h5 style="color:var(--cyan)">📊 每日戰報</h5>
+          <p style="font-size:11px">「📊 今日接單 NT$2.3M / 本月累計達成 78%」</p>
+        </div>
+        <div class="card" style="background:#f8f0ff;border-left:4px solid var(--purple);padding:10px">
+          <h5 style="color:var(--purple)">📈 週報摘要</h5>
+          <p style="font-size:11px">「📈 本週 Top 5 經銷商 / Pipeline 新增 12 筆 / 預計成交 NT$5M」</p>
+        </div>
+      </div>
+    </div>
+    <div class="hl" style="font-size:11px;margin-top:8px">
+      💡 <strong>KPMG 差異：</strong>傳統做法 = 管理者「去看」看板（被動）→ KPMG 做法 = 系統「來找」管理者（主動推播、即時、不漏接）
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">10</div>
+</div>
+
+<!-- S10: M-CH5 績效與升降級 -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M-CH5：經銷商績效與自動升降級</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「經銷商等級三年沒動過，績優無獎勵、績差無壓力」</h3>
+    <div class="grid2">
+      <div>
+        <h4>KPI 體系設計</h4>
+        <table>
+          <tr><th>KPI</th><th>計算</th><th>頻率</th><th>連結機制</th></tr>
+          <tr><td>營收達成率</td><td>實際/目標</td><td>月</td><td>Rebate 資格</td></tr>
+          <tr><td>毛利率 GM%</td><td>毛利/營收</td><td>月</td><td>分級依據</td></tr>
+          <tr><td>庫存周轉</td><td>平均庫存/日銷</td><td>季</td><td>進貨配額</td></tr>
+          <tr><td>新客開發數</td><td>新增客戶</td><td>季</td><td>激勵獎金</td></tr>
+          <tr><td>YoY 成長率</td><td>同期比</td><td>年</td><td>合約續約</td></tr>
+        </table>
+        <div class="hl" style="font-size:11px;margin-top:8px">
+          📊 <strong>Client B 實績：</strong>建立通路角色績效衡量（營收/利潤/市場/營運四維度），PM + RBU + FIN 三方共管
+        </div>
+      </div>
+      <div>
+        <h4>🤖 AI 自動升降級引擎</h4>
+        <div class="card ai" style="margin-bottom:8px">
+          <h5>自動評鑑報告</h5>
+          <p>每季自動產出經銷商評鑑（LLM 彙整交易數據 + 市場表現 + 回款紀律，生成文字摘要）</p>
+        </div>
+        <div class="card ai" style="margin-bottom:8px">
+          <h5>升降級觸發建議</h5>
+          <p>KPI 達成率連續 2 季 ≥ 120% → 建議升級<br>KPI 達成率連續 2 季 ≤ 70% → 建議降級<br>自動推播主管審核</p>
+        </div>
+        <div class="card" style="background:#fff3f0;border-left:4px solid var(--red)">
+          <h5 style="color:var(--red)">推播範例</h5>
+          <p style="font-size:11px">「⚠ 經銷商 X 連續 2 季營收達成率 58%，建議從 B 級降為 C 級。<a style='color:var(--purple)'>點此查看完整評鑑報告</a>」</p>
+        </div>
+        <div class="hl gold" style="font-size:11px;margin-top:8px">
+          🏆 <strong>Client A 實績：</strong>Brand X / Brand Y / Brand Z 三品牌經銷商完成分級與 KPI 連結，建立 Rebate 資格對應機制
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">11</div>
+</div>
+
+
+<!-- S11: M-CH6 OpsBot 通路助理 -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M-CH6：OpsBot 通路助理</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「經銷商問交期，來回電話 2 小時才有答案」</h3>
+    <div class="hl ai" style="font-size:12px;margin-bottom:12px">
+      🤖 <strong>OpsBot 定位：</strong>整合至 Line / Teams 的 24/7 通路對話助理 — 調用 LLM（GPT/Claude）+ RAG 架構，理解業務術語（折扣/交期/庫存/Pipeline）
+    </div>
+    <h4>核心對話情境</h4>
+    <table>
+      <tr><th style="width:8%">情境</th><th style="width:30%">用戶問</th><th>OpsBot 回覆</th></tr>
+      <tr><td>📦</td><td>「Model X 目前有多少庫存？」</td><td>「現有 500 件，在途 200 件，安全水位 300 件，目前安全。」</td></tr>
+      <tr><td>💰</td><td>「客戶 A 的 B 級折扣是多少？」</td><td>「B 級標準折扣 15%，該客戶歷史平均 18%，上限 20%。需主管核准。」</td></tr>
+      <tr><td>📊</td><td>「北區本月達成率？」</td><td>「78%，較上月 +5%。Top 3：X(95%) · Y(88%) · Z(82%)。」</td></tr>
+      <tr><td>⚠️</td><td><em>系統觸發</em></td><td>「⚠ 經銷商 A 本月進貨量較去年同期 ↓40%，建議關注。」</td></tr>
+    </table>
+    <h4>技術架構</h4>
+    <div class="flow" style="margin-top:8px">
+      <div class="flow-box">業務/經銷商<br><span style="font-size:9px">Line · Teams</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box" style="background:#f8f0ff;border-color:var(--purple);color:var(--purple)">NLU 意圖識別<br><span style="font-size:9px">LLM</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box" style="background:#f8f0ff;border-color:var(--purple);color:var(--purple)">RAG + API<br><span style="font-size:9px">ERP · CRM · 庫存</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box" style="background:#f8f0ff;border-color:var(--purple);color:var(--purple)">回覆生成<br><span style="font-size:9px">LLM</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box" style="background:var(--green);color:#fff;border-color:var(--green)">推播<br><span style="font-size:9px;opacity:.8">Line · Teams</span></div>
+    </div>
+    <div class="hl gold" style="font-size:11px;margin-top:10px">
+      💡 <strong>核心價值：</strong>傳統查詢 = 打電話 → 查系統 → 回覆（2 小時）→ OpsBot = 即時回覆（5 秒）。業務溝通成本降低 30%，經銷商滿意度提升。
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">12</div>
+</div>
+
+<!-- S12: 案例 1 — Client A + Client B -->
+<div class="slide">
+  <div class="slide-hd"><h2>05 實證案例</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>跨產業通路管理實戰</h3>
+    <div class="grid2">
+      <div class="card" style="border-top:4px solid var(--cyan)">
+        <div style="margin-bottom:6px">
+          <span class="tag cyan">代理商</span><span class="tag blue">Brand X</span><span class="tag blue">Brand Y</span><span class="tag blue">Brand Z</span><span class="tag purple">經銷商管理</span>
+        </div>
+        <h5 style="font-size:16px">Client A — Taskforce 通路改善</h5>
+        <table style="font-size:11px;margin-top:8px">
+          <tr><th>面向</th><th>成果</th></tr>
+          <tr><td>經銷商分級</td><td>189+222+151 家完成 ABC 分級</td></tr>
+          <tr><td>Discount/Rebate</td><td>三品牌建立標準機制</td></tr>
+          <tr><td>Pipeline 管理</td><td>Leads→Quotation→Order 全流程</td></tr>
+          <tr><td>行動方案</td><td>TH-001~006 六大行動項</td></tr>
+        </table>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+          <div style="background:#f0f7ff;padding:4px 10px;border-radius:4px;font-size:10px;color:var(--blue);font-weight:700">562 家經銷商</div>
+          <div style="background:#f0f7ff;padding:4px 10px;border-radius:4px;font-size:10px;color:var(--blue);font-weight:700">NT$240M 營收管理</div>
+          <div style="background:#f0f7ff;padding:4px 10px;border-radius:4px;font-size:10px;color:var(--blue);font-weight:700">3 品牌覆蓋</div>
+        </div>
+      </div>
+      <div class="card" style="border-top:4px solid var(--light)">
+        <div style="margin-bottom:6px">
+          <span class="tag cyan">工業通訊</span><span class="tag blue">全球治理</span><span class="tag purple">定價</span><span class="tag gold">通路層級</span>
+        </div>
+        <h5 style="font-size:16px">Client B — 全球定價架構設計</h5>
+        <table style="font-size:11px;margin-top:8px">
+          <tr><th>面向</th><th>成果</th></tr>
+          <tr><td>通路層級</td><td>Master/Specialty/Direct/VAR-SI 四類定義</td></tr>
+          <tr><td>GP 標準</td><td>各層級 GP 基準（6%~40%）</td></tr>
+          <tr><td>報價流程</td><td>一般/專案/CV 三軌審批設計</td></tr>
+          <tr><td>定價政策</td><td>Price List + 折扣 + Rebate 統一</td></tr>
+        </table>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+          <div style="background:#f0f7ff;padding:4px 10px;border-radius:4px;font-size:10px;color:var(--blue);font-weight:700">全球通路</div>
+          <div style="background:#f0f7ff;padding:4px 10px;border-radius:4px;font-size:10px;color:var(--blue);font-weight:700">4 類通路角色</div>
+          <div style="background:#f8f0ff;padding:4px 10px;border-radius:4px;font-size:10px;color:var(--purple);font-weight:700">PM+RBU+FIN 三方治理</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">13</div>
+</div>
+
+<!-- S13: 案例 2 — Client C + D + E + 版圖 -->
+<div class="slide">
+  <div class="slide-hd"><h2>05 實證案例（續）</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>20+ 製造業專案 — 跨產業實戰版圖</h3>
+    <div class="grid3">
+      <div class="card" style="border-top:3px solid var(--gold)">
+        <div><span class="tag gold">7年+</span><span class="tag cyan">護具</span><span class="tag purple">經銷商平台</span></div>
+        <h5 style="font-size:14px;margin-top:6px">Client C</h5>
+        <p style="font-size:11px">工廠改善 → 供應鏈 → BPR → <strong>經銷商平台開發</strong> → PDM 知識整合<br>7 年以上持續深化，服務範圍不斷擴展</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--light)">
+        <div><span class="tag blue">汽車</span><span class="tag cyan">經銷商績效</span></div>
+        <h5 style="font-size:14px;margin-top:6px">Client D（某汽車品牌）</h5>
+        <p style="font-size:11px"><strong>經銷商績效管理體系</strong>建立<br>跨經銷據點 KPI 設計與追蹤機制</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--purple)">
+        <div><span class="tag purple">醫療500強</span><span class="tag cyan">報價分析</span></div>
+        <h5 style="font-size:14px;margin-top:6px">Client E（某醫療 500 強）</h5>
+        <p style="font-size:11px"><strong>報價異常偵測</strong>分析 · PBC 績效<br>跨台灣/香港雙市場 · Power BI</p>
+      </div>
+    </div>
+    <h4>通路管理產業版圖</h4>
+    <div class="flow" style="font-size:10px">
+      <div class="flow-box" style="padding:6px 8px">🎥 消費品牌<br><span class="sm">Client A</span></div>
+      <div class="flow-arr">—</div>
+      <div class="flow-box" style="padding:6px 8px">⚙️ 工業通訊<br><span class="sm">Client B</span></div>
+      <div class="flow-arr">—</div>
+      <div class="flow-box" style="padding:6px 8px">🛡️ 精密製造<br><span class="sm">Client C 7y+</span></div>
+      <div class="flow-arr">—</div>
+      <div class="flow-box" style="padding:6px 8px">🚗 汽車<br><span class="sm">Client D</span></div>
+      <div class="flow-arr">—</div>
+      <div class="flow-box" style="padding:6px 8px">🏥 醫療<br><span class="sm">Client E</span></div>
+      <div class="flow-arr">—</div>
+      <div class="flow-box" style="padding:6px 8px">🏭 貿易製造<br><span class="sm">Client F 4y</span></div>
+    </div>
+    <div class="hl gold" style="font-size:12px;margin-top:10px">
+      ✓ <strong>20+ 製造業專案</strong> ｜ ✓ <strong>跨 10+ 產業</strong> ｜ ✓ <strong>最長合作 7 年+</strong> ｜ ✓ <strong>含全球 500 強客戶</strong> ｜ ✓ <strong>四大品牌信任背書</strong>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">14</div>
+</div>
+
+
+<!-- S14: Sprint 執行路徑 + ROI -->
+<div class="slide">
+  <div class="slide-hd"><h2>06 敏捷執行路徑 + ROI</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>每 2 週交付可見成果 — Sprint 排法建議 <span class="tag purple" style="font-size:9px;vertical-align:middle">以下數字皆為 Example</span></h3>
+    <table style="font-size:11px">
+      <tr><th style="width:12%">Sprint</th><th style="width:25%">聚焦主題</th><th style="width:35%">目標交付物</th><th>涉及模組</th></tr>
+      <tr><td><strong>Discovery</strong></td><td>通路現況盤點</td><td>經銷商名冊 / 通路架構 / 定價現況</td><td>—</td></tr>
+      <tr><td><strong>S1</strong></td><td>經銷商分級</td><td>分級矩陣 + BI 儀表板 MVP</td><td>M-CH1</td></tr>
+      <tr><td><strong>S2</strong></td><td>定價架構</td><td>Price List + 折扣層級 + 審批 SOP</td><td>M-CH2</td></tr>
+      <tr><td><strong>S3</strong></td><td>通路戰情室</td><td>L2 管理層看板 + 每日戰報推播</td><td>M-CH4</td></tr>
+      <tr><td><strong>S4</strong></td><td>Pipeline 管理</td><td>Leads 管理流程 + 轉換率追蹤</td><td>M-CH3</td></tr>
+      <tr><td><strong>S5</strong></td><td>AI 深化</td><td>動態定價 v1 + 折扣異常偵測</td><td>M-CH2 AI</td></tr>
+      <tr><td><strong>S6</strong></td><td>績效體系</td><td>KPI 儀表板 + 自動升降級</td><td>M-CH5</td></tr>
+      <tr><td><strong>S7</strong></td><td>OpsBot</td><td>通路助理 MVP（庫存/報價查詢）</td><td>M-CH6</td></tr>
+      <tr><td><strong>S8</strong></td><td>收斂移轉</td><td>知識轉移 + 維運手冊 + Backlog 2.0</td><td>—</td></tr>
+    </table>
+    <h4>ROI 價值模型</h4>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px;text-align:center">
+      <div style="background:#f0f7ff;padding:10px 4px;border-radius:6px;border-top:3px solid var(--cyan)">
+        <div style="font-size:20px;font-weight:700;color:var(--blue)">↑ 2-5%</div>
+        <div style="font-size:9px;color:#666;margin-top:3px">毛利率提升<br>(折扣管控)<br><span style='color:var(--purple);font-weight:600'>Example</span></div>
+      </div>
+      <div style="background:#f0f7ff;padding:10px 4px;border-radius:6px;border-top:3px solid var(--light)">
+        <div style="font-size:20px;font-weight:700;color:var(--blue)">↑ 25%</div>
+        <div style="font-size:9px;color:#666;margin-top:3px">預測準確度<br>(AI Pipeline)<br><span style='color:var(--purple);font-weight:600'>Example</span></div>
+      </div>
+      <div style="background:#f8f0ff;padding:10px 4px;border-radius:6px;border-top:3px solid var(--purple)">
+        <div style="font-size:20px;font-weight:700;color:var(--purple)">5 秒</div>
+        <div style="font-size:9px;color:#666;margin-top:3px">報價查詢<br>(OpsBot)<br><span style='color:var(--purple);font-weight:600'>Example</span></div>
+      </div>
+      <div style="background:#f0f7ff;padding:10px 4px;border-radius:6px;border-top:3px solid var(--cyan)">
+        <div style="font-size:20px;font-weight:700;color:var(--blue)">3 月</div>
+        <div style="font-size:9px;color:#666;margin-top:3px">流失預警<br>(提前偵測)<br><span style='color:var(--purple);font-weight:600'>Example</span></div>
+      </div>
+      <div style="background:#e8f7ee;padding:10px 4px;border-radius:6px;border-top:3px solid var(--green)">
+        <div style="font-size:20px;font-weight:700;color:var(--green)">↓ 80%</div>
+        <div style="font-size:9px;color:#666;margin-top:3px">報表產出時間<br>(AI 自動)<br><span style='color:var(--purple);font-weight:600'>Example</span></div>
+      </div>
+      <div style="background:#fdf5e6;padding:10px 4px;border-radius:6px;border-top:3px solid var(--gold)">
+        <div style="font-size:20px;font-weight:700;color:#a3761e">6-12 月</div>
+        <div style="font-size:9px;color:#666;margin-top:3px">投資回收期<br>(ROI 200-400%)<br><span style='color:var(--purple);font-weight:600'>Example</span></div>
+      </div>
+    </div>
+    <div class="hl" style="font-size:11px;margin-top:10px">
+      💡 <strong>敏捷精神：</strong>Discovery 後可依實際需求調整 Sprint 數量與內容。客戶始終掌控方向與預算。「先試水溫，再加碼。」<br>⚠️ <strong>以上所有數字皆為示意範例（Example），實際數值由 Discovery Sprint 依客戶現況精算。</strong>
+    </div>
+  </div>
+  <div class="slide-footer"><div class="doc-class">Document Classification: KPMG Confidential</div>© 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">15</div>
+</div>
+
+<!-- S15: Closing -->
+<div class="slide cover" style="background:linear-gradient(135deg,#00338D,#1B1F3B);justify-content:flex-end;padding-bottom:80px">
+  <div class="logo-big" style="margin-bottom:60px">K P M G</div>
+  <p style="font-size:12px;opacity:.6;max-width:800px;text-align:center;line-height:1.8">
+    The information contained herein is of a general nature and is not intended to address the circumstances of any particular individual or entity.
+    Although we endeavor to provide accurate and timely information, there can be no guarantee that such information is accurate as of the date it is received
+    or that it will continue to be accurate in the future. No one should act on such information without appropriate professional advice after a thorough
+    examination of the particular situation.
+  </p>
+  <p style="font-size:11px;opacity:.5;margin-top:20px">
+    本文所提及之一部分或全部服務，依相關獨立性規範，可能無法對KPMG之審計客戶及其關係企業提供服務。
+  </p>
+  <p style="font-size:10px;opacity:.4;margin-top:16px">
+    © 2024 KPMG, a Taiwan partnership and a member firm of the KPMG global organization of independent member firms
+    affiliated with KPMG International Limited, a private English company limited by guarantee.
+  </p>
+  <div class="sn" style="color:rgba(255,255,255,.3)">16</div>
+</div>
+
+</body>
+</html>

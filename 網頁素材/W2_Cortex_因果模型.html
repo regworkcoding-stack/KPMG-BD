@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>KPMG | Cortex — 企業營運大腦 因果模型</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* KPMG Icon System */
+.ki{display:inline-block;vertical-align:middle;width:1em;height:1em;flex-shrink:0}
+.icon .ki{width:28px;height:28px}
+.ic .ki{width:24px;height:24px}
+.stair-step .ki{width:24px;height:24px}
+.flow-step .ki{width:1em;height:1em}
+.kn{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--blue,#00338D);color:#fff;font-size:0.75em;font-weight:700;line-height:1}
+
+:root{--kpmg-blue:#00338D;--kpmg-light:#005EB8;--kpmg-cyan:#009FDA;--kpmg-dark:#1B1F3B;--kpmg-gold:#C4922A;--ai-purple:#764ba2;--green:#27ae60;--red:#e74c3c;--orange:#f39c12}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans TC',sans-serif;background:#f4f6f9;color:#333;line-height:1.6}
+.slide{width:1200px;height:675px;margin:40px auto;background:#fff;border-radius:4px;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden;position:relative;page-break-after:always}
+.slide-hd{background:var(--kpmg-blue);color:#fff;padding:22px 56px 18px;display:flex;justify-content:space-between;align-items:center}
+.slide-hd h2{font-size:19px;font-weight:500;letter-spacing:1px}
+.slide-hd .logo{font-size:26px;font-weight:700;letter-spacing:4px}
+.slide-bd{padding:20px 56px 14px}
+.sn{position:absolute;bottom:14px;right:36px;color:#bbb;font-size:12px}
+.slide-footer{position:absolute;bottom:6px;left:56px;right:100px;font-size:7px;color:#999;line-height:1.4}
+.slide-footer .doc-class{color:var(--kpmg-blue);font-weight:500}
+.sub{font-size:11px;color:#888;margin-bottom:8px}.sub b{color:var(--kpmg-blue)}
+@media print{.slide{box-shadow:none;margin:0}}
+
+/* P3 財務報表 */
+.fs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+.fs-box{border:1px solid #d0d5dd;border-radius:6px;overflow:hidden}
+.fs-title{background:var(--kpmg-blue);color:#fff;padding:7px 14px;font-size:13px;font-weight:700;letter-spacing:1px}
+.fs-title.gold{background:var(--kpmg-gold)}
+.fs-tbl{width:100%;border-collapse:collapse;font-size:11px}
+.fs-tbl td{padding:4px 12px;border-bottom:1px solid #eee;vertical-align:middle}
+.fs-tbl tr:last-child td{border-bottom:none}
+.fs-tbl tr:hover{background:#f8fafc}
+.fs-tbl .acct{color:#333}.fs-tbl .sub-acct{padding-left:28px;color:#666}
+.fs-tbl .total{font-weight:700;color:var(--kpmg-blue);background:#f0f7ff;border-top:2px solid var(--kpmg-cyan)}
+.fs-tbl .total.gold-t{color:var(--kpmg-gold);border-top-color:var(--kpmg-gold)}
+.fs-tbl .impact{text-align:center;width:90px}
+.fs-tbl .tg{display:inline-block;font-size:8px;padding:2px 7px;border-radius:10px;color:#fff;white-space:nowrap}
+.tg-a{background:var(--green)}.tg-d{background:var(--red)}.tg-e{background:var(--ai-purple)}.tg-m{background:var(--orange)}
+.fs-tbl .bar{width:50px;text-align:right}
+.bar-fill{display:inline-block;height:10px;border-radius:2px;vertical-align:middle}
+.bar-hi{background:var(--green);width:42px}.bar-md{background:var(--orange);width:26px}.bar-lo{background:#ccc;width:14px}
+.fs-note{font-size:9px;color:#999;padding:6px 14px;border-top:1px solid #eee;display:flex;justify-content:space-between}
+
+/* 路徑卡 */
+.paths{display:flex;flex-direction:column;gap:14px}
+.pr{display:grid;grid-template-columns:200px 30px 190px 30px 1fr;align-items:stretch}
+.pb{padding:8px 10px;border-radius:5px;font-size:10px;line-height:1.4}
+.pb .pt{font-weight:700;font-size:11px;margin-bottom:2px}
+.pb .pv{color:#777;font-size:9px}
+.pl{background:#e8f5e9;border:1px solid #a5d6a7;border-left:3px solid var(--green)}.pl .pt{color:#2e7d32}
+.pk{background:#e8f4fd;border:1px solid #90caf9;border-left:3px solid var(--kpmg-cyan)}.pk .pt{color:var(--kpmg-blue)}
+.pg{border:1px solid #f0e6c0;border-left:3px solid var(--kpmg-gold)}.pg .pt{color:#8d6e15}
+.pg.rev{background:#f1f8e9}.pg.cost{background:#fff8e1}
+.pa{display:flex;align-items:center;justify-content:center;color:var(--kpmg-gold);font-size:15px;font-weight:700}
+.pn{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.pn .num{width:18px;height:18px;border-radius:50%;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.num.g{background:var(--green)}.num.r{background:var(--red)}.num.p{background:var(--ai-purple)}
+.pn .nm{font-size:11px;font-weight:700;color:var(--kpmg-blue)}
+.lhd{display:grid;grid-template-columns:200px 30px 190px 30px 1fr;margin-bottom:8px}
+.lh{font-size:10px;font-weight:700;text-align:center;padding:6px;border-radius:4px;letter-spacing:1px}
+.lh.ld{background:#c8e6c9;color:#2e7d32}.lh.kp{background:#b3d9f2;color:var(--kpmg-blue)}.lh.lg{background:#f0e6c0;color:#8d6e15}
+.bb{text-align:center;padding:8px;border-radius:6px;border:2px solid;margin-top:10px}
+
+/* P4 營運轉型雷達圖 */
+.lov-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;position:relative}
+.lov-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px 16px;position:relative}
+.lov-box::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:8px 0 0 8px}
+.lov-box.p1::before{background:var(--kpmg-blue)}
+.lov-box.p2::before{background:var(--kpmg-cyan)}
+.lov-box.p3::before{background:var(--ai-purple)}
+.lov-box.p4::before{background:var(--kpmg-gold)}
+.lov-title{font-size:13px;font-weight:700;color:var(--kpmg-blue);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.lov-title .lov-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px}
+.lov-box.p1 .lov-icon{background:var(--kpmg-blue)}
+.lov-box.p2 .lov-icon{background:var(--kpmg-cyan)}
+.lov-box.p3 .lov-icon{background:var(--ai-purple)}
+.lov-box.p4 .lov-icon{background:var(--kpmg-gold)}
+.lov-content{font-size:11px}
+.lov-row{display:flex;margin-bottom:5px;align-items:flex-start}
+.lov-label{width:52px;flex-shrink:0;font-size:9px;font-weight:700;color:#888;padding-top:3px}
+.lov-text{flex:1;background:#fff;padding:6px 10px;border-radius:4px;border:1px solid #e2e8f0;font-size:11px;line-height:1.5}
+.lov-text.ds{border-left:3px solid var(--green);margin-top:2px}
+.lov-core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:105px;height:105px;background:linear-gradient(135deg,var(--kpmg-blue),var(--ai-purple));border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;box-shadow:0 0 0 6px #fff,0 4px 12px rgba(0,0,0,.1);z-index:10}
+.lov-core-title{font-size:15px;font-weight:900;letter-spacing:1px;line-height:1.2}
+.lov-core-sub{font-size:9px;opacity:.8;margin-top:2px;font-weight:300}
+</style>
+</head>
+<body>
+
+<!-- ===== P3：財務報表總覽 ===== -->
+<div class="slide">
+  <div class="slide-hd"><h2>企業財務指標總覽 — KPMG Cortex 影響地圖</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <p class="sub">以<b>財務報表結構</b>標記 KPMG Cortex 可直接改善的科目 — 請對照貴公司最迫切的改善區域</p>
+    <div class="fs-grid">
+
+      <!-- 損益表 -->
+      <div class="fs-box">
+        <div class="fs-title">損益表 Income Statement</div>
+        <table class="fs-tbl">
+          <tr><td class="acct"><b>營業收入 Revenue</b></td><td class="impact"><span class="tg tg-a">↑ 營收驅動</span></td><td class="bar"><span class="bar-fill bar-hi"></span></td></tr>
+          <tr><td class="sub-acct">(-) 銷貨退回 Sales Returns</td><td class="impact"><span class="tg tg-d">↓ 品質攔截</span></td><td class="bar"><span class="bar-fill bar-md"></span></td></tr>
+          <tr><td class="acct"><b>(-) 銷貨成本 COGS</b></td><td class="impact"><span class="tg tg-d">↓ 損失預防</span></td><td class="bar"><span class="bar-fill bar-hi"></span></td></tr>
+          <tr><td class="sub-acct">&nbsp;&nbsp;直接材料</td><td class="impact"><span class="tg tg-d">↓ 呆滯防堵</span></td><td class="bar"><span class="bar-fill bar-hi"></span></td></tr>
+          <tr><td class="sub-acct">&nbsp;&nbsp;直接人工</td><td class="impact"><span class="tg tg-e"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg> 自動化</span></td><td class="bar"><span class="bar-fill bar-md"></span></td></tr>
+          <tr><td class="sub-acct">&nbsp;&nbsp;製造費用 (水電/折舊)</td><td class="impact"><span class="tg tg-d">↓ 良率提升</span></td><td class="bar"><span class="bar-fill bar-md"></span></td></tr>
+          <tr class="total"><td><b>= 毛利 Gross Profit</b></td><td class="impact"><span class="tg tg-a">↑ 綜合提升</span></td><td class="bar"><span class="bar-fill bar-hi"></span></td></tr>
+          <tr><td class="acct"><b>(-) 營業費用 OPEX</b></td><td class="impact"><span class="tg tg-e"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg> 營運提效</span></td><td class="bar"><span class="bar-fill bar-hi"></span></td></tr>
+          <tr><td class="sub-acct">&nbsp;&nbsp;管理/人事/行政</td><td class="impact"><span class="tg tg-e"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg> OCR+AI</span></td><td class="bar"><span class="bar-fill bar-hi"></span></td></tr>
+          <tr><td class="sub-acct">&nbsp;&nbsp;加班費/急件運費</td><td class="impact"><span class="tg tg-d">↓ 決策優化</span></td><td class="bar"><span class="bar-fill bar-md"></span></td></tr>
+          <tr><td class="sub-acct">&nbsp;&nbsp;呆滯料跌價損失</td><td class="impact"><span class="tg tg-d">↓ EC/改單攔截</span></td><td class="bar"><span class="bar-fill bar-md"></span></td></tr>
+          <tr class="total"><td><b>= 營業利益 Operating Income</b></td><td class="impact"><span class="tg tg-a">↑ 全面改善</span></td><td class="bar"><span class="bar-fill bar-hi"></span></td></tr>
+        </table>
+        <div class="fs-note"><span>影響強度：<span class="bar-fill bar-hi" style="width:20px"></span> 高 <span class="bar-fill bar-md" style="width:14px"></span> 中</span><span><span class="tg tg-a">↑ 收益</span> <span class="tg tg-d">↓ 止損</span> <span class="tg tg-e"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg> 提效</span></span></div>
+      </div>
+
+      <!-- 資產負債表 -->
+      <div class="fs-box">
+        <div class="fs-title gold">資產負債表 & 現金流量 Balance Sheet / Cash Flow</div>
+        <table class="fs-tbl">
+          <tr><td class="acct"><b>流動資產</b></td><td class="impact"></td><td class="bar"></td></tr>
+          <tr><td class="sub-acct">存貨 Inventory</td><td class="impact"><span class="tg tg-d">↓ 庫存優化</span></td><td class="bar"><span class="bar-fill bar-hi"></span></td></tr>
+          <tr><td class="sub-acct">應收帳款 AR</td><td class="impact"><span class="tg tg-a">↑ 加速回收</span></td><td class="bar"><span class="bar-fill bar-md"></span></td></tr>
+          <tr><td class="acct"><b>流動負債</b></td><td class="impact"></td><td class="bar"></td></tr>
+          <tr><td class="sub-acct">應付帳款 AP</td><td class="impact"><span class="tg tg-e"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg> 付款優化</span></td><td class="bar"><span class="bar-fill bar-md"></span></td></tr>
+          <tr class="total gold-t"><td><b>營運資金 Working Capital</b></td><td class="impact"><span class="tg tg-d">↓ 資金釋放</span></td><td class="bar"><span class="bar-fill bar-hi"></span></td></tr>
+          <tr><td class="acct" style="padding-top:8px"><b>關鍵比率</b></td><td class="impact"></td><td class="bar"></td></tr>
+          <tr><td class="sub-acct">DIO 存貨週轉天數</td><td class="impact"><span class="tg tg-d">↓ 週轉加速</span></td><td class="bar"><span class="bar-fill bar-hi"></span></td></tr>
+          <tr><td class="sub-acct">DSO 應收帳款天數</td><td class="impact"><span class="tg tg-a">↑ 回款加速</span></td><td class="bar"><span class="bar-fill bar-md"></span></td></tr>
+          <tr><td class="sub-acct">CCC 現金轉化週期</td><td class="impact"><span class="tg tg-e"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg> 現金加速</span></td><td class="bar"><span class="bar-fill bar-hi"></span></td></tr>
+          <tr><td class="sub-acct">ROA 資產報酬率</td><td class="impact"><span class="tg tg-e"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg> 資產效率</span></td><td class="bar"><span class="bar-fill bar-hi"></span></td></tr>
+          <tr><td class="sub-acct">CAPEX ROI</td><td class="impact"><span class="tg tg-d">↓ 投資優化</span></td><td class="bar"><span class="bar-fill bar-md"></span></td></tr>
+          <tr><td class="sub-acct">無形資產 (知識/SOP)</td><td class="impact"><span class="tg tg-e"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg> 知識資產化</span></td><td class="bar"><span class="bar-fill bar-lo"></span></td></tr>
+        </table>
+        <div class="fs-note"><span><span class="tg tg-a">↑ 收益</span> <span class="tg tg-d">↓ 止損</span> <span class="tg tg-e"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg> 提效</span> — AI 可直接改善的科目</span></div>
+      </div>
+
+    </div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">3</div>
+</div>
+
+<!-- ===== P4：財務績效根因 ===== -->
+<div class="slide">
+  <div class="slide-hd"><h2>財務績效的根因 — 營運模型的四個改造支點</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <p class="sub">P3 看到的財務問題是<b>結果</b>，不是原因 — 真正的根因在營運模型的四個斷裂點，KPMG Cortex 逐一修復</p>
+
+    <!-- 三層因果流 -->
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 10px;padding:9px 20px;background:linear-gradient(90deg,#f0f7ff,#f8f0ff,#fff8e1);border-radius:6px;border:1px solid #e2e8f0">
+      <div style="text-align:center;flex:1">
+        <div style="font-size:9px;color:#888;margin-bottom:2px">底層</div>
+        <div style="background:var(--kpmg-blue);color:#fff;padding:5px 10px;border-radius:5px;font-size:11px;font-weight:700">營運模型 Operating Model</div>
+        <div style="font-size:8px;color:#666;margin-top:2px">你怎麼做事？(流程/人/資訊/治理)</div>
+      </div>
+      <div style="font-size:18px;color:var(--kpmg-gold);font-weight:700">→</div>
+      <div style="text-align:center;flex:1">
+        <div style="font-size:9px;color:#888;margin-bottom:2px">中層</div>
+        <div style="background:var(--ai-purple);color:#fff;padding:5px 10px;border-radius:5px;font-size:11px;font-weight:700">業務模型 Business Model</div>
+        <div style="font-size:8px;color:#666;margin-top:2px">你怎麼賺錢？(贏單率/客訴率/缺料天數)</div>
+      </div>
+      <div style="font-size:18px;color:var(--kpmg-gold);font-weight:700">→</div>
+      <div style="text-align:center;flex:1">
+        <div style="font-size:9px;color:#888;margin-bottom:2px">頂層</div>
+        <div style="background:var(--kpmg-gold);color:#fff;padding:5px 10px;border-radius:5px;font-size:11px;font-weight:700">財務模型 Financial Model</div>
+        <div style="font-size:8px;color:#666;margin-top:2px">股東怎麼看？(P&L / B&S / ROA)</div>
+      </div>
+    </div>
+
+    <div class="lov-wrap" style="margin-top:6px">
+      <!-- Core -->
+      <div class="lov-core">
+        <div class="lov-core-title" style="font-size:16px">Cortex</div>
+        <div class="lov-core-sub">企業營運大腦</div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="lov-box p1">
+        <div class="lov-title"><div class="lov-icon">1</div>核心流程 Core Processes</div>
+        <div class="lov-content">
+          <div class="lov-row"><div class="lov-label">斷裂點</div><div class="lov-text">流程斷鏈、手動作業、跨部門協作慢</div></div>
+          <div class="lov-row"><div class="lov-label" style="color:var(--green)">AI 修復</div><div class="lov-text ds"><b>預測式自動化</b> — 缺料提前30天防堵；OCR+歸檔消除行政瓶頸</div></div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="lov-box p2">
+        <div class="lov-title"><div class="lov-icon">2</div>組織與人員 Organization</div>
+        <div class="lov-content">
+          <div class="lov-row"><div class="lov-label">斷裂點</div><div class="lov-text">高階人力查資料、新人上手慢、無效會議多</div></div>
+          <div class="lov-row"><div class="lov-label" style="color:var(--green)">AI 修復</div><div class="lov-text ds"><b>人機協作</b> — AI Agent 接管例行流程；消滅60%確認會議</div></div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="lov-box p3">
+        <div class="lov-title"><div class="lov-icon">3</div>資訊與知識 Information</div>
+        <div class="lov-content">
+          <div class="lov-row"><div class="lov-label">斷裂點</div><div class="lov-text">系統孤島、數據無法即時決策、知識隨人走</div></div>
+          <div class="lov-row"><div class="lov-label" style="color:var(--green)">AI 修復</div><div class="lov-text ds"><b>知識大腦</b> — RAG 打破系統邊界；老師傅經驗轉為數位資產</div></div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="lov-box p4">
+        <div class="lov-title"><div class="lov-icon">4</div>治理與風控 Governance</div>
+        <div class="lov-content">
+          <div class="lov-row"><div class="lov-label">斷裂點</div><div class="lov-text">看財報才知虧損(落後指標)、決策缺乏透明度</div></div>
+          <div class="lov-row"><div class="lov-label" style="color:var(--green)">AI 修復</div><div class="lov-text ds"><b>領先指標治理</b> — EC影響半徑、市場風險示警；事後稽核→事前攔截</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">4</div>
+</div>
+
+<!-- ===== P4：進攻端 ===== -->
+<div class="slide">
+  <div class="slide-hd"><h2>因果模型 <span class="kn">1</span> 進攻端：創造收益</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <p class="sub">透過 AI 管理<b>領先指標</b>，驅動 KPI，最終改善<b>財務績效</b></p>
+    <div class="lhd"><div class="lh ld">LEADING</div><div></div><div class="lh kp">KPI</div><div></div><div class="lh lg">LAGGING 財務</div></div>
+    <div class="paths">
+      <div class="pn"><div class="num g">1</div><span class="nm">標案規格比對 + CRM 交易型態追蹤</span></div>
+      <div class="pr">
+        <div class="pb pl"><div class="pt">報價周轉 + 客戶洞察</div><div class="pv">PDM RAG 比對規格；CRM 分析過往交易、回購週期、價格敏感度</div></div>
+        <div class="pa">→</div>
+        <div class="pb pk"><div class="pt">Pipeline 贏單率 +10~15%</div><div class="pv">精準掌握規格×客戶偏好×歷史底價</div></div>
+        <div class="pa">→</div>
+        <div class="pb pg rev"><div class="pt">營業收入 &#x2191; / 毛利率 &#x2191;</div><div class="pv">精準報價 + 交叉銷售 + 客戶留存</div></div>
+      </div>
+      <div class="pn"><div class="num g">2</div><span class="nm">內外部商機偵測 — 客戶行為 × 市場缺口</span></div>
+      <div class="pr">
+        <div class="pb pl"><div class="pt">內部：客戶流失預警 + 交叉銷售</div><div class="pv">AI 分析訂單衰退、產品組合變化、沉睡客戶喚醒</div></div>
+        <div class="pa">→</div>
+        <div class="pb pk"><div class="pt">新商機辨識數量</div><div class="pv">內部流失挽回 + 外部市場需求缺口比對</div></div>
+        <div class="pa">→</div>
+        <div class="pb pg rev"><div class="pt">客戶 LTV &#x2191; / 新市場營收 &#x2191;</div><div class="pv">主動出擊取代被動等單</div></div>
+      </div>
+      <div class="pn"><div class="num g">3</div><span class="nm">地緣變局商機捕捉 — 貿易戰/關稅/供應鏈重組</span></div>
+      <div class="pr">
+        <div class="pb pl"><div class="pt">全球事件即時掃描</div><div class="pv">美中貿易、關稅變動、供應鏈脫鉤動態偵測</div></div>
+        <div class="pa">→</div>
+        <div class="pb pk"><div class="pt">補位商機辨識速度</div><div class="pv">台灣/東南亞據點可替代哪些競爭者的產能缺口</div></div>
+        <div class="pa">→</div>
+        <div class="pb pg rev"><div class="pt">策略性新訂單 &#x2191;</div><div class="pv">地緣變局 = 別人的危機是我們的商機</div></div>
+      </div>
+    </div>
+    <div class="bb" style="border-color:var(--green);background:#f1f8e9">
+      <div style="font-size:13px;font-weight:700;color:var(--green)">進攻端：內部深耕 (CRM) + 外部擴張 (市場) + 變局補位 (地緣)</div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">5</div>
+</div>
+
+<!-- ===== P5：防守端 ===== -->
+<div class="slide">
+  <div class="slide-hd"><h2>因果模型 <span class="kn">2</span> 防守端：預防損失</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <p class="sub">在<b>財報損失出現之前</b>攔截 — EC 呆滯、品質不良、良率損失、錯誤決策全面防堵</p>
+    <div class="lhd"><div class="lh ld">LEADING</div><div></div><div class="lh kp">KPI</div><div></div><div class="lh lg">LAGGING 財務</div></div>
+    <div class="paths">
+      <div class="pn"><div class="num r">4</div><span class="nm">EC/砍單影響半徑即時分析</span></div>
+      <div class="pr">
+        <div class="pb pl"><div class="pt">異常反應時間</div><div class="pv">跨部門釐清數天→BOM展開5分鐘</div></div>
+        <div class="pa">→</div>
+        <div class="pb pk"><div class="pt">呆滯預警覆蓋率</div><div class="pv">100% PO+WIP 即時高亮</div></div>
+        <div class="pa">→</div>
+        <div class="pb pg cost"><div class="pt">呆滯損失 &#x2193; / DIO &#x2193;</div><div class="pv">阻斷無效採購與生產</div></div>
+      </div>
+      <div class="pn"><div class="num r">5</div><span class="nm">品質即時對應 — 快速根因分析</span></div>
+      <div class="pr">
+        <div class="pb pl"><div class="pt">品質異常反應速度</div><div class="pv">AI RCA 根因定位 小時→分鐘級</div></div>
+        <div class="pa">→</div>
+        <div class="pb pk"><div class="pt">客訴回覆率/不良率</div><div class="pv">不良品攔截於產線內</div></div>
+        <div class="pa">→</div>
+        <div class="pb pg cost"><div class="pt">品質成本 CoQ &#x2193;</div><div class="pv">重工↓ 客訴賠償↓ 銷退↓</div></div>
+      </div>
+      <div class="pn"><div class="num r">6</div><span class="nm">產能良率監控 — 不良損失防堵</span></div>
+      <div class="pr">
+        <div class="pb pl"><div class="pt">OEE/良率即時追蹤</div><div class="pv">IOT+大數據 製程偏移偵測</div></div>
+        <div class="pa">→</div>
+        <div class="pb pk"><div class="pt">站別投入產出率</div><div class="pv">稼動率↑ 良率↑ 能耗↓</div></div>
+        <div class="pa">→</div>
+        <div class="pb pg cost"><div class="pt">製造費用/單位成本 &#x2193;</div><div class="pv">人工↓ 材料耗損↓ 水電↓</div></div>
+      </div>
+      <div class="pn"><div class="num r">7</div><span class="nm">錯誤決策規避 — 減少浪費與錯誤資源配置</span></div>
+      <div class="pr">
+        <div class="pb pl"><div class="pt">決策資訊完整度</div><div class="pv">AI 整合散落數據→360°視野</div></div>
+        <div class="pa">→</div>
+        <div class="pb pk"><div class="pt">錯誤決策頻率</div><div class="pv">排錯產能/備錯料/接錯單↓</div></div>
+        <div class="pa">→</div>
+        <div class="pb pg cost"><div class="pt">浪費與機會成本 &#x2193;</div><div class="pv">資源錯配↓ 無效加班↓ 急件運費↓</div></div>
+      </div>
+    </div>
+    <div class="bb" style="border-color:var(--red);background:#fce4ec">
+      <div style="font-size:13px;font-weight:700;color:var(--red)">防守端：損失預防 + 品質止血 + 良率提升 + 決策品質</div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">6</div>
+</div>
+
+<!-- ===== P6：效率端（擴展版）===== -->
+<div class="slide">
+  <div class="slide-hd"><h2>因果模型 <span class="kn">3</span> 效率端：營運加速與知識資產化</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <p class="sub">消除<b>隱性浪費</b>、<b>斷鏈風險</b>、<b>人力瓶頸</b> — AI Agent + OCR + RAG 全面提升組織效能</p>
+    <div class="lhd"><div class="lh ld">LEADING</div><div></div><div class="lh kp">KPI</div><div></div><div class="lh lg">LAGGING 財務</div></div>
+    <div class="paths">
+      <div class="pn"><div class="num p">8</div><span class="nm">供應鏈缺料前瞻偵測 — 防堵斷鏈</span></div>
+      <div class="pr">
+        <div class="pb pl"><div class="pt">缺料預測準確率</div><div class="pv">AI 缺料雷達提前 14-30 天</div></div>
+        <div class="pa">→</div>
+        <div class="pb pk"><div class="pt">SCID 供應鏈影響天數</div><div class="pv">缺料停線→趨近0</div></div>
+        <div class="pa">→</div>
+        <div class="pb pg cost"><div class="pt">ROA &#x2191; / CCC &#x2193;</div><div class="pv">SCID與ROA相關0.82</div></div>
+      </div>
+      <div class="pn"><div class="num p">9</div><span class="nm">OpsBot 跨部門即時檢索</span></div>
+      <div class="pr">
+        <div class="pb pl"><div class="pt">資料搜尋確認時間</div><div class="pv">Line/Teams 即時回應庫存產能</div></div>
+        <div class="pa">→</div>
+        <div class="pb pk"><div class="pt">無效會議時數 -60%</div><div class="pv">跨部門電話確認消除</div></div>
+        <div class="pa">→</div>
+        <div class="pb pg cost"><div class="pt">OPEX &#x2193; / 人均產值 &#x2191;</div><div class="pv">管理成本↓ +8~12%</div></div>
+      </div>
+      <div class="pn"><div class="num p">10</div><span class="nm">OCR + 智能歸檔 — 紙本數位化與自動分類</span></div>
+      <div class="pr">
+        <div class="pb pl"><div class="pt">文件處理速度</div><div class="pv">人工輸入/歸檔→OCR秒級辨識+自動歸檔</div></div>
+        <div class="pa">→</div>
+        <div class="pb pk"><div class="pt">文件搜尋效率</div><div class="pv">歸檔正確率↑ 搜尋時間↓90%</div></div>
+        <div class="pa">→</div>
+        <div class="pb pg cost"><div class="pt">行政人力成本 &#x2193;</div><div class="pv">資料輸入人時↓ 錯誤率↓ 合規風險↓</div></div>
+      </div>
+      <div class="pn"><div class="num p">11</div><span class="nm">RAG 知識大腦 + AI Agent 流程自動化</span></div>
+      <div class="pr">
+        <div class="pb pl"><div class="pt">知識傳承與查詢速度</div><div class="pv">SOP/PDM/歷史案例→RAG即時回答</div></div>
+        <div class="pa">→</div>
+        <div class="pb pk"><div class="pt">新人上手週期 / 重複問答量</div><div class="pv">AI Agent 自動執行例行流程</div></div>
+        <div class="pa">→</div>
+        <div class="pb pg cost"><div class="pt">訓練成本 &#x2193; / 知識資產 &#x2191;</div><div class="pv">人才斷層風險↓ 無形資產累積</div></div>
+      </div>
+    </div>
+    <div class="bb" style="border-color:var(--ai-purple);background:#f8f0ff">
+      <div style="font-size:13px;font-weight:700;color:var(--ai-purple)">效率端：現金流加速 + 人力解放 + 知識資產化</div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+  <div class="sn">7</div>
+</div>
+
+</body>
+</html>

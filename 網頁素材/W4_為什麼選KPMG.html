@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>KPMG | KPMG 的差異化價值</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* KPMG Icon System */
+.ki{display:inline-block;vertical-align:middle;width:1em;height:1em;flex-shrink:0}
+.icon .ki{width:28px;height:28px}
+.ic .ki{width:24px;height:24px}
+.stair-step .ki{width:24px;height:24px}
+.flow-step .ki{width:1em;height:1em}
+.kn{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--blue,#00338D);color:#fff;font-size:0.75em;font-weight:700;line-height:1}
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#00338D;--light:#005EB8;--cyan:#009FDA;--dark:#1B1F3B;--gray:#58595B;--gold:#C4922A;--purple:#764ba2;--bg:#f4f6f9;--white:#fff;--green:#27ae60;--red:#e74c3c}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:#333;line-height:1.7}
+.slide{width:1200px;height:675px;margin:40px auto;background:var(--white);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.08);overflow:hidden;position:relative;page-break-after:always}
+.slide-hd{background:linear-gradient(90deg,var(--blue) 0%,#004b9e 100%);color:#fff;padding:22px 56px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.1);position:relative;z-index:10}
+.slide-hd h2{font-size:20px;font-weight:500;letter-spacing:1px}
+.slide-hd .logo{font-size:26px;font-weight:700;letter-spacing:4px}
+.slide-bd{padding:36px 56px;animation:fadeInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;position:relative;z-index:1}
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.sn{position:absolute;bottom:14px;right:36px;color:#bbb;font-size:12px;z-index:10}
+h3{font-size:24px;color:var(--blue);margin-bottom:16px;padding-bottom:8px;border-bottom:3px solid var(--cyan);letter-spacing:0.5px}
+h4{font-size:16px;color:var(--light);margin:14px 0 6px}
+.hl{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);border-left:4px solid var(--cyan);padding:14px 20px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.hl.ai{background:linear-gradient(135deg,#f8f0ff,#f0e8ff);border-left-color:var(--purple)}
+.hl.gold{background:linear-gradient(135deg,#fef9f0,#fdf3e0);border-left-color:var(--gold)}
+
+.card, .case-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;transition:all .3s cubic-bezier(.25,.8,.25,1);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card:hover, .case-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.08);border-color:var(--cyan)}
+.card h5, .case-card h5{font-size:14px;color:var(--blue);margin-bottom:4px;letter-spacing:0.5px}
+.card p, .case-card .desc{font-size:12.5px;color:#666;line-height:1.6}
+.card.ai{border-left:4px solid var(--purple)}
+.card.ai:hover{border-color:var(--purple)}
+.card.ai h5{color:var(--purple)}
+.card .icon{font-size:28px;margin-bottom:6px}
+.card .data{font-size:11px;color:var(--purple);margin-top:6px;font-weight:500}
+.card .root{font-size:11px;color:#999;margin-top:4px;font-style:italic}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:12px 0}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:12px 0}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+th{background:var(--blue);color:#fff;padding:8px 12px;text-align:left;font-weight:500}
+td{padding:8px 12px;border-bottom:1px solid #e8e8e8;background:#fff;vertical-align:middle}
+tr:nth-child(even) td{background:#f8fafc}
+tr:hover td{background:#f0f7ff}
+
+/* Tags */
+.tag{display:inline-block;padding:4px 12px;border-radius:14px;font-size:10px;font-weight:600;margin:2px}
+.tag.cyan{background:#e0f5fb;color:#007aab;border:1px solid rgba(0,159,218,.2)}
+.tag.purple{background:#f4ebff;color:var(--purple);border:1px solid rgba(118,75,162,.2)}
+.tag.blue{background:#e6effa;color:var(--blue);border:1px solid rgba(0,51,141,.2)}
+.tag.gold{background:#fdf5e6;color:#a3761e;border:1px solid rgba(196,146,42,.2)}
+.tag.dark{background:#e8e9ec;color:var(--dark);border:1px solid rgba(27,31,59,.2)}
+.tag.green{background:#e8f7ee;color:var(--green);border:1px solid rgba(39,174,96,.2)}
+
+/* Flows & Arrows Fixes */
+.flow{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0;flex-wrap:nowrap;width:100%}
+.flow-box{background:#f0f7ff;border:1px solid var(--cyan);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--blue);text-align:center;flex:1;box-shadow:0 2px 6px rgba(0,0,0,.03);font-weight:500}
+.flow-box.ai{background:#f8f0ff;border-color:var(--purple);color:var(--purple)}
+.flow-arr{color:var(--cyan);font-size:18px;display:flex;align-items:center;justify-content:center;min-width:20px;font-weight:700}
+.flow-down{text-align:center;color:var(--cyan);font-size:22px;margin:4px 0;width:100%;display:block;font-weight:700}
+
+/* W2a Chain Fix */
+.chain-grid{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;gap:12px;align-items:center;text-align:center;margin:16px 0}
+.cg-box{background:#fff;border:2px solid var(--cyan);border-radius:8px;padding:12px;font-size:13px;font-weight:600;color:var(--blue);box-shadow:0 4px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;justify-content:center}
+.cg-box .sub{font-size:11px;color:#888;font-weight:400;margin-top:4px}
+.cg-arr{font-size:24px;color:var(--cyan);font-weight:700}
+.cg-down{font-size:24px;color:var(--cyan);font-weight:700;margin:10px 0}
+
+/* Base utilities */
+.sm{font-size:11px;color:#888}
+@media print{.slide{box-shadow:none;margin:0}}
+/* Compare Table */
+.cmp .h-kpmg{background:var(--blue);color:#fff;text-align:center}
+.cmp .h-si{background:#666;color:#fff;text-align:center}
+.cmp .h-self{background:#aaa;color:#fff;text-align:center}
+.cmp .win{color:var(--blue);font-weight:500}
+.cmp .ok{color:#888}
+/* FAQ */
+.faq{margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.04);border-radius:8px;overflow:hidden}
+.faq-q{background:var(--blue);color:#fff;padding:12px 16px;font-size:13px;font-weight:500;cursor:default}
+.faq-a{background:#fff;padding:14px 16px;font-size:12.5px;color:#555;line-height:1.6}
+.faq-a strong{color:var(--blue)}
+.faq-a .case{color:var(--purple);font-size:11px;font-style:italic}
+</style>
+</head>
+<body>
+
+<!-- S1: 三方比較 -->
+<div class="slide">
+  <div class="slide-hd"><h2>04 KPMG 的差異化價值</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「為什麼選擇 KPMG？」— 三種選擇的真實比較</h3>
+    <table class="cmp">
+      <tr><th></th><th class="h-kpmg" style="width:36%">KPMG 顧問</th><th class="h-si" style="width:28%">純技術 / SI 廠商</th><th class="h-self" style="width:26%">客戶自建團隊</th></tr>
+      <tr><td>切入角度</td><td class="win">從「經營痛點」出發，技術服務於業務</td><td class="ok">從「技術規格」出發，功能導向</td><td class="ok">從「可用資源」出發，受限能力</td></tr>
+      <tr><td>流程改善</td><td class="win"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> BPR / Lean / VSM / Work-Out</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> 不碰流程，只做系統</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 缺方法論</td></tr>
+      <tr><td>數據整地</td><td class="win"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> PDM 整理、數據清理、正規化</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 「請客戶準備好數據」</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 不知從何開始</td></tr>
+      <tr><td>AI 能力</td><td class="win"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 調用 GPT/Claude/Gemini + Prompt Engineering + RAG + Agent</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 自建模型但缺產業理解</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 人才難招難留</td></tr>
+      <tr><td>即時推播</td><td class="win"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Line/Teams 異常推播 + 定期戰報</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 只做被動看板</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 缺乏整合</td></tr>
+      <tr><td>管理機制</td><td class="win"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> KPI + 經管報告 + 變革管理</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> 系統交付後離場</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 有制度但執行力弱</td></tr>
+      <tr><td>組織變革</td><td class="win"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Work-Out、種子人員、文化推動</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> 不涉及組織面</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 推不動，缺權威</td></tr>
+      <tr><td>產業經驗</td><td class="win"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 20+ 專案，跨建材/貿易/汽車/光學/醫療/機械</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 技術通用缺 Know-How</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 只了解自己</td></tr>
+      <tr><td>長期陪伴</td><td class="win"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Client B 7 年+、Client A 4 年、Client C 4 年</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 做完就走</td><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 自有但成長慢</td></tr>
+    </table>
+  </div>
+  <div class="sn">6</div>
+</div>
+<!-- S2: 團隊產業 DNA -->
+<div class="slide">
+  <div class="slide-hd"><h2>04 團隊產業 DNA — 為什麼 KPMG 不一樣</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>「不是學來的，是活出來的」</h3>
+    <div class="hl gold" style="margin-bottom:10px"><strong>我們的顧問不是從課本認識工廠的。</strong>他們是從產線、倉庫、採購桌上站起來，走進 KPMG 的。走進你的產線 30 分鐘，他就知道瓶頸在哪——因為他在同樣的地方站過。</div>
+    <div class="grid2">
+      <div>
+        <h4><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="M17 6l-2.5 2.5"/><path d="M14 8l-1 1"/><path d="M7 18l2.5-2.5"/><path d="M3.5 14.5l.5-.5"/><path d="M20 9l.5-.5"/><path d="M6.5 12.5l1-1"/><path d="M16.5 10.5l1-1"/></svg> 標竿企業出身的顧問團隊</h4>
+        <table>
+          <tr><th>產業</th><th>標竿企業出身</th><th>專長背景</th></tr>
+          <tr><td style="font-weight:600">半導體</td><td>台積電 · 日月光</td><td>生管 · IE · 製程整合</td></tr>
+          <tr><td style="font-weight:600">精密光學</td><td>大立光</td><td>IE · 產線設計 · 良率</td></tr>
+          <tr><td style="font-weight:600">汽機車</td><td>Yamaha</td><td>生管 · 供應鏈 · 品質</td></tr>
+          <tr><td style="font-weight:600">品牌製造</td><td>Nike</td><td>採購 · 供應商管理</td></tr>
+          <tr><td style="font-weight:600">塑化</td><td>台塑</td><td>生管 · 排程 · 成本</td></tr>
+        </table>
+      </div>
+      <div>
+        <h4><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> 一般顧問 vs KPMG</h4>
+        <div class="card" style="margin-bottom:8px;border-left:4px solid var(--gold)">
+          <h5>一般顧問</h5>
+          <p>看過課本，會畫 VSM 圖，會列改善建議清單。<br><strong style="color:var(--red)">但走進你的產線，他聞不出哪裡有問題。</strong></p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--blue)">
+          <h5>KPMG 團隊</h5>
+          <p>他在台積電排過同樣的產、在 Yamaha 追過同樣的料、在大立光改過同樣的良率。</p>
+          <p style="margin-top:6px;color:var(--purple);font-weight:500">他不是「來診斷」的，他是「回老家」的。</p>
+        </div>
+        <div class="hl ai" style="margin-top:8px"><strong><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.89A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.89A2 2 0 0 0 5 15.24Z"/></svg> 跨產業模式辨認：</strong>半導體的排程紀律 → 套用到你的車間；Nike 的供應商管理 → 移植到你的採購流程。<strong>別人花三年踩的坑，我們第一天就幫你繞過。</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="sn">7</div>
+</div>
+
+<!-- FAQ 濃縮版 -->
+<div class="slide">
+  <div class="slide-hd"><h2>04 客戶常見疑問</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>FAQ — 直接回答您心中的疑慮</h3>
+    <div class="faq" style="margin-bottom:8px">
+      <div class="faq-q">Q1：「顧問費用比 SI 廠商高，值得嗎？」</div>
+      <div class="faq-a"><strong>SI 交付「系統功能」，KPMG 交付「業務成果」。</strong> Client C 案例：不只建 MRP，還重新設計物料分類、動態庫存、預警系統 — 消滅缺料停線。<strong>系統是工具，流程改善才是價值。</strong></div>
+    </div>
+    <div class="faq" style="margin-bottom:8px">
+      <div class="faq-q">Q2：「我們有 IT 團隊，為什麼不自己做？」</div>
+      <div class="faq-a"><strong>IT 擅長「建系統」，轉型需要「改流程 + 建系統」。</strong> IT 推不動產線改流程、不會 VSM/Lean、缺跨產業案例。<strong>KPMG = 方法論 + 產業經驗 + 外部權威。</strong></div>
+    </div>
+    <div class="faq" style="margin-bottom:8px">
+      <div class="faq-q">Q3：「能不能先做一小塊試試？」</div>
+      <div class="faq-a"><strong>完全可以。</strong> Discovery Sprint（2 週）低風險探索 → 每 2 週 Sprint 都有可展示成果。<strong>「先試水溫，再加碼」— 敏捷精神。</strong></div>
+    </div>
+    <div class="faq">
+      <div class="faq-q">Q4：「你們的 AI 跟其他顧問有什麼不同？」</div>
+      <div class="faq-a"><strong>我們不重複造輪子 — 我們是「調用各大 LLM 的專家」。</strong> 善用 GPT/Claude/Gemini + 產業 Prompt + RAG + Agent Workflow → 整合到 Line/Teams。<strong>你拿到的不是「AI 模型」，而是「懂你業務的 AI 助理」。</strong></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

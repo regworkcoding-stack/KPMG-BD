@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>KPMG | 貫穿端 M7-M8</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* KPMG Icon System */
+.ki{display:inline-block;vertical-align:middle;width:1em;height:1em;flex-shrink:0}
+.icon .ki{width:28px;height:28px}
+.ic .ki{width:24px;height:24px}
+.stair-step .ki{width:24px;height:24px}
+.flow-step .ki{width:1em;height:1em}
+.kn{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--blue,#00338D);color:#fff;font-size:0.75em;font-weight:700;line-height:1}
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#00338D;--light:#005EB8;--cyan:#009FDA;--dark:#1B1F3B;--gray:#58595B;--gold:#C4922A;--purple:#764ba2;--bg:#f4f6f9;--white:#fff;--green:#27ae60;--red:#e74c3c}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:#333;line-height:1.7}
+.slide{width:1200px;height:675px;margin:40px auto;background:var(--white);border-radius:4px;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden;position:relative;page-break-after:always}
+.slide-hd{background:var(--blue);color:#fff;padding:22px 56px 18px;display:flex;justify-content:space-between;align-items:center}
+.slide-hd h2{font-size:19px;font-weight:500;letter-spacing:1px}
+.slide-hd .logo{font-size:26px;font-weight:700;letter-spacing:4px}
+.slide-bd{padding:20px 56px 14px}
+.sn{position:absolute;bottom:14px;right:36px;color:#bbb;font-size:12px}
+.slide-footer{position:absolute;bottom:6px;left:56px;right:100px;font-size:7px;color:#999;line-height:1.4}
+.slide-footer .doc-class{color:var(--blue);font-weight:500}
+h3{font-size:22px;color:var(--blue);margin-bottom:12px;padding-bottom:6px;border-bottom:3px solid var(--cyan)}
+h4{font-size:15px;color:var(--light);margin:10px 0 6px}
+.hl{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);border-left:4px solid var(--cyan);padding:12px 18px;border-radius:0 8px 8px 0;margin:10px 0;font-size:12.5px}
+.hl.ai{background:linear-gradient(135deg,#f8f0ff,#f0e8ff);border-left-color:var(--purple)}
+.hl.gold{background:linear-gradient(135deg,#fef9f0,#fdf3e0);border-left-color:var(--gold)}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;transition:all .3s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.card h5{font-size:13px;color:var(--blue);margin-bottom:4px}
+.card p{font-size:12px;color:#666;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px;border-radius:6px;overflow:hidden}
+th{background:var(--blue);color:#fff;padding:7px 10px;text-align:left;font-weight:500}
+td{padding:7px 10px;border-bottom:1px solid #e8e8e8}
+tr:nth-child(even) td{background:#f8fafc}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0}
+.flow-box{background:#f0f7ff;border:1px solid var(--cyan);border-radius:6px;padding:8px 10px;font-size:11px;color:var(--blue);text-align:center;flex:1;font-weight:500}
+.flow-box.ai{background:#f8f0ff;border-color:var(--purple);color:var(--purple)}
+.flow-arr{color:var(--cyan);font-size:16px;font-weight:700}
+.flow-down{text-align:center;color:var(--cyan);font-size:22px;margin:4px 0;width:100%;display:block;font-weight:700}
+.pain{background:linear-gradient(90deg,var(--dark),var(--blue));color:#fff;padding:12px 18px;border-radius:8px;font-size:13px;font-style:italic;margin:8px 0;line-height:1.5}
+.sm{font-size:11px;color:#888}
+.tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:9px;font-weight:600;margin:2px}
+.tag.cyan{background:#e0f5fb;color:#007aab}.tag.blue{background:#e6effa;color:var(--blue)}
+/* Chat bubbles */
+.chat{margin:4px 0;display:flex;flex-direction:column}
+.bubble{max-width:85%;padding:8px 14px;border-radius:12px;font-size:12px;margin:3px 0;position:relative;line-height:1.5;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.bubble.user{background:#e8f4fd;color:var(--blue);margin-left:auto;border-bottom-right-radius:4px;text-align:right}
+.bubble.bot{background:#f0e8ff;color:var(--purple);margin-right:auto;border-bottom-left-radius:4px}
+.bubble .name{font-size:10px;color:#888;margin-bottom:4px;font-weight:600}
+@media print{.slide{box-shadow:none;margin:0}}
+</style>
+</head>
+<body>
+
+<!-- M7：戰情中心 Command Center -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M7：戰情中心 Command Center — 貫穿全端</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>不只被動看板，是主動找人的智慧系統</h3>
+    <div class="pain">「每天看昨天的報表。出了問題，已經晚了。異常發生 4 小時後主管才知道。」</div>
+    <div class="grid2">
+      <div>
+        <h4>三層戰情室</h4>
+        <div class="card" style="border-top:3px solid var(--cyan);margin-bottom:6px"><h5>L1 經營層（CEO/廠長）</h5><p>營收 · 全廠效率 · 達交率 · 成本趨勢 ｜ 日/週</p></div>
+        <div class="card" style="border-top:3px solid var(--light);margin-bottom:6px"><h5>L2 管理層（課長/主管）</h5><p>線別產能 · 品質 · 庫存 · 稼動 ｜ 小時/即時</p></div>
+        <div class="card" style="border-top:3px solid var(--blue)"><h5>L3 現場層（組長/操作員）</h5><p>班別任務 · 即時示警 · 工單進度 ｜ 即時</p></div>
+      </div>
+      <div>
+        <h4><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> Line/Teams 即時推播（KPMG 特色）</h4>
+        <table>
+          <tr><th>類型</th><th>觸發</th><th>範例</th></tr>
+          <tr><td><svg class="ki" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> 異常即時</td><td>品質/設備/缺料</td><td>「<svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 三號線連續 3 件不良」</td></tr>
+          <tr><td><svg class="ki" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> 趨勢預警</td><td>製程偏移</td><td>「<svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> A 物料 5 天內觸底」</td></tr>
+          <tr><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> 每日戰報</td><td>每日定時</td><td>「<svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> 今日產量 1,200 件」</td></tr>
+          <tr><td><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> 每週摘要</td><td>每週定時</td><td>「<svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> 本週 KPI + 下週注意」</td></tr>
+        </table>
+        <div class="hl"><strong>傳統：</strong>管理者「去看」看板（被動）→ <strong>KPMG：</strong>系統「來找」管理者（主動）</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:4px">
+      <div class="tag cyan">Client A：5 秒掌握全廠</div>
+      <div class="tag blue">Client C：6 事業體 BI 覆蓋</div>
+    </div>
+    <div class="hl gold" style="margin-top:8px"><strong><svg class="ki" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> 貫穿定位：</strong>戰情中心 = 所有模組的「眼睛」。M1 商機雷達、M2 供應鏈、M3 品質、M4-M6 效率 — 所有數據匯聚到戰情中心，CEO 一屏掌握全局。</div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+</div>
+
+<!-- M8：營運助手 OpsBot -->
+<div class="slide">
+  <div class="slide-hd"><h2>03 M8：營運助手 OpsBot — 貫穿全端</h2><div class="logo">KPMG</div></div>
+  <div class="slide-bd">
+    <h3>Line/Teams 裡的 24/7 營運助理</h3>
+    <div class="pain">「業務問交期，打電話給生管，生管查系統再回覆 → 來回 2 小時。庫存要開 ERP 查，現場不會用。」</div>
+    <h4>核心情境</h4>
+    <div class="chat">
+      <div class="bubble user"><div class="name">業務 王經理</div>如果今天插 500 支 Model X，交期多久？</div>
+      <div class="bubble bot"><div class="name"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="9" cy="16" r="1"/><circle cx="15" cy="16" r="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><line x1="12" y1="3" x2="12" y2="1"/><line x1="12" y1="1" x2="14" y2="1"/></svg> OpsBot</div>預計 14 天。壓縮至 7 天需擠壓 B 客戶訂單，增加換線成本 NT$12,000。<br>是否採「交期優先」排程？</div>
+    </div>
+    <div class="chat">
+      <div class="bubble user"><div class="name">生管 李課長</div>A 物料目前庫存多少？</div>
+      <div class="bubble bot"><div class="name"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="9" cy="16" r="1"/><circle cx="15" cy="16" r="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><line x1="12" y1="3" x2="12" y2="1"/><line x1="12" y1="1" x2="14" y2="1"/></svg> OpsBot</div>現有 1,200 件，在途 500 件（預計 5 天到）。安全水位 800 件，目前安全 <svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+    </div>
+    <div class="chat">
+      <div class="bubble bot"><div class="name"><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="9" cy="16" r="1"/><circle cx="15" cy="16" r="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><line x1="12" y1="3" x2="12" y2="1"/><line x1="12" y1="1" x2="14" y2="1"/></svg> OpsBot（主動推播）</div><svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 受颱風影響，預估 Model Y 需求激增 40%，庫存 5 天觸底（缺料風險 95%）。<br>是否生成緊急製令？</div>
+    </div>
+    <div class="hl gold" style="margin-top:8px"><strong><svg class="ki" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> 貫穿定位：</strong>營運助手 = 所有模組的「嘴巴」。不管是 M1 商機查詢、M2 庫存查詢、M3 品質狀態，都能透過 OpsBot 用自然語言在 Line/Teams 裡即時取得答案。</div>
+  </div>
+  <div class="slide-footer"><span class="doc-class">Document Classification: KPMG Confidential</span> | © 2026 KPMG, a Taiwan partnership and a member firm of the KPMG global organization.</div>
+</div>
+
+</body>
+</html>

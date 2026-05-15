@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>KPMG | 結尾頁</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#00338D;--light:#005EB8;--cyan:#009FDA;--dark:#1B1F3B;--gray:#58595B;--gold:#C4922A;--purple:#764ba2;--bg:#f4f6f9;--white:#fff}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:#333;line-height:1.7}
+.slide{width:1200px;height:675px;margin:40px auto;background:var(--white);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.08);overflow:hidden;position:relative;page-break-after:always}
+.sn{position:absolute;bottom:14px;right:36px;color:rgba(255,255,255,.3);font-size:12px;z-index:10}
+
+/* === Closing Slide === */
+.closing{
+  background:linear-gradient(135deg, #00338D 0%, #001a4d 50%, #1B1F3B 100%);
+  color:#fff;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:60px;height:100%;position:relative;
+}
+.closing::before{
+  content:'';position:absolute;top:0;right:0;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(0,159,218,.08) 0%,transparent 70%);pointer-events:none;
+}
+.closing::after{
+  content:'';position:absolute;bottom:0;left:0;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(196,146,42,.06) 0%,transparent 70%);pointer-events:none;
+}
+.closing .logo-big{
+  font-size:48px;font-weight:700;letter-spacing:12px;margin-bottom:16px;
+  color:#fff;
+}
+.closing .gold-line{
+  width:80px;height:3px;background:linear-gradient(90deg,var(--gold),rgba(196,146,42,.3));
+  margin:0 auto 40px;border-radius:2px;
+}
+.closing .tagline{
+  font-size:22px;font-weight:300;letter-spacing:2px;opacity:.85;margin-bottom:50px;
+}
+.closing .disclaimer{
+  font-size:11px;opacity:.5;max-width:880px;line-height:1.8;margin-bottom:16px;
+}
+.closing .independence{
+  font-size:11px;opacity:.55;max-width:800px;line-height:1.7;margin-bottom:16px;
+  border-top:1px solid rgba(255,255,255,.1);padding-top:14px;
+}
+.closing .copyright{
+  font-size:10px;opacity:.35;margin-top:8px;
+}
+.closing .social{
+  display:flex;gap:20px;margin-bottom:30px;opacity:.6;font-size:12px;
+}
+.closing .social a{color:rgba(255,255,255,.7);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <div class="closing">
+    <div class="logo-big">K P M G</div>
+    <div class="gold-line"></div>
+    <div class="tagline">Make the Difference</div>
+
+    <div class="social">
+      <span>kpmg.com/tw</span>
+      <span>|</span>
+      <span>kpmg.com/socialmedia</span>
+    </div>
+
+    <div class="disclaimer">
+      The information contained herein is of a general nature and is not intended to address the circumstances of any particular individual or entity.
+      Although we endeavor to provide accurate and timely information, there can be no guarantee that such information is accurate as of the date it is received
+      or that it will continue to be accurate in the future. No one should act on such information without appropriate professional advice after a thorough
+      examination of the particular situation.
+    </div>
+
+    <div class="independence">
+      本文所提及之一部分或全部服務，依相關獨立性規範，可能無法對KPMG之審計客戶及其關係企業提供服務。<br>
+      Some or all of the services described herein may not be permissible for KPMG audit clients and their affiliates or related entities.
+    </div>
+
+    <div class="copyright">
+      © <span class="year">2026</span> KPMG, a Taiwan partnership and a member firm of the KPMG global organization of independent member firms
+      affiliated with KPMG International Limited, a private English company limited by guarantee.
+    </div>
+  </div>
+  <div class="sn"></div>
+</div>
+
+<script>document.querySelectorAll('.year').forEach(el=>el.textContent=new Date().getFullYear());</script>
+</body>
+</html>
